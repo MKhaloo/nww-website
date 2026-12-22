@@ -91,7 +91,7 @@ function route(){
   tabLinks.forEach(a=>{if(a.hash==="#"+target)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
   if(changed&&!reduced.matches){const panel=document.getElementById(target);panel.classList.add("view-in")}
   if(changed){window.scrollTo(0,0);if(target!=="journey")stopPlay()}
-  if(target==="top")updateHeroMotion();
+  updateHeroMotion();
 }
 window.addEventListener("hashchange",route);
 
