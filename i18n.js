@@ -3,7 +3,7 @@
 const declared=(document.documentElement.lang||"").toLowerCase().split("-")[0];
 const routeLang=window.location.pathname.split("/").filter(Boolean).find(part=>["fa","ar","en"].includes(part));
 const lang=(routeLang||declared||"en");
-const scriptEl=document.currentScript||Array.from(document.scripts).reverse().find(script=>/i18n(?:-[\\w-]+)?\\.js(?:\\?|$)/.test(script.src));
+const scriptEl=document.currentScript||Array.from(document.scripts).reverse().find(script=>/i18n(?:-[\w-]+)?\.js(?:\?|$)/.test(script.src));
 const base=scriptEl&&scriptEl.src?new URL(".",scriptEl.src).pathname:new URL("../",window.location.href).pathname;
 document.documentElement.lang=lang;
 document.documentElement.dir=lang==="en"?"ltr":"rtl";
@@ -40,14 +40,14 @@ function isIgnored(node){
 function localizeText(node){
  if(!node||node.nodeType!==3||isIgnored(node))return;
  const value=node.nodeValue;
- const trimmed=value.trim().replace(/\\s+/g," ");
+ const trimmed=value.trim().replace(/\s+/g," ");
  if(!trimmed)return;
  let translated=dict[trimmed];
  if(!translated)translated=translatePhrase(trimmed);
  if(!translated&&trimmed.startsWith("Simulated seven-day continuity: ")){
   translated=dict["Simulated seven-day continuity: "]+trimmed.slice("Simulated seven-day continuity: ".length);
  }
- const leading=value.match(/^\\s*/)[0],trailing=value.match(/\\s*$/)[0];
+ const leading=value.match(/^\s*/)[0],trailing=value.match(/\s*$/)[0];
  let next=translated?leading+translated+trailing:value;
  next=next.replace(/[0-9]/g,digit=>digitMap[digit]);
  if(next!==value)node.nodeValue=next;
