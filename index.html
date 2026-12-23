@@ -735,6 +735,96 @@ main{background:transparent}
   .js-motion .reveal:not(.in){opacity:1;transform:none}
 }
 
+
+/* Match every section to the official homepage identity; keep the field model intact. */
+:root{--bg:#f2f7f6;--paper:#fff;--ink:#173f52;--muted:#58717b;--line:#dce8e6;--green:#177c80;--nav:#173f53;--mint:#d8eee8;--shadow:0 10px 30px rgba(24,67,79,.065)}
+body{background:#f2f7f6;color:#244653}
+.nav{background:#fff;border-bottom:1px solid #dce8e6;box-shadow:0 2px 12px rgba(23,63,82,.035)}
+.nav-inner{min-height:72px}
+.nav-links a{color:#536d77}
+.nav-links a:hover,.nav-links a[aria-current=location]{background:#eaf3f2;color:#176f78}
+.nav-links a.console-link{background:#173f53;color:#fff}
+#top.hero{background:#f1f6f7;color:#244653}
+.cockpit-scene{background:#fbfdfc;border-color:#dbe7e8;box-shadow:0 6px 24px rgba(33,76,98,.05)}
+.cockpit-left h1{color:#143f55}
+.cockpit-left h1 span{color:#167d90}
+.cockpit-left .kicker{color:#147e91}
+.cockpit-left .intro{color:#506772}
+.cockpit-left .primary{background:#157b8e}
+.cockpit-left .secondary{color:#355360;border-color:#b9cbc8}
+.flow-control button[aria-pressed=true]{background:#e2eef2;color:#176175;border-color:#147e91}
+.rail-section{border-color:#d8e5e6;box-shadow:0 5px 16px rgba(22,60,75,.04)}
+.rail-title{color:#153e52}
+.explore-hint{border-color:#dce8e6}
+#ecosystem,#journey,#demo{background:#fff}
+#platform,#evidence,#roadmap{background:#f1f6f5}
+#architecture{background:#f1f6f5;color:#244653;border-block:1px solid #dce8e6}
+#architecture .head .kicker{background:#eaf4f2;border-color:#d5e7e3;color:#23777b}
+#architecture .head h2{color:#173f52}
+#architecture .head p{color:#58717b}
+#architecture .wrap>.head:after{background:linear-gradient(90deg,#177f8b,#8fc9b3)}
+#architecture .layer{background:#fff;border:1px solid #dce8e6;border-radius:13px;box-shadow:0 5px 16px rgba(22,64,75,.04);transition:background .2s,border-color .2s,transform .2s}
+#architecture .layer:hover{background:#fbfdfc;border-color:#b9d8d4;transform:translateY(-2px)}
+#architecture .layer-title small{color:#177f86}
+#architecture .layer-title b{color:#1b4658}
+#architecture .node{background:#eff6f4;border:1px solid #d9e8e4;color:#315967}
+#architecture .layer.core{background:#eaf4f5;border-color:#b9d9dc;box-shadow:inset 3px 0 #177f8b}
+#architecture .layer.core .node{background:#fff;border-color:#d1e4e4;color:#285765}
+#architecture .flowarrow{color:#398b8a}
+#architecture .disclaimer{color:#607781}
+.footer{background:#fff;border-color:#dce8e6;color:#627983}
+.footer .foot strong{color:#1b5262}
+
+/* Responsive correction: the network illustration must never be cropped. */
+@media(min-width:761px) and (max-width:1119px){
+  .hero .wrap.cockpit-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:18px;padding-inline:22px;align-items:start}
+  .cockpit-left{grid-column:1;grid-row:1}
+  .cockpit-right{grid-column:2;grid-row:1;align-self:start}
+  .cockpit-scene{grid-column:1/-1;grid-row:2;width:100%;min-width:0}
+  .scene-viewport{width:100%;aspect-ratio:838/570;min-height:0;max-height:none}
+  .cockpit-scene .scene-viewport>svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+}
+@media(max-width:760px){
+  .nav-inner{justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:5px 12px;padding:8px 16px}
+  .nww-official-brand{min-width:0}
+  .nav-links{order:2;flex:0 0 100%;width:100%;justify-content:flex-start;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  #top.hero{padding:24px 0 30px}
+  .hero .wrap.cockpit-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding-inline:16px;max-width:100%;min-height:0}
+  .cockpit-left,.cockpit-scene,.cockpit-right{grid-column:1;grid-row:auto;width:100%;min-width:0}
+  .cockpit-left{gap:10px;padding:0}
+  .cockpit-left h1{font-size:clamp(2.35rem,8.2vw,3.25rem);line-height:1.04}
+  .cockpit-left .intro{max-width:42ch;font-size:.95rem}
+  .flow-control{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px}
+  .flow-control small{grid-column:1/-1}
+  .flow-control button{min-width:0;text-align:left}
+  .flow-description{min-height:0}
+  .cockpit-left .actions{display:flex;flex-wrap:wrap;margin:0;gap:8px}
+  .cockpit-left .actions .btn{flex:1 1 150px}
+  .cockpit-scene{padding:13px 12px 12px;margin:0;overflow:hidden;border-radius:14px}
+  .cockpit-scene .visual-top{position:static;inset:auto;width:100%;padding:0 0 9px;margin:0;min-height:0}
+  .scene-viewport{position:relative;width:100%;height:auto;min-height:0;aspect-ratio:838/570;max-height:none}
+  .cockpit-scene .scene-viewport>svg{position:absolute;inset:0;width:100%;height:100%;max-height:none;max-width:none}
+  .cockpit-scene .visual-bottom,.cockpit-scene .focus-scene-caption{position:static;inset:auto;width:100%;min-height:0;margin:0;padding:9px 0 0;flex-wrap:wrap;justify-content:flex-start;border-top:1px solid #e1e9e7}
+  .cockpit-right{padding:0;gap:12px}
+  .cockpit-right .organization-card{max-width:none}
+  .cockpit-right .cockpit-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:520px){
+  .nav-inner{padding-inline:13px}
+  .nww-official-brand{--brand-height:39px}
+  .nav-links a{font-size:.72rem;padding:6px 8px}
+  .hero .wrap.cockpit-grid{padding-inline:13px;gap:15px}
+  .cockpit-left h1{font-size:2.3rem}
+  .cockpit-left .actions{display:grid;grid-template-columns:1fr 1fr}
+  .cockpit-left .actions .btn{min-width:0;padding-inline:8px;font-size:.76rem}
+  .cockpit-scene{padding:11px 9px}
+  .cockpit-scene .visual-top{font-size:.72rem}
+  .cockpit-scene .visual-bottom{font-size:.66rem;gap:7px}
+  .cockpit-right .cockpit-metrics a{padding:10px}
+  .section .wrap{padding-inline:16px}
+}
+
 </style></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header class="nav"><div class="wrap nav-inner"><a class="brand nww-official-brand" href="#top" aria-label="National Water and Wastewater Engineering Company — project overview"><span class="nww-brand-mark" aria-hidden="true"></span><span class="nww-brand-wordmark" aria-hidden="true"></span></a><nav class="nav-links" aria-label="Primary navigation"><a href="#top">Overview</a><a href="#ecosystem">Network</a><a href="#platform">Platform</a><a href="#journey">Workflow</a><a href="#evidence">Evidence</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#demo" class="console-link">Dashboard <span aria-hidden="true">↗</span></a></nav></div></header>
