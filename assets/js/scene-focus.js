@@ -1,19 +1,39 @@
 (() => {
   const scene = document.querySelector('#top .cockpit-scene');
   const diagram = scene.querySelector('#hero-pyramid');
-  const rail = document.querySelector('#top .cockpit-right');
-  const card = rail.querySelector('#hero-organization-card');
-  const picker = rail.querySelector('.explorer-select');
+  const guide = scene.querySelector('.network-guide');
+  const card = scene.querySelector('#hero-organization-card');
+  const picker = scene.querySelector('.explorer-select');
   const select = picker.querySelector('select');
   const back = scene.querySelector('#hero-camera-back');
   const symbols = [...diagram.querySelectorAll('.pyramid-hit[role="button"]')];
-  const placeholders = [picker,card].map(node => {
-    const slot = document.createComment('overview');
-    node.before(slot);
-    return slot;
-  });
   const rtl = document.documentElement.dir === 'rtl';
-  const toolbar = scene.querySelector('.visual-top');
+  function showGuide(open){
+    if(scene.classList.contains('inspecting'))return;
+    guide.setAttribute('aria-expanded',String(open));
+    card.hidden=!open;
+    if(open){
+      card.scrollTop=0;
+      const y=guide.getBoundingClientRect().bottom-scene.getBoundingClientRect().top;
+      card.style.setProperty('--guide-top',(y+6)+'px');
+      card.tabIndex=0;
+      card.focus({preventScroll:true});
+    }else card.removeAttribute('tabindex');
+  }
+  guide.addEventListener('click',()=>showGuide(card.hidden));
+  document.addEventListener('click',event=>{
+    if(!card.hidden && !guide.contains(event.target) && !card.contains(event.target))showGuide(false);
+  });
+  document.addEventListener('keydown',event=>{
+    if(event.key==='Escape' && guide.getAttribute('aria-expanded')==='true'){
+      showGuide(false);
+      guide.focus({preventScroll:true});
+    }
+  });
+  window.addEventListener('hashchange',()=>showGuide(false));
+  scene.addEventListener('focusin',event=>{
+    if(guide.getAttribute('aria-expanded')==='true' && !card.contains(event.target) && event.target!==guide)showGuide(false);
+  });
   const viewport = scene.querySelector('.scene-viewport');
   const body = document.createElement('div');
   body.className = 'focus-layout';
@@ -84,7 +104,9 @@
     const last = symbols.find(el=>el.dataset.actor===previous);
     previous=key;
     scene.classList.toggle('inspecting',selected);
-    rail.classList.toggle('inside-scene',selected);
+    guide.setAttribute('aria-expanded','false');
+    card.hidden=!selected;
+    card.removeAttribute('tabindex');
     for(const el of symbols) {
       const available=!selected || el.dataset.actor===key;
       el.setAttribute('tabindex',available?'0':'-1');
@@ -92,8 +114,7 @@
       else el.setAttribute('aria-hidden','true');
     }
     if(selected){
-      if(!scene.contains(card)){
-        toolbar.append(picker);
+      if(!stage.isConnected){
         stage.dir = rtl?'rtl':'ltr';
         body.append(stage,card);
         stage.append(identity,viewport,line);
@@ -112,8 +133,7 @@
       card.prepend(identity);
       body.prepend(viewport);
       stage.remove();
-      placeholders[0].after(picker);
-      placeholders[1].after(card);
+      scene.append(card);
       if(last && !document.querySelector('#top').hidden)last.focus({preventScroll:true});
     }
     if(!document.querySelector('#top').hidden){
