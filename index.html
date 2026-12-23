@@ -825,6 +825,15 @@ body{background:#f2f7f6;color:#244653}
   .section .wrap{padding-inline:16px}
 }
 
+
+/* Header lockup: one emblem, with the official Persian/English wordmark to its right.
+   The source artwork is a combined strip; crop the small duplicate mark from the wordmark. */
+.nav .nww-official-brand{direction:ltr;display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:9px;white-space:nowrap}
+.nav .nww-brand-mark,.nav .nww-brand-wordmark{display:block;flex:none;height:var(--brand-height);background-image:var(--nww-art);background-repeat:no-repeat;background-size:auto 100%;background-color:transparent}
+.nav .nww-brand-mark{width:var(--brand-height);background-position:right center}
+.nav .nww-brand-wordmark{width:calc(var(--brand-height) * 2);background-position:52% center}
+@media(max-width:720px){.nav .nww-official-brand{gap:7px}.nav .nww-brand-wordmark{width:calc(var(--brand-height) * 2)}}
+
 </style></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header class="nav"><div class="wrap nav-inner"><a class="brand nww-official-brand" href="#top" aria-label="National Water and Wastewater Engineering Company — project overview"><span class="nww-brand-mark" aria-hidden="true"></span><span class="nww-brand-wordmark" aria-hidden="true"></span></a><nav class="nav-links" aria-label="Primary navigation"><a href="#top">Overview</a><a href="#ecosystem">Network</a><a href="#platform">Platform</a><a href="#journey">Workflow</a><a href="#evidence">Evidence</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="#demo" class="console-link">Dashboard <span aria-hidden="true">↗</span></a></nav></div></header>
