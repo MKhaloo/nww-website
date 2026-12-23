@@ -917,7 +917,7 @@ html[dir=rtl] .nav .nww-official-brand{direction:ltr;flex-direction:row;gap:9px;
 @media(prefers-reduced-motion:reduce){
  html[dir=rtl] *,html[dir=rtl] *::before,html[dir=rtl] *::after{scroll-behavior:auto}
 }
-</style><link rel="alternate" hreflang="en" href="https://mkhaloo.github.io/nww-website/en/"><link rel="alternate" hreflang="fa" href="https://mkhaloo.github.io/nww-website/fa/"><link rel="alternate" hreflang="ar" href="https://mkhaloo.github.io/nww-website/ar/"><link rel="alternate" hreflang="x-default" href="https://mkhaloo.github.io/nww-website/"><link rel="stylesheet" href="../assets/css/network-layout.css"><link rel="stylesheet" href="../assets/css/national.css"></head>
+</style><link rel="alternate" hreflang="en" href="https://mkhaloo.github.io/nww-website/en/"><link rel="alternate" hreflang="fa" href="https://mkhaloo.github.io/nww-website/fa/"><link rel="alternate" hreflang="ar" href="https://mkhaloo.github.io/nww-website/ar/"><link rel="alternate" hreflang="x-default" href="https://mkhaloo.github.io/nww-website/"><link rel="stylesheet" href="../assets/css/network-layout.css"><link rel="stylesheet" href="../assets/css/national.css"><link rel="stylesheet" href="../assets/css/scene-focus.css"></head>
 <body><a href="#main" class="skip">Skip to content</a>
 <header class="nav"><div class="wrap nav-inner"><a class="brand nww-official-brand" href="#top" aria-label="National Water and Wastewater Engineering Company — project overview"><span class="nww-brand-mark" aria-hidden="true"></span><span class="nww-brand-wordmark" aria-hidden="true"></span></a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="main-nav">☰ Menu</button><nav id="main-nav" class="nav-links" aria-label="Primary navigation"><a href="#top">Overview</a><a href="#ecosystem">Network</a><a href="#platform">Platform</a><a href="#journey">Workflow</a><a href="#evidence">Evidence</a><a href="#architecture">Architecture</a><a href="#roadmap">Roadmap</a><a href="capabilities/" class="profile-link">Institutional profile</a><a href="#demo" class="console-link">Dashboard <span aria-hidden="true">↗</span></a></nav><div class="language-switcher" aria-label="Language"><a data-lang="en" lang="en" href="../en/" aria-current="page">EN</a><a data-lang="fa" lang="fa" href="../fa/">فارسی</a><a data-lang="ar" lang="ar" href="../ar/">العربية</a></div></div></header>
 <main id="main">
@@ -1045,10 +1045,9 @@ function targetCamera(key){
   if(!el)return overviewBox.slice();
   const b=el.getBBox();
   if(!b.width||!b.height)return overviewBox.slice();
-  // Retain the same canvas aspect ratio and generous clearance for moving people and vehicles.
-  const pad=key==="core"?1.5:1.28;
-  const scale=Math.min(4.5,overviewBox[2]/(b.width*pad),overviewBox[3]/(b.height*pad));
-  const w=overviewBox[2]/scale,h=overviewBox[3]/scale;
+  // Fit the selected symbol to its own frame, including tall health buildings.
+  const pad=key==="village"?1.065:1.17;
+  const w=b.width*pad,h=b.height*pad;
   return [b.x+b.width/2-w/2,b.y+b.height/2-h/2,w,h];
 }
 function moveCamera(key,animate){
@@ -1159,4 +1158,4 @@ if(reduced.addEventListener)reduced.addEventListener("change",finishActiveCounte
 heroMotion.addEventListener("click",finishActiveCounters);
 if(!countObserver)window.addEventListener("hashchange",()=>metricCounters.filter(el=>!el.closest("[hidden]")).forEach(startCounter));
 
-</script><noscript><p style="padding:20px;text-align:center">JavaScript is required for the interactive walkthrough and synthetic dashboard. The project description and historical evidence remain available.</p></noscript><script src="../i18n.js?v=rtl-20261223-3" defer></script><script src="../assets/js/national.js" defer></script></body></html>
+</script><noscript><p style="padding:20px;text-align:center">JavaScript is required for the interactive walkthrough and synthetic dashboard. The project description and historical evidence remain available.</p></noscript><script src="../i18n.js?v=rtl-20261223-3" defer></script><script src="../assets/js/national.js" defer></script><script defer src="../assets/js/scene-focus.js"></script></body></html>
