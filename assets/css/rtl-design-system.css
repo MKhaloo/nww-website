@@ -1,0 +1,990 @@
+/* NWW Intelligence — RTL design system
+   Persian + Arabic typography, consistent information hierarchy and responsive cockpit.
+   Font file is self-hosted in /assets/fonts; no external font requests. */
+
+:root{
+  --rtl-ink:#173f50;
+  --rtl-muted:#58727c;
+  --rtl-line:#dce8e7;
+  --rtl-paper:#ffffff;
+  --rtl-surface:#f6faf9;
+  --rtl-water:#147f8b;
+  --rtl-health:#397b64;
+  --rtl-health-soft:#edf6f0;
+  --rtl-quarterly:#80639a;
+  --rtl-radius:16px;
+  --rtl-shadow:0 8px 24px rgba(23,63,80,.055);
+}
+
+html[dir="rtl"]{
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+  font-synthesis:none;
+  font-optical-sizing:auto;
+  font-kerning:normal;
+  text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+html[dir="rtl"] body,
+html[dir="rtl"] button,
+html[dir="rtl"] input,
+html[dir="rtl"] select,
+html[dir="rtl"] textarea{
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+  font-size:15px;
+  font-weight:400;
+  letter-spacing:0;
+}
+html[dir="rtl"] body{
+  color:var(--rtl-ink);
+  line-height:1.85;
+}
+html[dir="rtl"] body *{
+  font-family:inherit;
+  letter-spacing:0;
+}
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4{
+  color:var(--rtl-ink);
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+  font-synthesis:none;
+  letter-spacing:0!important;
+  text-wrap:pretty;
+}
+html[dir="rtl"] main h1{
+  font-size:clamp(2rem,3vw,2.7rem);
+  font-weight:780;
+  line-height:1.48;
+}
+html[dir="rtl"] main h2{
+  font-size:clamp(1.35rem,1.9vw,1.8rem);
+  font-weight:740;
+  line-height:1.55;
+}
+html[dir="rtl"] main h3{
+  font-size:1.02rem;
+  font-weight:700;
+  line-height:1.65;
+}
+html[dir="rtl"] p,
+html[dir="rtl"] li{
+  line-height:1.85;
+}
+html[dir="rtl"] small{
+  line-height:1.65;
+}
+html[dir="rtl"] b,
+html[dir="rtl"] strong{
+  font-weight:700;
+}
+html[dir="rtl"] bdi,
+html[dir="rtl"] [dir="ltr"],
+html[dir="rtl"] code,
+html[dir="rtl"] .number,
+html[dir="rtl"] .count-display,
+html[dir="rtl"] .barval,
+html[dir="rtl"] .day{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
+
+/* Header: balanced logo, navigation and language controls. */
+html[dir="rtl"] .nav{
+  background:rgba(255,255,255,.96);
+  border-bottom:1px solid #dce8e7;
+  box-shadow:0 3px 14px rgba(25,65,78,.035);
+}
+html[dir="rtl"] .nav-inner{
+  min-height:72px;
+  gap:clamp(10px,1.1vw,17px);
+  align-items:center;
+}
+html[dir="rtl"] .nav .nww-official-brand{
+  --brand-height:42px;
+  flex:0 0 auto;
+  min-width:0;
+  direction:ltr;
+  gap:8px;
+}
+html[dir="rtl"] .nav .nww-brand-mark{
+  width:var(--brand-height);
+  height:var(--brand-height);
+  background-position:right center;
+}
+html[dir="rtl"] .nav .nww-brand-wordmark{
+  width:calc(var(--brand-height) * 3.12);
+  height:var(--brand-height);
+  background-position:left center;
+  background-size:auto 100%;
+}
+html[dir="rtl"] .nav-links{
+  flex:1 1 auto;
+  min-width:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:clamp(3px,.45vw,8px);
+  direction:rtl;
+  font-size:.79rem;
+  font-weight:650;
+  white-space:nowrap;
+}
+html[dir="rtl"] .nav-links a{
+  min-height:38px;
+  padding:7px 10px;
+  border-radius:9px;
+  font-size:.79rem;
+  line-height:1.45;
+  white-space:nowrap;
+}
+html[dir="rtl"] .nav-links a.console-link{
+  margin-inline-start:3px;
+  padding-inline:13px;
+  background:#173f53;
+}
+html[dir="rtl"] .language-switcher{
+  flex:0 0 auto;
+  direction:ltr;
+  gap:3px;
+  padding:4px;
+  border:1px solid #dce8e7;
+  border-radius:11px;
+  background:#fff;
+}
+html[dir="rtl"] .language-switcher a{
+  min-height:32px;
+  padding:5px 8px;
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+  font-size:.76rem;
+  font-weight:650;
+  border-radius:8px;
+}
+html[dir="rtl"] .language-switcher a[aria-current="page"]{
+  background:#e6f2ef;
+  color:#126f78;
+}
+
+/* Homepage cockpit: steady three-column proportions and a clear visual centre. */
+html[dir="rtl"] #top.hero{
+  padding:18px 0 22px;
+  background:
+    radial-gradient(ellipse at 51% 48%,rgba(24,126,139,.045),transparent 43%),
+    linear-gradient(180deg,#f5f9f8 0%,#f0f6f5 100%);
+  color:var(--rtl-ink);
+}
+html[dir="rtl"] .hero .wrap.cockpit-grid{
+  display:grid;
+  grid-template-columns:minmax(215px,.92fr) minmax(0,3.48fr) minmax(275px,1.28fr);
+  gap:16px;
+  padding-inline:22px;
+  align-items:stretch;
+}
+html[dir="rtl"] .cockpit-left,
+html[dir="rtl"] .cockpit-right{
+  min-width:0;
+  padding:12px 0;
+  gap:12px;
+  justify-content:center;
+  text-align:right;
+}
+html[dir="rtl"] .cockpit-left .kicker{
+  margin:0 0 1px;
+  color:#167b84;
+  font-size:.76rem;
+  font-weight:700;
+  line-height:1.6;
+  letter-spacing:0;
+}
+html[dir="rtl"] .cockpit-left h1{
+  max-width:13ch;
+  margin:0;
+  color:#183f52;
+  font-size:clamp(2rem,2.35vw,2.42rem);
+  font-weight:780;
+  line-height:1.48;
+  letter-spacing:0;
+}
+html[dir="rtl"] .cockpit-left h1 span{
+  display:block;
+  margin-top:0;
+  color:#167e89;
+  line-height:1.48;
+}
+html[dir="rtl"] .cockpit-left .intro{
+  max-width:31ch;
+  margin:0;
+  color:#526d77;
+  font-size:.88rem;
+  line-height:1.9;
+}
+html[dir="rtl"] .flow-control{
+  display:grid;
+  gap:5px;
+  margin-top:5px;
+}
+html[dir="rtl"] .flow-control small{
+  margin-bottom:2px;
+  color:#294f5c;
+  font-size:.76rem;
+  font-weight:750;
+  line-height:1.6;
+}
+html[dir="rtl"] .flow-control button{
+  min-height:35px;
+  padding:6px 9px;
+  gap:8px;
+  border-radius:9px;
+  font-size:.82rem;
+  font-weight:600;
+  line-height:1.55;
+  text-align:right;
+}
+html[dir="rtl"] .flow-symbol{
+  width:17px;
+  min-width:17px;
+  font-size:.9rem;
+}
+html[dir="rtl"] .flow-description{
+  min-height:0;
+  margin:1px 0 0;
+  color:#5a727c;
+  font-size:.79rem;
+  line-height:1.8;
+}
+html[dir="rtl"] .cockpit-left .actions{
+  display:grid;
+  grid-template-columns:1fr;
+  gap:8px;
+  margin:4px 0 0;
+}
+html[dir="rtl"] .cockpit-left .actions .btn{
+  min-height:39px;
+  padding:8px 12px;
+  border-radius:10px;
+  font-size:.82rem;
+  font-weight:700;
+  line-height:1.5;
+}
+html[dir="rtl"] .cockpit-left .primary{
+  background:#147f8b;
+  color:#fff;
+  box-shadow:0 5px 14px rgba(20,127,139,.13);
+}
+html[dir="rtl"] .cockpit-left .secondary{
+  background:#fff;
+  color:#315867;
+  border-color:#cbdcdd;
+}
+html[dir="rtl"] .explore-hint{
+  gap:9px;
+  margin-top:5px;
+  padding-top:11px;
+  border-color:#dce8e7;
+}
+html[dir="rtl"] .explore-hint strong{
+  font-size:.82rem;
+  line-height:1.65;
+}
+html[dir="rtl"] .explore-hint p{
+  font-size:.77rem;
+  line-height:1.8;
+}
+
+/* Central isometric model remains the visual anchor. */
+html[dir="rtl"] .cockpit-scene{
+  min-width:0;
+  align-self:stretch;
+  padding:13px 14px 11px;
+  border:1px solid #d8e6e7;
+  border-radius:18px;
+  background:linear-gradient(180deg,#fff 0%,#fcfefd 100%);
+  box-shadow:0 10px 28px rgba(28,75,91,.055);
+}
+html[dir="rtl"] .cockpit-scene .visual-top{
+  position:static;
+  inset:auto;
+  width:100%;
+  min-height:34px;
+  margin:0;
+  padding:0 0 9px;
+  color:#254b5b;
+  font-size:.79rem;
+  font-weight:700;
+  line-height:1.6;
+}
+html[dir="rtl"] .cockpit-scene .scene-heading{
+  font-size:inherit;
+  line-height:inherit;
+}
+html[dir="rtl"] .cockpit-scene .motion,
+html[dir="rtl"] .cockpit-scene .camera-back{
+  min-height:32px;
+  padding:5px 10px;
+  border:1px solid #d4e2e3;
+  border-radius:8px;
+  background:#fff;
+  color:#315a68;
+  font-family:inherit;
+  font-size:.74rem;
+  font-weight:650;
+}
+html[dir="rtl"] .cockpit-scene .scene-viewport{
+  position:relative;
+  width:100%;
+  min-height:0;
+  aspect-ratio:838/570;
+  overflow:hidden;
+}
+html[dir="rtl"] .cockpit-scene .scene-viewport>svg{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  max-width:none;
+  max-height:none;
+}
+html[dir="rtl"] #hero-pyramid text{
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+}
+html[dir="rtl"] .cockpit-scene .visual-bottom{
+  position:static;
+  inset:auto;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:7px 14px;
+  min-height:27px;
+  margin:0;
+  padding:9px 0 0;
+  border-top:1px solid #e4eceb;
+  color:#536d77;
+  font-size:.73rem;
+  line-height:1.6;
+}
+html[dir="rtl"] .cockpit-scene .visual-bottom span{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+}
+
+/* Organization explorer: clear heading, calm card, readable information exchange. */
+html[dir="rtl"] .cockpit-right{
+  gap:11px;
+}
+html[dir="rtl"] .rail-section{
+  min-width:0;
+  border:1px solid #dce7e7;
+  border-radius:17px;
+  background:linear-gradient(180deg,#fff 0%,#fbfdfd 100%);
+  box-shadow:var(--rtl-shadow);
+}
+html[dir="rtl"] .rail-explorer,
+html[dir="rtl"] .rail-activity{
+  padding:14px;
+}
+html[dir="rtl"] .explorer-toolbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 10px;
+}
+html[dir="rtl"] .rail-title{
+  margin:0;
+  color:#173f50;
+  font-size:1.1rem;
+  font-weight:750;
+  line-height:1.55;
+  letter-spacing:0;
+}
+html[dir="rtl"] .rail-title span{
+  color:#66808a;
+  font-size:.9em;
+  font-weight:550;
+}
+html[dir="rtl"] .focus-reset{
+  flex:none;
+  padding:5px 6px;
+  color:#54717b;
+  font-family:inherit;
+  font-size:.72rem;
+  line-height:1.5;
+}
+html[dir="rtl"] .explorer-select{
+  margin:0 0 10px;
+}
+html[dir="rtl"] .explorer-select select{
+  width:100%;
+  min-height:39px;
+  padding:7px 10px;
+  border:1px solid #d4e2e3;
+  border-radius:9px;
+  background:#f9fcfb;
+  color:#315866;
+  font-family:inherit;
+  font-size:.81rem;
+  line-height:1.6;
+  text-align:right;
+}
+html[dir="rtl"] .organization-card{
+  min-width:0;
+  padding:0;
+  overflow:hidden;
+  border:1px solid #dce8e8;
+  border-top:3px solid var(--actor-accent,#177f86);
+  border-radius:14px;
+  background:#fff;
+  box-shadow:0 5px 17px rgba(26,71,84,.045);
+}
+html[dir="rtl"] .org-identity{
+  padding:11px 12px;
+  border-bottom:1px solid #e0ebea;
+  background:linear-gradient(130deg,#eaf5f7 0%,#f6faf9 100%);
+}
+html[dir="rtl"] .organization-head{
+  display:flex;
+  align-items:center;
+  gap:9px;
+  margin:0;
+}
+html[dir="rtl"] .organization-emblem{
+  width:36px;
+  height:36px;
+  flex:none;
+  border:1px solid #d5e6e7;
+  border-radius:10px;
+  background:#fff;
+  color:var(--actor-accent,#177f86);
+  font-size:1.1rem;
+}
+html[dir="rtl"] .organization-heading{
+  min-width:0;
+}
+html[dir="rtl"] .organization-heading small{
+  display:block;
+  margin-bottom:2px;
+  color:#187d84;
+  font-size:.72rem;
+  font-weight:700;
+  line-height:1.55;
+}
+html[dir="rtl"] .organization-heading h2{
+  margin:0;
+  color:#173f50;
+  font-size:1.08rem;
+  font-weight:750;
+  line-height:1.55;
+}
+html[dir="rtl"] .organization-content{
+  padding:11px 12px;
+}
+html[dir="rtl"] .org-section-label{
+  display:block;
+  margin:0 0 3px;
+  color:#4d6b76;
+  font-size:.72rem;
+  font-weight:750;
+  line-height:1.55;
+}
+html[dir="rtl"] .org-role p,
+html[dir="rtl"] .organization-content>p{
+  margin:0;
+  color:#405f6b;
+  font-size:.83rem;
+  line-height:1.85;
+}
+html[dir="rtl"] .organization-facts{
+  display:grid;
+  gap:7px;
+  margin:9px 0 0;
+  padding-top:9px;
+  border-top:1px solid #e6eeee;
+}
+html[dir="rtl"] .organization-facts>div{
+  min-width:0;
+}
+html[dir="rtl"] .organization-facts small{
+  display:block;
+  margin-bottom:2px;
+  color:#4c6c77;
+  font-size:.72rem;
+  font-weight:750;
+  line-height:1.5;
+}
+html[dir="rtl"] .organization-facts span{
+  display:block;
+  color:#405e69;
+  font-size:.79rem;
+  line-height:1.8;
+}
+html[dir="rtl"] .org-exchange{
+  margin-top:9px;
+  padding:9px 10px;
+  border:1px solid #dcece9;
+  border-right:3px solid #16838b;
+  border-radius:10px;
+  background:#edf7f5;
+}
+html[dir="rtl"] .org-exchange .org-section-label{
+  color:#147a80;
+}
+html[dir="rtl"] .exchange-route{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:7px;
+  color:#234e5b;
+  font-size:.78rem;
+  font-weight:700;
+  line-height:1.65;
+}
+html[dir="rtl"] .exchange-arrow{
+  color:#16818a;
+  font-size:1rem;
+}
+html[dir="rtl"] .exchange-caption{
+  display:block;
+  margin-top:3px;
+  color:#5a737c;
+  font-size:.72rem;
+  line-height:1.65;
+}
+html[dir="rtl"] .organization-context{
+  margin-top:8px;
+  padding-top:7px;
+  border-top:1px solid #e6eeee;
+  color:#607780;
+  font-size:.7rem;
+  line-height:1.7;
+}
+html[dir="rtl"] .organization-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:7px 10px;
+  margin:0;
+  padding:9px 12px;
+  border-top:1px solid #e6eeee;
+  background:#fbfdfd;
+}
+html[dir="rtl"] .organization-actions a,
+html[dir="rtl"] .organization-actions button{
+  color:#147781;
+  font-family:inherit;
+  font-size:.77rem;
+  font-weight:700;
+  line-height:1.6;
+}
+html[dir="rtl"] .sector-key{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:7px 10px;
+  margin-top:9px;
+  color:#53717b;
+  font-size:.71rem;
+  line-height:1.5;
+}
+html[dir="rtl"] .sector-key span{
+  display:inline-flex;
+  align-items:center;
+  gap:4px;
+}
+
+/* Recorded activity: four equally weighted, easy-to-scan metrics. */
+html[dir="rtl"] .activity-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin:0 0 10px;
+}
+html[dir="rtl"] .activity-header>div p{
+  margin-top:2px;
+  color:#6a8189;
+  font-size:.72rem;
+  line-height:1.55;
+}
+html[dir="rtl"] .activity-link{
+  display:grid;
+  place-items:center;
+  width:31px;
+  height:31px;
+  flex:none;
+  border:1px solid #dce8e7;
+  border-radius:9px;
+  background:#fff;
+  color:#167a83;
+}
+html[dir="rtl"] .cockpit-metrics{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  padding-top:2px;
+}
+html[dir="rtl"] .cockpit-metrics a{
+  display:flex;
+  min-width:0;
+  flex-direction:column;
+  gap:4px;
+  padding:10px;
+  border:1px solid #e0ebea;
+  border-radius:11px;
+  background:linear-gradient(145deg,#f1f8f8,#fbfdfc);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+html[dir="rtl"] .cockpit-metrics a:hover{
+  transform:translateY(-2px);
+  border-color:#a9d2d0;
+  box-shadow:0 5px 14px rgba(22,104,111,.07);
+}
+html[dir="rtl"] .cockpit-metrics .stat-icon{
+  width:17px;
+  height:17px;
+  color:#548a92;
+}
+html[dir="rtl"] .cockpit-metrics strong{
+  display:block;
+  margin:0;
+  color:#17465b;
+  font-size:clamp(1.28rem,1.48vw,1.52rem);
+  font-weight:780;
+  line-height:1.2;
+  letter-spacing:0;
+  font-variant-numeric:tabular-nums;
+}
+html[dir="rtl"] .cockpit-metrics strong .count-display{
+  display:inline;
+  margin:0;
+  color:inherit;
+  font:inherit;
+  line-height:inherit;
+}
+html[dir="rtl"] .cockpit-metrics a>span:not(.stat-icon){
+  margin:0;
+  color:#526e78;
+  font-size:.73rem;
+  font-weight:550;
+  line-height:1.6;
+}
+html[dir="rtl"] .cockpit-note{
+  margin:8px 0 0;
+  color:#617983;
+  font-size:.69rem;
+  line-height:1.7;
+}
+
+/* Keep all secondary pages on the same type scale and spacing rhythm. */
+html[dir="rtl"] .section{
+  padding-block:68px;
+}
+html[dir="rtl"] .head{
+  max-width:820px;
+  margin-bottom:29px;
+}
+html[dir="rtl"] .head .kicker{
+  margin-bottom:8px;
+  color:#167e86;
+  font-size:.74rem;
+  font-weight:750;
+  line-height:1.6;
+  letter-spacing:0;
+}
+html[dir="rtl"] .head h2{
+  margin:0;
+  color:#183f52;
+  font-size:clamp(1.5rem,2.15vw,1.95rem);
+  font-weight:760;
+  line-height:1.55;
+}
+html[dir="rtl"] .head p{
+  max-width:76ch;
+  margin-top:10px;
+  color:#58717c;
+  font-size:.9rem;
+  line-height:1.9;
+}
+html[dir="rtl"] .card,
+html[dir="rtl"] .panel{
+  border-radius:15px;
+}
+html[dir="rtl"] .card{
+  padding:21px;
+}
+html[dir="rtl"] .card h3{
+  margin:0;
+  color:#1a4657;
+  font-size:1rem;
+  font-weight:740;
+  line-height:1.65;
+}
+html[dir="rtl"] .card p{
+  margin-top:8px;
+  color:#58717c;
+  font-size:.85rem;
+  line-height:1.9;
+}
+html[dir="rtl"] .tag{
+  margin-top:13px;
+  font-size:.69rem;
+  letter-spacing:0;
+  line-height:1.55;
+}
+html[dir="rtl"] .step-button{
+  gap:11px;
+  padding:13px 14px;
+  border-radius:11px;
+  font-size:.86rem;
+  line-height:1.7;
+}
+html[dir="rtl"] .step-button small{
+  font-size:.75rem;
+  line-height:1.65;
+}
+html[dir="rtl"] .journey-panel{
+  padding:24px;
+  border-radius:16px;
+}
+html[dir="rtl"] .story-copy h3{
+  font-size:1.35rem;
+  line-height:1.6;
+}
+html[dir="rtl"] .story-copy p{
+  font-size:.87rem;
+  line-height:1.9;
+}
+html[dir="rtl"] .bubble{
+  font-size:.82rem;
+  line-height:1.8;
+}
+html[dir="rtl"] .bubble b{
+  font-size:.76rem;
+}
+html[dir="rtl"] .snapshot{
+  padding:22px;
+}
+html[dir="rtl"] .number{
+  font-size:clamp(1.9rem,3vw,2.7rem);
+  font-weight:780;
+  line-height:1.25;
+}
+html[dir="rtl"] .snapshot .desc,
+html[dir="rtl"] .evidence-metric p{
+  font-size:.82rem;
+  line-height:1.75;
+}
+html[dir="rtl"] .metric strong,
+html[dir="rtl"] .evidence-metric strong{
+  font-size:1.35rem;
+  line-height:1.3;
+}
+html[dir="rtl"] .metric small,
+html[dir="rtl"] .evidence-metric small{
+  font-size:.73rem;
+  line-height:1.65;
+}
+html[dir="rtl"] .chart-title{
+  font-size:.9rem;
+  line-height:1.6;
+}
+html[dir="rtl"] .table-panel table{
+  font-size:.82rem;
+}
+html[dir="rtl"] .table-panel th,
+html[dir="rtl"] .table-panel td{
+  padding:9px 10px;
+  line-height:1.7;
+}
+html[dir="rtl"] .layer-title b{
+  font-size:.95rem;
+  line-height:1.6;
+}
+html[dir="rtl"] .layer-title small{
+  font-size:.75rem;
+  line-height:1.6;
+}
+html[dir="rtl"] .roadmap .card{
+  padding:18px;
+}
+html[dir="rtl"] .footer{
+  padding:13px 0;
+  color:#607983;
+  font-size:.73rem;
+  line-height:1.7;
+}
+html[dir="rtl"] .footer .foot{
+  gap:12px 18px;
+}
+html[dir="rtl"] .footer .foot>span:nth-child(2){
+  max-width:56ch;
+  line-height:1.7;
+}
+
+/* Tablet and mobile: avoid squeezing three columns or shrinking the text. */
+@media (max-width:1119px){
+  html[dir="rtl"] .hero .wrap.cockpit-grid{
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    gap:15px;
+    padding-inline:20px;
+    align-items:start;
+  }
+  html[dir="rtl"] .cockpit-left{
+    grid-column:1;
+    grid-row:1;
+    padding-top:8px;
+  }
+  html[dir="rtl"] .cockpit-right{
+    grid-column:2;
+    grid-row:1;
+  }
+  html[dir="rtl"] .cockpit-scene{
+    grid-column:1/-1;
+    grid-row:2;
+    width:100%;
+  }
+  html[dir="rtl"] .cockpit-left h1{
+    font-size:clamp(1.9rem,3.4vw,2.35rem);
+  }
+}
+@media (max-width:760px){
+  html[dir="rtl"] .nav-inner{
+    min-height:0;
+    display:flex;
+    flex-wrap:wrap;
+    gap:5px 10px;
+    padding-block:8px;
+  }
+  html[dir="rtl"] .nav .nww-official-brand{
+    --brand-height:39px;
+    order:0;
+    max-width:calc(100% - 120px);
+  }
+  html[dir="rtl"] .nav .nww-brand-wordmark{
+    width:calc(var(--brand-height) * 3.05);
+  }
+  html[dir="rtl"] .language-switcher{
+    order:1;
+    margin-inline-start:auto;
+  }
+  html[dir="rtl"] .nav-links{
+    order:2;
+    flex:0 0 100%;
+    width:100%;
+    max-width:100%;
+    justify-content:flex-start;
+    overflow-x:auto;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+    padding:3px 0;
+  }
+  html[dir="rtl"] .nav-links::-webkit-scrollbar{
+    display:none;
+  }
+  html[dir="rtl"] .nav-links a{
+    flex:none;
+    min-height:35px;
+    padding:6px 9px;
+    font-size:.75rem;
+  }
+  html[dir="rtl"] .hero .wrap.cockpit-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:16px;
+    padding-inline:14px;
+  }
+  html[dir="rtl"] .cockpit-left,
+  html[dir="rtl"] .cockpit-scene,
+  html[dir="rtl"] .cockpit-right{
+    grid-column:1;
+    grid-row:auto;
+    width:100%;
+  }
+  html[dir="rtl"] .cockpit-left{
+    padding:5px 0 0;
+    gap:10px;
+  }
+  html[dir="rtl"] .cockpit-left h1{
+    max-width:16ch;
+    font-size:2rem;
+    line-height:1.45;
+  }
+  html[dir="rtl"] .cockpit-left .intro{
+    max-width:48ch;
+    font-size:.88rem;
+  }
+  html[dir="rtl"] .cockpit-left .actions{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  html[dir="rtl"] .cockpit-scene{
+    padding:11px 10px;
+  }
+  html[dir="rtl"] .cockpit-scene .scene-viewport{
+    aspect-ratio:838/570;
+  }
+  html[dir="rtl"] .cockpit-right{
+    gap:12px;
+    padding:0;
+  }
+  html[dir="rtl"] .rail-explorer,
+  html[dir="rtl"] .rail-activity{
+    padding:13px;
+  }
+  html[dir="rtl"] .organization-heading h2{
+    font-size:1.05rem;
+  }
+  html[dir="rtl"] .cockpit-metrics strong{
+    font-size:1.35rem;
+  }
+  html[dir="rtl"] .section{
+    padding-block:42px;
+  }
+  html[dir="rtl"] .head{
+    margin-bottom:21px;
+  }
+  html[dir="rtl"] .head h2{
+    font-size:1.45rem;
+  }
+  html[dir="rtl"] .card{
+    padding:17px;
+  }
+  html[dir="rtl"] .journey-panel{
+    padding:17px;
+  }
+  html[dir="rtl"] .footer .foot{
+    display:flex;
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+}
+@media (max-width:420px){
+  html[dir="rtl"] .nav .nww-official-brand{
+    --brand-height:35px;
+    max-width:calc(100% - 112px);
+  }
+  html[dir="rtl"] .nav .nww-brand-wordmark{
+    width:calc(var(--brand-height) * 2.95);
+  }
+  html[dir="rtl"] .language-switcher a{
+    min-height:29px;
+    padding:4px 6px;
+    font-size:.7rem;
+  }
+  html[dir="rtl"] .cockpit-left .actions{
+    grid-template-columns:1fr;
+  }
+  html[dir="rtl"] .cockpit-metrics a{
+    padding:9px;
+  }
+}
+@media (prefers-reduced-motion:reduce){
+  html[dir="rtl"] *,
+  html[dir="rtl"] *::before,
+  html[dir="rtl"] *::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+}
