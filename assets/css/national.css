@@ -1,0 +1,16 @@
+#demo .national{background:#123e50;color:white;border-radius:18px;margin:0 0 28px;padding:clamp(16px,3vw,32px);line-height:1.8}
+#demo .national h3{font-size:1.32rem;margin:0;color:white;line-height:1.5}
+#demo .national p,#demo .national dt,#demo .national a{color:#e3f5f6;font-size:.95rem;margin:0}
+#demo .national a{display:inline-flex;text-decoration:underline;align-items:center;min-height:44px}
+#demo .national dl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:18px 0;gap:12px}
+#demo .national dl div{border-block-start:1px solid #588291;padding-top:12px}
+#demo .national dd{color:white;font-size:clamp(1.3rem,2.4vw,2rem);line-height:1.5;margin:0;font-weight:700;direction:ltr;text-align:left}
+html[dir=rtl] #demo .national dd{text-align:right}
+#demo .national .status{color:#a9f2dc;font-weight:600}
+#demo .national .status[data-warning]{color:#ffdda5}
+@media(max-width:850px){#demo .national dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:359px){#demo .national dl{grid-template-columns:1fr}}
+html[lang=en] #main #top .cockpit-left h1,html[lang=ar] #main #top .cockpit-left h1{font-size:clamp(1.85rem,3vw,3.05rem)!important;line-height:1.34!important}
+html body #demo :is(.axis span,.chart-title small,.axis){color:#365360!important}
+#demo .table-scroll:focus-visible{outline:3px solid #005ac2;outline-offset:2px}
+html body #demo .pill.missing{color:#8a3828!important;background:#fff0e9}
