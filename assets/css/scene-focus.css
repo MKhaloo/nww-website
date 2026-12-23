@@ -72,30 +72,65 @@ html[dir=rtl] #main #top .inspecting .camera-back:before{content:'→'}
 #main #top .inspecting .explorer-select:has(select:not(:focus))::before{content:"";position:absolute;left:12px;top:42%;height:6px;width:6px;border:solid #17475a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none;z-index:1}
 html[dir=ltr] #main #top .inspecting .explorer-select:has(select:not(:focus))::before{left:auto;right:12px}
 #main #top .inspecting .explorer-select select:not(:focus){appearance:none}
-/* The diagram owns the organization picker, guide and selected role. */
-#main #top .cockpit-scene{position:relative}
-#main #top .cockpit-scene :is(#hero-scene-title,#hero-organization-card[hidden]),#main #top .inspecting .network-guide{display:none!important}
-#main #top .cockpit-scene:not(.inspecting) .visual-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 0 10px;margin:0}
-#main #top .cockpit-scene:not(.inspecting) .scene-heading{flex:0 1 auto;min-width:0}
-#main #top .cockpit-scene:not(.inspecting) .explorer-select{max-width:245px;width:auto;flex:1 1 160px;min-width:0;margin:0}
-#main #top .cockpit-scene:not(.inspecting) :is(#hero-actor-select,.network-guide,.motion){font:inherit;font-size:.88rem;min-height:44px;border-radius:10px;line-height:1.5;padding:7px 11px;border:1px solid #c7dcde;color:#214958;background-color:white}
-#main #top .cockpit-scene:not(.inspecting) #hero-actor-select{width:100%;cursor:pointer;background-color:#f3f9f8}
-#main #top .cockpit-scene:not(.inspecting) .network-guide{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#095e67;font-weight:650}
-#main #top .network-guide:before{content:'i';font:700 13px Georgia;border:1.5px solid currentColor;width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
-#main #top .cockpit-scene:not(.inspecting) .network-guide:is(:hover,[aria-expanded=true]){background:#e7f5f3;border-color:#72b5b5}
-#main #top .network-guide[aria-expanded=true]:before{content:'×';font:18px Arial}
-html body #main #top .cockpit-scene:not(.inspecting) #hero-organization-card:not([hidden]){
- display:block;position:absolute;z-index:8;inset:var(--guide-top,76px) auto auto 14px;width:min(430px,calc(100% - 28px));max-height:min(65vh,calc(100% - var(--guide-top,76px) - 12px));overflow:auto;overscroll-behavior:contain;text-align:start;background:#fff;border:1px solid #c4dcdf;border-top:3px solid #117985;border-radius:14px;box-shadow:0 12px 32px #102e4229;margin:0;grid-area:auto;scrollbar-width:thin
+/* Navigation and overview */
+#main-nav{overflow:visible}
+#main-nav .more-nav{position:relative;display:block;font:inherit;background:none;border:0;padding:0;margin:0;box-shadow:none}
+#main-nav .more-nav summary{display:flex;align-items:center;justify-content:center;gap:10px;font:inherit;font-size:.89rem;color:#254755;min-height:44px;cursor:pointer;padding:7px 12px;list-style:none;border-radius:10px}
+#main-nav .more-nav summary::-webkit-details-marker{display:none}
+#main-nav .more-nav summary:after{content:"";border-right:1.6px solid;border-bottom:1.6px solid;width:6px;height:6px;transform:rotate(45deg)}
+#main-nav .more-nav[open] summary:after{transform:rotate(225deg)}
+#main-nav .more-nav[open] summary,#main-nav .more-nav:has([aria-current]) summary{background:#e8f3f2;color:#075f69}
+#main-nav .more-nav>div{position:absolute;inset-block-start:calc(100% + 5px);inset-inline-start:0;background:white;padding:7px;border:1px solid #d8e6e6;border-radius:14px;box-shadow:0 12px 28px #10384a1c;min-width:210px;z-index:50}
+#main-nav .more-nav a{display:flex;justify-content:flex-start}
+#main #top .cockpit-scene :is(#hero-scene-title,#hero-organization-card[hidden]),#main #top .cockpit-scene:not(.inspecting) .scene-heading{display:none!important}
+html body #main #top .cockpit-grid{align-items:center}
+html body #main #top .cockpit-left{gap:21px;align-self:center;justify-content:center}
+html body #main #top .cockpit-left h1{font-size:clamp(2.25rem,3.65vw,4rem)!important;line-height:1.35!important}
+html body #main #top .cockpit-left .intro{font-size:clamp(1rem,1.22vw,1.19rem);line-height:1.95;color:#365662;text-wrap:pretty}
+html body #main #top .cockpit-left .actions{align-items:center;margin:4px 0 0;gap:16px}
+html body #main #top .actions a.btn.primary{display:inline-flex;flex:none;gap:18px;width:fit-content;max-width:100%;align-items:center;padding:12px 22px;font-size:1rem;min-height:50px;border-radius:12px;background:#096f79;color:white}
+html body #main #top .actions a.btn.primary:hover{background:#075561}
+html body #main #top .actions .demo-shortcut{display:none;color:#075865}
+#main #top .cockpit-scene:not(.inspecting) .visual-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 9px;margin:0}
+#main #top .cockpit-scene:not(.inspecting) .explorer-select{flex:0 1 225px;min-width:0;margin:0}
+#main #top .cockpit-scene:not(.inspecting) #hero-actor-select{font:inherit;font-weight:650;font-size:.94rem;min-height:44px;cursor:pointer;width:100%;background-color:#edf6f5;border:1px solid transparent;color:#104959;padding:6px 10px;border-radius:10px}
+html body #main #top .cockpit-scene .visual-top #hero-motion{flex:none;position:relative;display:grid;place-items:center;width:44px;height:44px;min-height:44px;background:#f2f7f7;color:#174658;font-size:0;border-radius:50%;border:0;padding:0;margin:0}
+#main #top #hero-motion:before{content:"";width:5px;height:14px;box-sizing:content-box;border-inline:4px solid currentColor}
+#main #top #hero-motion[aria-pressed=true]:before{width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;border-right:0;margin-left:3px}
+#main #top .route-strip:not([hidden]){display:block;margin-top:6px;padding:10px 0 0;border-top:1px solid #d8e6e5}
+#main #top .routes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
+#main #top .routes button,#main #top .route-caption button{font:inherit;cursor:pointer;border:none;border-radius:9px;min-height:44px;padding:6px 5px;background:transparent;color:#274858;font-size:.9rem;line-height:1.45}
+#main #top .routes button{display:flex;align-items:center;justify-content:center;gap:8px;font-weight:600;--path:#007d7f}
+#main #top .routes button[data-flow-mode=feedback]{--path:#4d68b0}
+#main #top .routes button[data-flow-mode=health]{--path:#a4661e}
+#main #top .routes button[data-flow-mode=quarterly]{--path:#805196}
+#main #top .routes button i{width:10px;height:10px;border-radius:50%;flex:none;background:var(--path)}
+#main #top .routes button:hover,#main #top .route-caption button:hover{background:#eff5f6}
+#main #top .routes button[aria-pressed=true]{background:color-mix(in srgb,var(--path) 9%,white);box-shadow:inset 0 0 0 1px var(--path);color:#123549}
+#main #top .route-caption{display:flex;align-items:center;justify-content:center;gap:8px;padding:5px 8px;background:#f4f8f8;border-radius:9px;min-height:44px}
+#main #top #flow-description{color:#425e6c;font-size:.88rem;line-height:1.65;text-align:center;min-height:0;margin:0}
+#main #top .route-caption button{color:#075967;white-space:nowrap;text-decoration:underline}
+@container(max-width:610px){
+ #main #top .routes{grid-template-columns:1fr 1fr}
+ #main #top .routes button{justify-content:flex-start;padding-inline:9px;font-size:.84rem}
+ #main #top .route-caption{flex-wrap:wrap;gap:0}
 }
-#main #top .cockpit-scene:not(.inspecting) .organization-content{display:grid;grid-template-columns:1fr;padding:14px;gap:12px}
-#main #top .cockpit-scene:not(.inspecting) .organization-content>*{grid-column:1;margin:0}
-#main #top .cockpit-scene:not(.inspecting) .organization-content :is(p,small,span),#main #top .cockpit-scene:not(.inspecting) .organization-actions a{font-size:.91rem;line-height:1.75;color:#244958}
-#main #top .cockpit-scene:not(.inspecting) .organization-actions a{display:inline-flex;align-items:center;min-height:44px;color:#08626b}
-#main #top .cockpit-scene:not(.inspecting) .organization-facts{display:grid;gap:10px}
-#main #top .cockpit-scene:not(.inspecting) .organization-facts span{display:block}
-#main #top .cockpit-scene:not(.inspecting) .organization-content small{font-weight:750;color:#085e68}
-@container(max-width:530px){
- #main #top .cockpit-scene:not(.inspecting) .explorer-select{order:3;flex-basis:100%;max-width:none}
- #main #top .cockpit-scene:not(.inspecting) .visual-top{gap:5px}
- #main #top .cockpit-scene:not(.inspecting) :is(.network-guide,.motion){font-size:.81rem;padding-inline:7px;white-space:normal}
+@media(max-width:1250px){
+ #main-nav .more-nav{grid-column:1/-1;order:5}
+ #main-nav .more-nav>div{position:static;box-shadow:none;width:100%;display:grid;grid-template-columns:1fr 1fr;padding:5px}
+ #main-nav .more-nav a{justify-content:center}
+ html body #main #top .actions .demo-shortcut{display:inline-flex;flex:0 1 auto;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:5px;font-weight:650}
 }
+@media(max-width:900px){
+ html body #main #top .cockpit-left{gap:10px}
+ html body #main #top .cockpit-left h1{font-size:clamp(1.85rem,6.8vw,2.45rem)!important}
+ html body #main #top .actions a.btn.primary{font-size:.92rem;padding:9px 13px;gap:9px;min-height:46px}
+ html body #main #top .cockpit-left .actions{gap:6px 12px}
+}
+#main #top .routes button{background:#f3f7f7}
+#main #top .routes button:hover{box-shadow:inset 0 0 0 1px var(--path)}
+#main #top .route-caption{background:transparent;padding:7px 4px 0;min-height:36px}
+#main #top #flow-description{font-size:.85rem}
+#main #top .routes{gap:6px}
+#main #top .cockpit-scene .visual-top #hero-motion:hover{background:#deefee}
+@media(min-width:1251px){#main-nav .more-nav summary{white-space:nowrap}}
