@@ -1,5 +1,4 @@
 #main #top .focus-layout{display:contents}
-html body #main #top .cockpit-grid>.cockpit-right.inside-scene{display:none!important}
 #main #top .cockpit-scene{container-type:inline-size}
 #main #top .inspecting{display:flex;flex-direction:column;gap:0;overflow:visible}
 #main #top .inspecting :is(#hero-focus-caption,#hero-flow-legend,#hero-scene-title){display:none!important}
@@ -73,3 +72,30 @@ html[dir=rtl] #main #top .inspecting .camera-back:before{content:'→'}
 #main #top .inspecting .explorer-select:has(select:not(:focus))::before{content:"";position:absolute;left:12px;top:42%;height:6px;width:6px;border:solid #17475a;border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none;z-index:1}
 html[dir=ltr] #main #top .inspecting .explorer-select:has(select:not(:focus))::before{left:auto;right:12px}
 #main #top .inspecting .explorer-select select:not(:focus){appearance:none}
+/* The diagram owns the organization picker, guide and selected role. */
+#main #top .cockpit-scene{position:relative}
+#main #top .cockpit-scene :is(#hero-scene-title,#hero-organization-card[hidden]),#main #top .inspecting .network-guide{display:none!important}
+#main #top .cockpit-scene:not(.inspecting) .visual-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:0 0 10px;margin:0}
+#main #top .cockpit-scene:not(.inspecting) .scene-heading{flex:0 1 auto;min-width:0}
+#main #top .cockpit-scene:not(.inspecting) .explorer-select{max-width:245px;width:auto;flex:1 1 160px;min-width:0;margin:0}
+#main #top .cockpit-scene:not(.inspecting) :is(#hero-actor-select,.network-guide,.motion){font:inherit;font-size:.88rem;min-height:44px;border-radius:10px;line-height:1.5;padding:7px 11px;border:1px solid #c7dcde;color:#214958;background-color:white}
+#main #top .cockpit-scene:not(.inspecting) #hero-actor-select{width:100%;cursor:pointer;background-color:#f3f9f8}
+#main #top .cockpit-scene:not(.inspecting) .network-guide{display:inline-flex;align-items:center;gap:8px;cursor:pointer;color:#095e67;font-weight:650}
+#main #top .network-guide:before{content:'i';font:700 13px Georgia;border:1.5px solid currentColor;width:18px;height:18px;display:grid;place-items:center;border-radius:50%}
+#main #top .cockpit-scene:not(.inspecting) .network-guide:is(:hover,[aria-expanded=true]){background:#e7f5f3;border-color:#72b5b5}
+#main #top .network-guide[aria-expanded=true]:before{content:'×';font:18px Arial}
+html body #main #top .cockpit-scene:not(.inspecting) #hero-organization-card:not([hidden]){
+ display:block;position:absolute;z-index:8;inset:var(--guide-top,76px) auto auto 14px;width:min(430px,calc(100% - 28px));max-height:min(65vh,calc(100% - var(--guide-top,76px) - 12px));overflow:auto;overscroll-behavior:contain;text-align:start;background:#fff;border:1px solid #c4dcdf;border-top:3px solid #117985;border-radius:14px;box-shadow:0 12px 32px #102e4229;margin:0;grid-area:auto;scrollbar-width:thin
+}
+#main #top .cockpit-scene:not(.inspecting) .organization-content{display:grid;grid-template-columns:1fr;padding:14px;gap:12px}
+#main #top .cockpit-scene:not(.inspecting) .organization-content>*{grid-column:1;margin:0}
+#main #top .cockpit-scene:not(.inspecting) .organization-content :is(p,small,span),#main #top .cockpit-scene:not(.inspecting) .organization-actions a{font-size:.91rem;line-height:1.75;color:#244958}
+#main #top .cockpit-scene:not(.inspecting) .organization-actions a{display:inline-flex;align-items:center;min-height:44px;color:#08626b}
+#main #top .cockpit-scene:not(.inspecting) .organization-facts{display:grid;gap:10px}
+#main #top .cockpit-scene:not(.inspecting) .organization-facts span{display:block}
+#main #top .cockpit-scene:not(.inspecting) .organization-content small{font-weight:750;color:#085e68}
+@container(max-width:530px){
+ #main #top .cockpit-scene:not(.inspecting) .explorer-select{order:3;flex-basis:100%;max-width:none}
+ #main #top .cockpit-scene:not(.inspecting) .visual-top{gap:5px}
+ #main #top .cockpit-scene:not(.inspecting) :is(.network-guide,.motion){font-size:.81rem;padding-inline:7px;white-space:normal}
+}
