@@ -1,0 +1,107 @@
+/* Responsive network overview */
+html body .hero .wrap.cockpit-grid{display:grid;grid-template-columns:minmax(340px, .85fr) minmax(0,1.5fr);max-width:1500px;gap:24px 3vw;padding:0 clamp(16px,3vw,48px);align-items:center;min-height:0}
+#top{padding:clamp(20px,3vw,44px) 0;min-height:0;height:auto}
+#top .cockpit-left,#top .cockpit-right,#top .cockpit-scene{width:100%;max-width:none;min-width:0;grid-area:auto;height:auto;min-height:0;align-self:center}
+#top .cockpit-left{display:flex;flex-direction:column;gap:16px;align-items:stretch}
+#top .kicker{font-size:.86rem;color:#076277;gap:8px;line-height:1.6}
+#top h1{font-size:clamp(2rem,3.35vw,3.45rem);line-height:1.34;font-weight:800;text-wrap:balance;margin:0;max-width:none}
+#top h1 span{display:block;color:#007381}
+#top .intro{font-size:1.05rem;line-height:1.85;color:#345363;margin:0;max-width:50ch}
+#top .actions{order:0;display:flex;flex-wrap:wrap;gap:10px;margin:0}
+#top .actions a{font-size:.94rem;min-height:48px;padding:10px 16px;flex:1 1 auto}
+#top .flow-control{order:1;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #c4d9dc;padding-top:16px;margin:4px 0 0}
+#top .flow-control small{width:100%;font-size:.9rem}
+#top .flow-control button{width:auto;min-height:44px;padding:7px 11px;font-size:.875rem;border:1px solid #cedfe3;border-radius:9px;background:white;color:#254959}
+#top .flow-control button[aria-pressed=true]{background:#d9f2f1;border-color:#067781;color:#064959}
+#top .flow-description{order:2;font-size:.88rem;line-height:1.65;color:#405e6c;margin:0;min-height:3.3em}
+#top .explore-hint{display:none}
+#top .scene-viewport{position:relative;aspect-ratio:838/570;min-height:0;height:auto;flex:none;width:100%}
+#top .scene-viewport>svg{position:absolute;inset:0;width:100%;height:100%;max-height:none}
+#top .visual-top,#top .visual-bottom{font-size:.875rem;gap:10px;flex-wrap:wrap}
+#top .cockpit-right{grid-column:1/-1;display:block}
+#top .rail-explorer{display:grid;grid-template-columns: minmax(200px,1fr) 3fr;gap:14px 24px;padding:20px;align-items:start}
+#top .rail-title,.proof-strip .rail-title{font-size:1.125rem;line-height:1.6}
+#top #hero-actor-title{font-size:1.25rem;line-height:1.5}
+#top .organization-card{grid-area:1/2/4/3;display:grid;grid-template-columns:1fr 2.4fr;align-items:stretch}
+#top .organization-content{font-size:.94rem;line-height:1.75}
+#top .organization-content :is(p,span,small,a),#top .organization-context,#top .explorer-select select{font-size:.875rem;line-height:1.7}
+#top .organization-actions,#top .organization-context{grid-column:1/-1}
+#top .explorer-select{grid-column:1}
+body .nav-links a,body .language-switcher a{font-size:.875rem;min-height:44px}
+body :is(button,select,.btn,summary){min-height:44px}
+html body :focus-visible{outline:3px solid #005ac2!important;outline-offset:3px;box-shadow:0 0 0 3px white}
+main>.section .head h2{font-size:clamp(1.65rem,3vw,2.7rem);line-height:1.5;text-wrap:balance;margin-block:8px 12px}
+main>.section .head p{max-width:68ch;font-size:1.04rem;line-height:1.9}
+main>.section{padding-block:clamp(30px,4vw,70px)}
+.menu-toggle{display:none}
+@media(max-width:1250px){
+body .nav .nav-inner{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;padding:8px 16px;height:auto}
+body .nav .nav-links{display:none}
+body .nav .nav-links.open{display:grid;order:4;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;max-height:55vh;overflow:auto}
+body .nav .nav-links a{justify-content:center;white-space:normal}
+.menu-toggle{display:block;border:1px solid #c1d6db;background:white;color:#123c51;border-radius:9px;padding:6px 12px;font:inherit}
+body .nav .language-switcher{margin-inline-start:auto}
+}
+@media(max-width:900px){
+html body .hero .wrap.cockpit-grid{grid-template-columns:100%;gap:18px;max-width:760px}
+#top .cockpit-left{gap:12px}
+#top .intro{max-width:none}
+#top .rail-explorer,#top .organization-card{display:flex;flex-direction:column;align-items:stretch}
+#top .flow-description{min-height:0}
+#top h1{font-size:clamp(1.8rem,6.6vw,2.45rem)}
+#top .rail-explorer{padding:14px}
+}
+@media(max-width:600px){
+body .nav .nav-inner{padding:6px 10px;gap:5px}
+body .nav .nww-official-brand{min-width:0;max-width:32vw;width:32vw;flex:0 1 32vw}
+body .nav .nww-brand-wordmark{min-width:0;flex-shrink:1;background-size:contain}
+body .nav .language-switcher a{font-size:.8rem;padding:4px 6px;min-width:32px}
+body .nav .language-switcher{gap:0;padding:1px}
+.menu-toggle{padding:4px 8px;font-size:.875rem}
+#top .flow-control button{flex:1 0 auto;justify-content:center;font-size:.83rem;padding:6px 8px}
+#top .actions a{padding:9px;font-size:.87rem}
+#top .intro{font-size:1rem}
+#top .visual-top,#top .visual-bottom{font-size:.8rem}
+}
+@media(prefers-reduced-motion:reduce){html body *,html{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+#top .rail-explorer{grid-template-rows:auto auto 1fr}
+#top .organization-content{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#top .organization-content .org-role{grid-column:1/-1}
+@media(max-width:900px){#top .organization-content{display:block}}
+@media(max-width:600px){body .nav .nww-brand-mark{display:none!important}body .nav .language-switcher{margin-inline-start:auto!important}body .nav .nww-brand-wordmark{width:100%;height:42px}}
+html body #main #top.hero .wrap.cockpit-grid{grid-template-columns:minmax(340px,.85fr) minmax(0,1.5fr);max-width:1500px!important;gap:24px 3vw;padding-inline:3vw}
+html body #main #top .cockpit-left h1{font-size:clamp(2rem,3.35vw,3.45rem)!important}
+html body #main #top .intro{font-size:1.05rem;max-width:50ch;color:#345363}
+html body #main #top .explore-hint{display:none!important}
+html body #main #top .actions{display:flex}
+html body #main #top .actions .btn{width:auto;min-height:46px;font-size:.92rem}
+html body #main #top .flow-control{display:flex}
+html body #main #top .flow-control button,html body #main #top .motion,html body #main #top select{font-size:.875rem;min-height:44px}
+html body #main #top .flow-description,html body #main #top .organization-content :is(small,span,p),html body #main #top .visual-bottom,html body #main #top .organization-context{font-size:.875rem;color:#365663}
+html body #main :is(.faq-item,.closing-cta,.audience-grid) p{font-size:1rem;line-height:1.85;color:#385764}
+html body #main .head p{font-size:1.04rem;line-height:1.9}
+html body #main .head h2{font-size:clamp(1.65rem,3vw,2.7rem);line-height:1.5}
+html body #main #top .organization-card{display:grid}
+html body #main #top .rail-explorer{display:grid}
+html body #main #top #hero-actor-kind,html body #main #top .org-section-label{color:#095863}
+html body #main #top .organization-actions a{color:#065966}
+html body .nav .nav-links a{font-size:.875rem;min-height:44px}
+@media(max-width:1250px){
+html body header.nav .wrap.nav-inner{display:flex!important;flex-wrap:wrap!important;gap:6px!important;height:auto!important}
+html body header.nav .nav-inner #main-nav{display:none!important}
+html body header.nav .nav-inner #main-nav.open{display:grid!important;flex:1 0 100%;grid-template-columns:1fr 1fr}
+}
+@media(max-width:900px){
+html body #main #top.hero .wrap.cockpit-grid{grid-template-columns:100%;padding-inline:16px;gap:18px}
+html body #main #top .cockpit-left h1{font-size:clamp(1.8rem,6.6vw,2.45rem)!important}
+html body #main #top .organization-card,html body #main #top .rail-explorer{display:flex;flex-direction:column}
+html body #main #top .intro{font-size:1rem}
+html body #main #top .actions .btn{font-size:.87rem;padding:8px}
+}
+html body :is(.rail-title span,.proof-header p,.proof small,.foot span,.dash-top p,.dash .disclaimer,.tier-copy small,.health-link small,.core-node small,button[data-actor] small,.snapshot-header small,.snapshot-foot,button[data-stage]:not([aria-pressed=true]) small,.wrap>.disclaimer,.faq-heading p){color:#405d68!important}
+html body #main .section:not(.night) .head .kicker{color:#06636d}
+html body #main #proof-title{color:#234954}
+@media(max-width:960px){#ecosystem .field-layout{grid-template-columns:minmax(0,1fr)}#ecosystem .field-key{min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}}
+html body #main #top .cockpit-grid>.cockpit-left,html body #main #top .cockpit-grid>.cockpit-scene{grid-column:auto;grid-row:auto;order:0}
+html body #main #top .cockpit-grid>.cockpit-right{grid-row:auto;grid-column:1/-1;order:1}
+html body #main #top .cockpit-grid>.cockpit-scene{align-self:center!important}
