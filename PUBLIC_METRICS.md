@@ -1,0 +1,17 @@
+# Public weekly summary
+
+The site displays the archived December 12–18, 2026 national report until an approved public endpoint is configured. The separate simulator always uses fictional data.
+
+## Connecting an aggregate service
+
+Add a meta element named `nww-public-weekly` with the absolute HTTPS endpoint as its content to the head of each localized entry page and the root page. The endpoint must allow the website origin via CORS. Requests omit credentials, bypass caches and reject redirects. Do not include credentials in the URL. Never expose a bot token, chat data or operational database to this site.
+
+Serve only these fields as a JSON object. This is a synthetic example.
+
+```json
+{"version":1,"start":"2026-12-12","end":"2026-12-18","updated":"2026-12-18T16:30:00Z","partial":false,"continuity":75.5,"comparable":40,"groups":42,"messages":6000,"readings":3200}
+```
+
+Use seven consecutive calendar dates for the reporting window and an ISO UTC publication time. Compute continuity on the server as 100 times the number of eligible membership-days with a valid direct or delegated report divided by all eligible membership-days in comparable groups. Count each membership-day once. Exclude groups without a verified denominator. If there is no denominator, return an unavailable response. Messages count non-bot messages. Readings count extracted numeric chlorine entries. Mark incomplete source coverage with partial. Suppress data that lacks approval before it leaves the operational environment.
+
+The dashboard polls every 30 seconds while visible. After 90 seconds it labels the snapshot delayed. On timeout, invalid fields, a regressing timestamp or service failure, the site identifies the archived figures and restores their source link. The simulator never populates the national report.
