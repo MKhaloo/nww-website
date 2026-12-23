@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mkhaloo.github.io/nww-website/sitemap.xml
