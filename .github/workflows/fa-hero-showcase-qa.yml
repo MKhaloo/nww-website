@@ -103,6 +103,9 @@ jobs:
                   grid: rect(grid),
                   gridColumns: getComputedStyle(grid).gridTemplateColumns,
                   scene: rect(scene),
+                  sceneFlow: scene.dataset.flow || null,
+                  routeCaptionDisplay: getComputedStyle(scene.querySelector('.route-caption')).display,
+                  sceneHeadingDisplay: getComputedStyle(scene.querySelector('.scene-heading')).display,
                   copy: rect(document.querySelector('#top .cockpit-left')),
                   sceneChildren: [...scene.children].map(el => ({
                     tag: el.tagName.toLowerCase(),
@@ -182,7 +185,7 @@ jobs:
             const failed = results.some(r =>
               r.horizontalOverflow ||
               !r.fontLoaded ||
-              ((r.name === 'desktop' || r.name === 'wide-desktop') && !(r.scene.width > r.copy.width)) ||
+              ((r.name === 'desktop' || r.name === 'wide-desktop') && (!(r.scene.width > r.copy.width) || r.sceneFlow !== 'all' || r.routeCaptionDisplay !== 'none' || r.sceneHeadingDisplay !== 'none')) ||
               r.routeButtons !== 4 ||
               r.routeIcons !== 4 ||
               r.svgCallouts !== 4 ||
