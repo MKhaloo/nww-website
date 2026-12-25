@@ -681,3 +681,28 @@ html[lang="fa"] body #main #top .cockpit-scene .visual-top #hero-motion:hover{
   color:var(--fa-primary-hover)!important;
   background:#D8EBE5!important;
 }
+
+/* Charts use one restrained teal scale; secondary categories remain semantic. */
+html[lang="fa"] .bar{
+  background:linear-gradient(180deg,#8AC9B6,#0C7779)!important;
+}
+html[lang="fa"] .progress span{background:#DCE8E3!important}
+html[lang="fa"] .progress span.on,
+html[lang="fa"] .barline i,
+html[lang="fa"] #evidence .barline i,
+html[lang="fa"] #journey .barline i{
+  background:#168477!important;
+}
+html[lang="fa"] .measure .barline i{
+  background:linear-gradient(90deg,#168477,#8AC9B6)!important;
+}
+html[lang="fa"] .measure .barline i.quality{
+  background:#A77A36!important;
+}
+html[lang="fa"] #evidence .evidence-metric strong,
+html[lang="fa"] #evidence .metric strong,
+html[lang="fa"] .metric:first-child strong{
+  color:var(--fa-primary)!important;
+}
+html[lang="fa"] #demo .axis,
+html[lang="fa"] #demo .axis span{color:var(--fa-muted)!important}
