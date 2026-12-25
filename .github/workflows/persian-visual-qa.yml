@@ -157,6 +157,36 @@ jobs:
                 metrics.motionToggleWorks = metrics.motionBefore !== metrics.motionAfter;
               }
 
+              if (spec.name === 'mobile') {
+                const menu = page.locator('.menu-toggle');
+                await menu.click();
+                metrics.mobileMenuOpens = await page.locator('#main-nav').evaluate(el => el.classList.contains('open'));
+                await menu.click();
+              }
+
+              if (spec.name === 'desktop' || spec.name === 'mobile') {
+                metrics.panelViews = [];
+                for (const view of ['ecosystem', 'platform', 'journey', 'evidence', 'demo', 'architecture', 'roadmap']) {
+                  await page.evaluate(view => { location.hash = view; }, view);
+                  await page.waitForTimeout(450);
+                  const panelState = await page.evaluate(() => ({
+                    viewport: innerWidth,
+                    documentWidth: document.documentElement.scrollWidth,
+                    horizontalOverflow: document.documentElement.scrollWidth > innerWidth,
+                    visiblePanels: [...document.querySelectorAll('main > section')]
+                      .filter(section => !section.hidden)
+                      .map(section => section.id),
+                    documentHeight: document.documentElement.scrollHeight,
+                  }));
+                  metrics.panelViews.push({ view, ...panelState });
+                  await page.screenshot({
+                    path: 'artifacts/' + spec.name + '-' + view + '.png',
+                    fullPage: true,
+                    animations: 'disabled',
+                  });
+                }
+              }
+
               results.push({ ...spec, ...metrics });
               await page.close();
             }
@@ -177,7 +207,9 @@ jobs:
               (r.name === 'desktop' && !r.motionToggleWorks) ||
               r.duplicateIds.length ||
               r.brokenInternalLinks.length ||
-              r.metricCards !== 4
+              r.metricCards !== 4 ||
+              (r.name === 'mobile' && !r.mobileMenuOpens) ||
+              (r.panelViews || []).some(v => v.horizontalOverflow || v.visiblePanels.length !== 1 || v.visiblePanels[0] !== v.view)
             ) || errors.length > 0;
             if (failed) process.exitCode = 1;
           })().catch(error => {
