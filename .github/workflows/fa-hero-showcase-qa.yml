@@ -103,8 +103,22 @@ jobs:
                   grid: rect(grid),
                   gridColumns: getComputedStyle(grid).gridTemplateColumns,
                   scene: rect(scene),
+                  copy: rect(document.querySelector('#top .cockpit-left')),
+                  sceneChildren: [...scene.children].map(el => ({
+                    tag: el.tagName.toLowerCase(),
+                    id: el.id || null,
+                    className: typeof el.className === 'string' ? el.className : el.className?.baseVal || null,
+                    hidden: el.hidden,
+                    display: getComputedStyle(el).display,
+                    visibility: getComputedStyle(el).visibility,
+                    rect: rect(el),
+                  })),
                   sceneViewport: rect(stage),
                   svg: rect(viewport),
+                  svgContent: (() => {
+                    const b = viewport.getBBox();
+                    return { x: Math.round(b.x), y: Math.round(b.y), width: Math.round(b.width), height: Math.round(b.height) };
+                  })(),
                   svgViewBox: viewport.getAttribute('viewBox'),
                   routeButtons: document.querySelectorAll('#hero-flow-legend [data-flow-mode]:not([hidden])').length,
                   routeIcons: document.querySelectorAll('#hero-flow-legend .route-icon').length,
@@ -165,6 +179,7 @@ jobs:
             const failed = results.some(r =>
               r.horizontalOverflow ||
               !r.fontLoaded ||
+              ((r.name === 'desktop' || r.name === 'wide-desktop') && !(r.scene.width > r.copy.width)) ||
               r.routeButtons !== 4 ||
               r.routeIcons !== 4 ||
               r.svgCallouts !== 4 ||
