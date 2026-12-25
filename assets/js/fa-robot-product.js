@@ -12,7 +12,7 @@
   /* One motion control governs the mascot and all decorative movement. */
   const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
   const motionButton = $("#hero-motion");
-  const mascot = $("#isoscene");
+  const mascot = $("#hero-pyramid") || $("#isoscene");
   let motionPaused = motionQuery.matches;
 
   function applyMotion() {
@@ -22,7 +22,7 @@
       motionButton.setAttribute("aria-pressed", String(motionPaused));
       motionButton.setAttribute(
         "aria-label",
-        motionPaused ? "فعال‌کردن حرکت ربات" : "توقف حرکت ربات"
+        motionPaused ? "فعال‌کردن حرکت نمودار شبکه" : "توقف حرکت نمودار شبکه"
       );
     }
     if (mascot && typeof mascot.pauseAnimations === "function") {
