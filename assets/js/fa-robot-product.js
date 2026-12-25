@@ -29,24 +29,16 @@
       if (motionPaused) mascot.pauseAnimations();
       else mascot.unpauseAnimations();
     }
-    if (motionPaused) finishCounters();
   }
 
   if (motionButton) {
     motionButton.addEventListener("click", () => {
       motionPaused = !motionPaused;
       applyMotion();
+      if (motionPaused) finishCounters();
     });
   }
   applyMotion();
-  if (motionQuery.addEventListener) {
-    motionQuery.addEventListener("change", event => {
-      if (event.matches) {
-        motionPaused = true;
-        applyMotion();
-      }
-    });
-  }
 
   /* Accessible mobile navigation. */
   const menuButton = $(".menu-toggle");
