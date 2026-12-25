@@ -39,7 +39,7 @@ html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{
   display:grid!important;
   width:min(calc(100% - 72px),1680px)!important;
   max-width:1680px!important;
-  grid-template-columns:minmax(0,1.62fr) minmax(380px,.88fr)!important;
+  grid-template-columns:minmax(380px,.88fr) minmax(0,1.62fr)!important;
   align-items:center!important;
   gap:clamp(26px,2.55vw,46px)!important;
   min-height:0!important;
@@ -344,7 +344,8 @@ html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-viewport{
   min-height:0!important;
   height:auto!important;
   flex:none!important;
-  aspect-ratio:1.65/1!important;
+  aspect-ratio:auto!important;
+  height:clamp(460px,36vw,590px)!important;
   margin:0!important;
   overflow:visible!important;
   border-radius:17px;
@@ -356,12 +357,13 @@ html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-viewport>svg{
   position:absolute!important;
   inset:0!important;
   display:block!important;
-  width:100%!important;
+  left:50%!important;
+  width:auto!important;
   height:100%!important;
-  max-width:none!important;
-  max-height:none!important;
+  max-width:100%!important;
+  max-height:100%!important;
   min-height:0!important;
-  transform:none!important;
+  transform:translateX(-50%)!important;
   object-fit:contain;
   overflow:visible;
 }
