@@ -1309,7 +1309,7 @@ html[lang="fa"] #main>.section:not(#top)>.wrap{
   margin-inline:auto;
   padding-inline:0;
 }
-html[lang="fa"] #main>.section:not(#top) .head{
+html[lang="fa"] #main>.section:not(#top)>.wrap>.head{
   max-width:840px;
   margin-bottom:26px;
 }
@@ -1395,7 +1395,7 @@ html[lang="fa"] #roadmap .faq-block{margin-top:38px}
   html[lang="fa"] #main>.section:not(#top)>.wrap{
     width:calc(100% - 36px);
   }
-  html[lang="fa"] #main>.section:not(#top) .head{margin-bottom:22px}
+  html[lang="fa"] #main>.section:not(#top)>.wrap>.head{margin-bottom:22px}
   html[lang="fa"] #main>.section:not(#top) .head h2{
     font-size:clamp(1.55rem,5.6vw,2.1rem);
   }
