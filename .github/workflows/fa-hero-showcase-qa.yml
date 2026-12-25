@@ -194,7 +194,7 @@ jobs:
               r.duplicateIds.length ||
               r.brokenLinks.length ||
               (r.name === 'desktop' && (r.healthFlow !== 'health' || r.hqFocus !== 'hq' || !r.hqDetailVisible || r.returnToOverview !== 'overview' || r.motionBefore === r.motionAfter)) ||
-              (r.name === 'mobile' && (!r.mobileKeyVisible || r.mobileHealthFocus !== 'health-house' || !r.mobileHealthDetail || !r.mobileMenuOpen || !r.mobileReturnViewBox.startsWith('95 -5 470')))
+              (r.name === 'mobile' && (!r.mobileKeyVisible || r.mobileHealthFocus !== 'health-house' || !r.mobileHealthDetail || !r.mobileMenuOpen || !r.mobileReturnViewBox.startsWith('90 -5 490')))
             ) || errors.length > 0 || failedRequests.length > 0;
             const report = { generatedAt: new Date().toISOString(), results, errors, failedRequests, failed };
             fs.writeFileSync('artifacts/qa-report.json', JSON.stringify(report, null, 2));
