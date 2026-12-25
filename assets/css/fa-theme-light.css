@@ -226,36 +226,124 @@ html[lang="fa"] #hero-pyramid .pyramid-hit.active{
   filter:drop-shadow(0 2px 5px rgba(35,108,119,.24))!important;
 }
 
-/* Operational proof strip */
+/* Operational proof: consistent hierarchy for the Persian master edition. */
 html[lang="fa"] .proof-strip{
   color:var(--fa-ink)!important;
   background:#FFFFFF!important;
   border-block:1px solid var(--fa-border)!important;
+  padding-block:20px 24px;
 }
+html[lang="fa"] .proof-strip>.wrap{
+  width:calc(100% - 48px);
+  max-width:1480px;
+  margin-inline:auto;
+}
+html[lang="fa"] .proof-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin:0 0 14px;
+}
+html[lang="fa"] .proof-header>div{min-width:0}
 html[lang="fa"] .proof-header .rail-title,
-html[lang="fa"] .proof-header .rail-title span{color:var(--fa-ink)!important}
-html[lang="fa"] .proof-header p{color:var(--fa-muted)!important}
+html[lang="fa"] .proof-header .rail-title span{
+  margin:0;
+  color:var(--fa-ink)!important;
+  font-size:1.08rem;
+  line-height:1.5;
+}
+html[lang="fa"] .proof-header p{
+  margin:4px 0 0;
+  color:var(--fa-muted)!important;
+  font-size:.8rem;
+  line-height:1.7;
+}
+html[lang="fa"] .proof-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:stretch;
+  gap:12px;
+  direction:rtl;
+}
 html[lang="fa"] .proof{
+  display:flex;
+  min-width:0;
+  min-height:116px;
+  flex-direction:column;
+  align-items:flex-start;
+  justify-content:center;
+  gap:6px;
+  padding:16px 18px!important;
+  color:var(--fa-text)!important;
   background:#FFFFFF!important;
   border:1px solid var(--fa-border)!important;
   border-radius:13px!important;
   box-shadow:none!important;
+  text-align:right;
+  text-decoration:none;
+  transition:background-color .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
 html[lang="fa"] .proof:hover{
   background:#F8FBFA!important;
   border-color:var(--fa-border-strong)!important;
   box-shadow:var(--fa-shadow)!important;
 }
-html[lang="fa"] .proof strong{color:var(--fa-primary)!important}
-html[lang="fa"] .proof span{color:var(--fa-ink)!important}
-html[lang="fa"] .proof small{color:var(--fa-muted)!important}
+html[lang="fa"] .proof strong{
+  display:block;
+  color:var(--fa-primary)!important;
+  font-size:clamp(1.45rem,2.2vw,1.95rem);
+  font-weight:800;
+  line-height:1.2;
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
+html[lang="fa"] .proof span{
+  display:block;
+  color:var(--fa-ink)!important;
+  font-size:.88rem;
+  font-weight:750;
+  line-height:1.55;
+}
+html[lang="fa"] .proof small{
+  display:block;
+  color:var(--fa-muted)!important;
+  font-size:.72rem;
+  line-height:1.6;
+}
 html[lang="fa"] .activity-link{
+  display:inline-grid;
+  width:38px;
+  height:38px;
+  flex:0 0 38px;
+  place-items:center;
   color:var(--fa-primary)!important;
   background:var(--fa-primary-soft)!important;
   border:1px solid #C5DDD6!important;
+  border-radius:10px;
+  text-decoration:none;
+  transition:background-color .18s ease,border-color .18s ease;
+}
+html[lang="fa"] .activity-link:hover{
+  background:#DCEFE8!important;
+  border-color:var(--fa-border-strong)!important;
+}
+@media(max-width:980px){
+  html[lang="fa"] .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:560px){
+  html[lang="fa"] .proof-strip{padding-block:16px 18px}
+  html[lang="fa"] .proof-strip>.wrap{width:calc(100% - 28px)}
+  html[lang="fa"] .proof-header{align-items:flex-start;margin-bottom:11px}
+  html[lang="fa"] .proof-header .rail-title{font-size:1rem}
+  html[lang="fa"] .proof-header p{font-size:.74rem}
+  html[lang="fa"] .proof-grid{grid-template-columns:1fr;gap:9px}
+  html[lang="fa"] .proof{min-height:0;padding:13px 15px!important}
+  html[lang="fa"] .proof strong{font-size:1.5rem}
 }
 
-/* Section rhythm and surfaces */
+/* Section rhythm and surfaces *//* Section rhythm and surfaces */
 html[lang="fa"] #ecosystem,
 html[lang="fa"] #platform,
 html[lang="fa"] #journey,
@@ -615,10 +703,88 @@ html[lang="fa"] .footer{
   color:var(--fa-muted)!important;
   background:#FFFFFF!important;
   border-top:1px solid var(--fa-border)!important;
+  padding-block:24px 28px;
 }
-html[lang="fa"] .footer .foot strong{color:var(--fa-ink)!important}
-html[lang="fa"] .footer a{color:var(--fa-primary)!important}
-html[lang="fa"] .footer a:hover{text-decoration:underline}
+html[lang="fa"] .footer .foot{
+  display:grid;
+  width:calc(100% - 48px);
+  max-width:1440px;
+  grid-template-columns:minmax(210px,.85fr) minmax(320px,1.5fr) minmax(240px,.95fr);
+  align-items:start;
+  gap:22px 30px;
+  margin-inline:auto;
+  padding:0;
+  direction:rtl;
+}
+html[lang="fa"] .foot-brand{
+  display:grid;
+  align-content:start;
+  gap:7px;
+  min-width:0;
+}
+html[lang="fa"] .foot-brand strong{
+  color:var(--fa-ink)!important;
+  font-size:.98rem;
+  font-weight:850;
+  line-height:1.6;
+}
+html[lang="fa"] .foot-brand span{
+  color:var(--fa-muted);
+  font-size:.82rem;
+  line-height:1.8;
+}
+html[lang="fa"] .foot-disclaimer{
+  max-width:none;
+  margin:0;
+  color:var(--fa-muted);
+  font-size:.78rem;
+  line-height:1.95;
+  text-align:right;
+}
+html[lang="fa"] .foot-links{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  gap:7px 14px;
+  min-width:0;
+}
+html[lang="fa"] .footer .foot-links a{
+  display:flex;
+  min-width:0;
+  min-height:38px;
+  align-items:center;
+  color:var(--fa-primary)!important;
+  font-size:.76rem;
+  line-height:1.7;
+  text-decoration:none;
+  text-underline-offset:4px;
+}
+html[lang="fa"] .footer .foot-links a:hover{text-decoration:underline}
+html[lang="fa"] .footer .foot-links a:focus-visible{
+  outline:3px solid #1D5FD1;
+  outline-offset:3px;
+  border-radius:4px;
+}
+@media(max-width:980px){
+  html[lang="fa"] .footer .foot{
+    grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);
+    gap:18px 24px;
+  }
+  html[lang="fa"] .foot-links{grid-column:1/-1}
+}
+@media(max-width:640px){
+  html[lang="fa"] .footer{padding-block:19px 22px}
+  html[lang="fa"] .footer .foot{
+    width:calc(100% - 32px);
+    grid-template-columns:1fr;
+    gap:13px;
+  }
+  html[lang="fa"] .foot-links{grid-column:auto;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px 12px}
+  html[lang="fa"] .footer .foot-links a{min-height:40px;font-size:.78rem}
+}
+@media(max-width:380px){
+  html[lang="fa"] .foot-links{grid-template-columns:1fr}
+}
 
 /* Consistent interactive states and visible keyboard focus */
 html[lang="fa"] :is(button,.btn,.select,select,input,textarea){
