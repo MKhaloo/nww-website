@@ -89,6 +89,8 @@ jobs:
                   headlineMain: main ? {
                     width: Math.round(main.getBoundingClientRect().width),
                     scrollWidth: main.scrollWidth,
+                    fontSize: getComputedStyle(main).fontSize,
+                    whiteSpace: getComputedStyle(main).whiteSpace,
                     fits: main.scrollWidth <= main.clientWidth + 1,
                   } : null,
                   headlineAccent: accent ? {
@@ -104,6 +106,16 @@ jobs:
                   brokenInternalLinks: [...new Set(brokenLinks)],
                 };
               });
+
+              await page.evaluate(async () => {
+                for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+                  window.scrollTo(0, y);
+                  await new Promise(resolve => setTimeout(resolve, 120));
+                }
+                await new Promise(resolve => setTimeout(resolve, 450));
+                window.scrollTo(0, 0);
+              });
+              await page.waitForTimeout(250);
 
               await page.screenshot({
                 path: 'artifacts/' + spec.name + '-hero.png',
@@ -126,8 +138,10 @@ jobs:
                 metrics.healthActorInteraction = await page.locator('#hero-pyramid').getAttribute('data-focus');
 
                 const motion = page.locator('#hero-motion');
+                metrics.motionBefore = await motion.getAttribute('aria-pressed');
                 await motion.click();
-                metrics.motionTogglePressed = await motion.getAttribute('aria-pressed');
+                metrics.motionAfter = await motion.getAttribute('aria-pressed');
+                metrics.motionToggleWorks = metrics.motionBefore !== metrics.motionAfter;
               }
 
               results.push({ ...spec, ...metrics });
@@ -146,6 +160,8 @@ jobs:
               r.horizontalOverflow ||
               !r.headlineMain?.fits ||
               !r.headlineAccent?.fits ||
+              (r.name === 'desktop' && (!r.healthRoutePressed || r.healthRouteInteraction !== 'health')) ||
+              (r.name === 'desktop' && !r.motionToggleWorks) ||
               r.duplicateIds.length ||
               r.brokenInternalLinks.length ||
               r.metricCards !== 4
