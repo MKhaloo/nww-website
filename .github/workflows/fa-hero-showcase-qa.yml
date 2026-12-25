@@ -146,6 +146,8 @@ jobs:
                 metrics.motionBefore = await page.locator('#hero-motion').getAttribute('aria-pressed');
                 await page.locator('#hero-motion').click();
                 metrics.motionAfter = await page.locator('#hero-motion').getAttribute('aria-pressed');
+                await page.locator('#hero-motion').click();
+                await page.locator('[data-flow-mode="all"]').click();
               }
 
               if (spec.name === 'mobile') {
@@ -158,6 +160,7 @@ jobs:
                 metrics.mobileReturnViewBox = await page.locator('#hero-pyramid').getAttribute('viewBox');
                 await page.locator('.menu-toggle').click();
                 metrics.mobileMenuOpen = await page.locator('#main-nav').evaluate(el => el.classList.contains('open'));
+                await page.locator('.menu-toggle').click();
               }
 
               await page.evaluate(async () => {
