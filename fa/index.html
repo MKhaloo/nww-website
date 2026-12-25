@@ -1126,7 +1126,7 @@ const cameraBack=document.getElementById("hero-camera-back");
 const cameraTitle=document.getElementById("hero-scene-title");
 const cameraCaption=document.getElementById("hero-focus-caption");
 const cameraLegend=document.getElementById("hero-flow-legend");
-let overviewBox=window.matchMedia("(max-width:760px)").matches?[95,-5,470,570]:[-8,-5,838,570];
+let overviewBox=window.matchMedia("(max-width:760px)").matches?[90,-5,490,570]:[-8,-5,838,570];
 let cameraFrame=0,cameraGeneration=0;
 const heroActors=[...heroPyramid.querySelectorAll(".pyramid-hit[data-actor]")];
 function cameraView(){const b=heroPyramid.viewBox.baseVal;return [b.x,b.y,b.width,b.height]}
@@ -1134,7 +1134,7 @@ function setCameraBox(values){heroPyramid.setAttribute("viewBox",values.map(x=>M
 window.addEventListener("resize",()=>{
   if(focusedOrganization!=="overview")return;
   cancelAnimationFrame(cameraFrame);cameraGeneration++;
-  overviewBox=window.matchMedia("(max-width:760px)").matches?[95,-5,470,570]:[-8,-5,838,570];
+  overviewBox=window.matchMedia("(max-width:760px)").matches?[90,-5,490,570]:[-8,-5,838,570];
   setCameraBox(overviewBox);
 });
 function targetCamera(key){
