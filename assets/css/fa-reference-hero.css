@@ -721,3 +721,95 @@ html[lang="fa"] .home-context-landscape svg{display:block;width:100%;height:100%
   html[lang="fa"] #main #top .routes button:hover,
   html[lang="fa"] .proof:hover{transform:none!important}
 }
+
+/* Detailed reference illustration and preserved SVG interactions */
+html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{
+  aspect-ratio:2.25/1!important;
+  overflow:hidden!important;
+}
+html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport>svg#hero-pyramid{
+  display:block;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  max-height:none!important;
+  min-height:0!important;
+  overflow:hidden;
+  transform:none!important;
+  object-fit:fill;
+}
+html[lang="fa"] #hero-pyramid .reference-art-image{
+  display:block;
+  opacity:1!important;
+  pointer-events:none!important;
+}
+html[lang="fa"] #hero-pyramid .legacy-art{
+  opacity:0!important;
+  visibility:hidden!important;
+  pointer-events:none!important;
+}
+html[lang="fa"] #hero-pyramid .reference-flow-layer{
+  opacity:1;
+  pointer-events:none;
+}
+html[lang="fa"] #hero-pyramid .ref-flow{
+  opacity:1;
+  transition:opacity .2s ease;
+}
+html[lang="fa"] #hero-pyramid[data-flow="report"] .ref-flow:not(.ref-flow-report),
+html[lang="fa"] #hero-pyramid[data-flow="feedback"] .ref-flow:not(.ref-flow-feedback),
+html[lang="fa"] #hero-pyramid[data-flow="health"] .ref-flow:not(.ref-flow-health),
+html[lang="fa"] #hero-pyramid[data-flow="quarterly"] .ref-flow:not(.ref-flow-quarterly){
+  opacity:.12;
+}
+html[lang="fa"] #hero-pyramid .reference-hotspots{
+  pointer-events:none;
+}
+html[lang="fa"] #hero-pyramid .reference-hotspots .ref-hotspot{
+  fill:transparent!important;
+  stroke:transparent!important;
+  opacity:1!important;
+  visibility:visible!important;
+  pointer-events:all!important;
+  cursor:pointer;
+  transition:fill .16s ease,stroke .16s ease;
+}
+html[lang="fa"] #hero-pyramid .reference-hotspots .ref-hotspot:hover,
+html[lang="fa"] #hero-pyramid .reference-hotspots .ref-hotspot:focus-visible{
+  fill:rgba(13,151,153,.07)!important;
+  stroke:rgba(13,151,153,.42)!important;
+  stroke-width:2.2!important;
+  outline:none;
+}
+html[lang="fa"] #hero-pyramid .reference-hotspots .ref-hotspot.active{
+  fill:rgba(13,151,153,.13)!important;
+  stroke:#0b999a!important;
+  stroke-width:2.5!important;
+}
+html[lang="fa"] #hero-pyramid .reference-hotspots .ref-hotspot.camera-return-actor{
+  fill:rgba(13,151,153,.08)!important;
+  stroke:#0b999a!important;
+  stroke-width:2!important;
+}
+html[lang="fa"] #top .cockpit-left .note{display:none!important}
+html[lang="fa"] #top .cockpit-left h1{
+  max-width:14ch!important;
+  font-size:clamp(2.1rem,3.15vw,3.15rem)!important;
+  line-height:1.4!important;
+}
+html[lang="fa"] #top .cockpit-left h1 .headline-main,
+html[lang="fa"] #top .cockpit-left h1 .headline-accent{
+  display:block;
+}
+html[lang="fa"] #top .cockpit-left h1 .headline-main{color:#102f3b!important}
+html[lang="fa"] #top .cockpit-left h1 .headline-accent{color:#087d83!important}
+@media(max-width:980px){
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{aspect-ratio:2.05/1!important}
+}
+@media(max-width:680px){
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{aspect-ratio:1.42/1!important}
+  html[lang="fa"] #top .cockpit-left h1{font-size:clamp(1.85rem,6.8vw,2.35rem)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html[lang="fa"] #hero-pyramid .ref-flow{transition:none!important}
+}
