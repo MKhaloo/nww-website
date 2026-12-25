@@ -305,7 +305,7 @@ html[lang="fa"] #top .cockpit-scene:not(.inspecting) .visual-top{
   border:0!important;
   direction:rtl;
 }
-html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-heading{display:none!important}
+html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-heading{display:none!important}
 html[lang="fa"] #top .cockpit-scene:not(.inspecting) .explorer-select{
   width:min(270px,70%)!important;
   max-width:270px!important;
@@ -358,6 +358,7 @@ html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-viewport>svg{
   inset:0!important;
   display:block!important;
   left:50%!important;
+  right:auto!important;
   width:auto!important;
   height:100%!important;
   max-width:100%!important;
@@ -659,7 +660,12 @@ html[lang="fa"] .mobile-network-key{display:none}
     background:radial-gradient(ellipse at 50% 50%,#E7F7F5 0%,#FBFEFF 72%)!important;
   }
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-viewport>svg{
-    width:100%!important;height:100%!important;max-width:none!important;transform:none!important;
+    left:0!important;right:0!important;width:100%!important;height:100%!important;
+    max-width:none!important;transform:none!important;
+  }
+  html[lang="fa"] #hero-pyramid[data-focus="overview"] :is(.network-callout,.nf-ministry,.nf-health-node,.nf-health-structure,.nf-core,.nf-route[data-route="health"],.nf-route[data-route="quarterly"]),
+  html[lang="fa"] #hero-pyramid[data-focus="overview"] [data-actor="health-house"]{
+    display:none!important;
   }
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .route-caption{font-size:.69rem!important}
   html[lang="fa"] #top .mobile-network-key{
