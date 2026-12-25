@@ -1,158 +1,201 @@
-/* NWW Intelligence — Persian reference-inspired homepage layout */
+/* NWW Intelligence — Persian homepage professional composition
+   One coherent layout layer. Keeps the interactive SVG and all existing sections. */
+
 html[lang="fa"]{
-  --ref-ink:#123743;
-  --ref-text:#355761;
-  --ref-muted:#607b83;
-  --ref-teal:#087f83;
-  --ref-teal-dark:#086c70;
-  --ref-line:#d8e9e9;
-  --ref-canvas:#eff9fb;
+  --fa-canvas:#f3f9f9;
+  --fa-paper:#ffffff;
+  --fa-ink:#123744;
+  --fa-text:#294d59;
+  --fa-muted:#617b83;
+  --fa-teal:#087b80;
+  --fa-teal-dark:#075f66;
+  --fa-mint:#e8f6f1;
+  --fa-blue:#287fb3;
+  --fa-blue-soft:#edf5fb;
+  --fa-green:#168765;
+  --fa-green-soft:#edf7f1;
+  --fa-purple:#7954a0;
+  --fa-purple-soft:#f4eff9;
+  --fa-amber:#a96c25;
+  --fa-amber-soft:#fff5e9;
+  --fa-border:#d9e8e7;
+  --fa-shadow:0 10px 30px rgba(18,65,75,.065);
+  --fa-shadow-soft:0 4px 16px rgba(18,65,75,.045);
+  color-scheme:light;
 }
 html[lang="fa"] body{
-  background:#f2fafb!important;
-  color:var(--ref-text)!important;
+  background:var(--fa-canvas)!important;
+  color:var(--fa-text)!important;
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif!important;
+  font-size:15px;
+  line-height:1.9;
+  overflow-x:hidden;
+}
+html[lang="fa"] :is(h1,h2,h3,h4,p,li,small,button,select,label,summary){
+  font-family:"Vazirmatn",Tahoma,Arial,sans-serif;
+  letter-spacing:0!important;
+}
+html[lang="fa"] :is(h1,h2,h3,h4){color:var(--fa-ink);text-wrap:pretty}
+html[lang="fa"] a{color:inherit}
+html[lang="fa"] :is(a,button,select,[tabindex]):focus-visible{
+  outline:3px solid #168d9a!important;
+  outline-offset:3px!important;
 }
 html[lang="fa"] .nav{
-  min-height:64px;
-  background:rgba(255,255,255,.97)!important;
-  border-bottom:1px solid #e0eeee!important;
-  box-shadow:0 2px 12px rgba(24,73,82,.045)!important;
+  position:sticky;
+  top:0;
+  z-index:30;
+  min-height:70px;
+  background:rgba(255,255,255,.96)!important;
+  border-bottom:1px solid #dcebea!important;
+  box-shadow:0 2px 12px rgba(20,67,75,.035)!important;
+  backdrop-filter:blur(14px);
 }
 html[lang="fa"] .nav .nav-inner{
-  width:min(calc(100% - 56px),1500px);
-  min-height:64px;
-  padding:5px 0;
-  gap:clamp(10px,1.5vw,24px);
+  width:min(calc(100% - 64px),1480px);
+  min-height:70px;
+  margin-inline:auto;
+  padding:6px 0;
+  gap:clamp(12px,1.7vw,28px);
 }
-html[lang="fa"] .nav .brand{flex:0 0 auto}
+html[lang="fa"] .nav .nww-official-brand{flex:0 0 auto;--brand-height:42px}
 html[lang="fa"] .nav-links{
   flex:1 1 auto;
+  min-width:0;
   justify-content:center;
-  gap:clamp(7px,1.05vw,17px);
-  color:#244b57!important;
+  align-items:center;
+  gap:clamp(5px,.7vw,12px);
+  color:#315661!important;
   font-size:.82rem!important;
+  font-weight:700;
 }
-html[lang="fa"] .nav-links a{
+html[lang="fa"] .nav-links>a,
+html[lang="fa"] .nav .more-nav>summary{
   min-height:40px;
-  padding:6px 10px;
-  border-radius:9px;
+  padding:7px 11px;
+  border-radius:10px;
+  line-height:1.5;
+}
+html[lang="fa"] .nav-links a[aria-current],
+html[lang="fa"] .nav-links a.active,
+html[lang="fa"] .nav .more-nav[open]>summary{
+  color:var(--fa-teal)!important;
+  background:#e9f6f3!important;
 }
 html[lang="fa"] .nav .console-link{
-  padding-inline:16px;
-  border-radius:12px;
-  background:#087b80!important;
+  min-height:42px;
+  padding:8px 17px!important;
+  border:1px solid var(--fa-teal)!important;
+  border-radius:12px!important;
+  background:var(--fa-teal)!important;
   color:#fff!important;
+  box-shadow:0 4px 12px rgba(8,123,128,.12);
 }
 html[lang="fa"] .language-switcher{
   flex:0 0 auto;
-  padding:3px;
-  border:1px solid #d8e9e9;
-  border-radius:14px;
-  background:#f3f9f9;
+  gap:3px;
+  padding:4px;
+  border:1px solid var(--fa-border);
+  border-radius:13px;
+  background:#f5fafa;
 }
 html[lang="fa"] .language-switcher a{
-  min-height:34px;
+  min-height:32px;
   padding:5px 10px;
-  border-radius:10px;
-  font-size:.76rem;
+  border-radius:9px;
+  font-size:.74rem;
+  font-weight:700;
 }
+html[lang="fa"] .language-switcher a[aria-current="page"]{
+  background:var(--fa-teal)!important;
+  color:#fff!important;
+}
+
+/* Hero: right-hand editorial message + left-hand interactive network panel. */
 html[lang="fa"] #top.hero{
   position:relative;
   isolation:isolate;
   overflow:hidden;
   min-height:0!important;
-  padding:14px 0 0!important;
+  padding:22px 0 24px!important;
   border:0!important;
   background:
-    radial-gradient(ellipse at 7% 85%,rgba(143,222,231,.28),transparent 35%),
-    radial-gradient(ellipse at 92% 24%,rgba(189,237,239,.44),transparent 34%),
-    linear-gradient(112deg,#f0fafb 0%,#f7fcfc 53%,#eaf8fa 100%)!important;
+    radial-gradient(ellipse at 8% 88%,rgba(121,211,219,.23),transparent 34%),
+    radial-gradient(ellipse at 92% 18%,rgba(190,237,236,.55),transparent 35%),
+    linear-gradient(115deg,#edf9fa 0%,#f8fcfc 50%,#eaf7f8 100%)!important;
+}
+html[lang="fa"] #top.hero:after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:auto -4% 0;
+  height:42px;
+  background:linear-gradient(180deg,transparent,rgba(143,218,220,.16));
+  pointer-events:none;
 }
 html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{
-  position:relative;
-  z-index:1;
   display:grid!important;
-  width:min(calc(100% - 60px),1500px)!important;
-  max-width:1500px!important;
-  grid-template-columns:minmax(320px,.88fr) minmax(0,2fr)!important;
+  width:min(calc(100% - 72px),1480px)!important;
+  max-width:1480px!important;
+  min-height:0!important;
+  height:auto!important;
+  grid-template-columns:minmax(350px,.84fr) minmax(0,2.1fr)!important;
   align-items:center!important;
-  gap:clamp(18px,2.2vw,34px)!important;
+  gap:clamp(28px,3vw,48px)!important;
+  margin-inline:auto;
   padding:0!important;
+  direction:rtl;
 }
-html[lang="fa"] body #main #top .cockpit-left{
+html[lang="fa"] #top .cockpit-left{
+  display:flex;
   width:100%;
-  max-width:470px;
+  max-width:440px;
+  min-width:0;
+  flex-direction:column;
   align-self:center;
-  gap:17px;
-  padding:12px 0 28px;
+  align-items:stretch;
+  gap:16px;
+  padding:8px 0 10px;
   text-align:right;
 }
 html[lang="fa"] #top .cockpit-left .hero-brand-chip{
   display:inline-flex;
-  width:max-content;
+  width:fit-content;
   max-width:100%;
   align-items:center;
   gap:10px;
   margin:0 0 2px;
-  padding:7px 12px 7px 16px;
-  border:1px solid #cce8e7;
+  padding:7px 13px;
+  border:1px solid #cce7e5;
   border-radius:999px;
-  background:linear-gradient(135deg,#e5f6f5,#f3fbfa);
-  color:#0c6970!important;
-  box-shadow:0 3px 10px rgba(25,114,117,.045);
+  background:linear-gradient(120deg,#e6f6f4,#f7fcfb);
+  color:#0a6970!important;
+  box-shadow:0 3px 12px rgba(16,111,113,.055);
 }
 html[lang="fa"] .hero-brand-robot{
-  display:grid;
-  width:43px;
-  height:43px;
-  flex:0 0 43px;
-  place-items:center;
-  border-radius:50%;
-  background:linear-gradient(145deg,#0c8c9a,#075c75);
-  color:#fff;
-  box-shadow:0 3px 8px rgba(7,92,117,.16);
+  width:42px;
+  height:42px;
+  flex:0 0 42px;
 }
-html[lang="fa"] .hero-brand-robot svg{width:27px;height:27px;display:block}
-html[lang="fa"] .hero-brand-copy{
-  display:flex;
-  flex-direction:column;
-  gap:0;
-  line-height:1.5;
-}
-html[lang="fa"] .hero-brand-copy strong{
-  color:#0a5967;
-  font-size:.83rem;
-  font-weight:850;
-  direction:ltr;
-  text-align:right;
-}
-html[lang="fa"] .hero-brand-copy small{
-  color:#4b747c;
-  font-size:.7rem;
-  font-weight:650;
-}
-html[lang="fa"] #top .cockpit-left .kicker .dot{display:none!important}
+html[lang="fa"] .hero-brand-copy strong{font-size:.84rem;font-weight:850}
+html[lang="fa"] .hero-brand-copy small{font-size:.69rem;color:#55757d}
 html[lang="fa"] #top .cockpit-left h1{
-  max-width:13ch!important;
+  max-width:none!important;
   margin:0;
-  color:#112f3b!important;
-  font-size:clamp(2.15rem,3.25vw,3.25rem)!important;
+  color:#102f3c!important;
+  font-size:clamp(2rem,2.55vw,2.82rem)!important;
   font-weight:880!important;
-  line-height:1.42!important;
+  line-height:1.43!important;
   letter-spacing:0!important;
   text-wrap:balance;
 }
-html[lang="fa"] #top .cockpit-left h1 .headline-main{
-  color:#102f3b!important;
-}
-html[lang="fa"] #top .cockpit-left h1 .headline-accent{
-  color:#087d83!important;
-}
+html[lang="fa"] #top .cockpit-left h1 .headline-main{color:#102f3c!important}
+html[lang="fa"] #top .cockpit-left h1 .headline-accent{color:#087b80!important}
 html[lang="fa"] #top .cockpit-left .intro{
-  max-width:43ch;
+  max-width:44ch;
   margin:0;
-  color:#385c67!important;
-  font-size:clamp(.98rem,1.12vw,1.08rem)!important;
+  color:#365b66!important;
+  font-size:clamp(.96rem,1.02vw,1.04rem)!important;
   font-weight:500;
   line-height:2.05!important;
 }
@@ -160,69 +203,72 @@ html[lang="fa"] body #main #top .cockpit-left .actions{
   display:flex;
   align-items:center;
   flex-wrap:wrap;
-  gap:10px 15px;
-  margin:1px 0 0;
+  gap:9px 13px;
+  margin:2px 0 0;
 }
 html[lang="fa"] body #main #top .actions .btn.primary{
-  min-height:49px;
+  display:inline-flex;
+  min-height:48px;
+  align-items:center;
+  justify-content:center;
   padding:10px 18px;
-  border:1px solid #087c70!important;
+  border:1px solid #08766f!important;
   border-radius:13px;
-  background:linear-gradient(135deg,#0c8c78,#08756f)!important;
+  background:linear-gradient(135deg,#0c897e,#08716f)!important;
   color:#fff!important;
-  box-shadow:0 6px 15px rgba(8,124,112,.17)!important;
-  font-size:.88rem;
+  box-shadow:0 6px 16px rgba(8,116,111,.16)!important;
+  font-size:.86rem;
   font-weight:800;
 }
 html[lang="fa"] body #main #top .actions .btn.primary:hover{
-  background:#076a66!important;
+  background:#075f62!important;
   transform:translateY(-2px);
 }
 html[lang="fa"] body #main #top .actions .demo-shortcut{
   display:inline-flex;
-  min-height:44px;
+  min-height:42px;
   align-items:center;
   padding:5px 3px;
-  color:#087b80!important;
-  font-size:.86rem;
+  color:#08777b!important;
+  font-size:.84rem;
   font-weight:800;
   text-decoration:underline;
-  text-decoration-color:#9bcfce;
+  text-decoration-color:#a6d5d2;
   text-underline-offset:5px;
 }
 html[lang="fa"] #top .cockpit-left .note{
-  max-width:44ch;
+  max-width:48ch;
   margin:0;
   padding:0;
   border:0;
   background:transparent;
-  color:#71888d!important;
+  color:#6a8288!important;
   font-size:.72rem;
-  line-height:1.8;
+  line-height:1.85;
 }
+
+/* Interactive visual panel */
 html[lang="fa"] #top .hero-visual.pyramid-visual.cockpit-scene{
-  position:relative;
-  z-index:1;
   display:flex;
   width:100%;
   max-width:none;
   min-width:0;
   flex-direction:column;
   align-items:stretch;
-  padding:12px 14px 10px!important;
+  padding:14px 15px 12px!important;
   overflow:hidden;
-  border:1px solid #d5e9e9!important;
-  border-radius:23px!important;
-  background:rgba(255,255,255,.97)!important;
-  box-shadow:0 12px 34px rgba(30,88,92,.09),0 2px 7px rgba(30,88,92,.035)!important;
+  border:1px solid #d4e8e8!important;
+  border-radius:22px!important;
+  background:rgba(255,255,255,.98)!important;
+  box-shadow:0 12px 32px rgba(24,83,88,.075),0 2px 8px rgba(24,83,88,.035)!important;
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .route-strip-top{
   display:block;
   order:0;
-  margin:0 0 5px;
-  padding:0 0 8px;
+  margin:0 0 7px;
+  padding:0 0 9px;
   border:0;
-  border-bottom:1px solid #e4eeee;
+  border-bottom:1px solid #e6efee;
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes{
   display:grid;
@@ -232,95 +278,57 @@ html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes{
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button{
   display:flex;
   min-width:0;
-  min-height:48px;
+  min-height:52px;
   align-items:center;
   justify-content:center;
-  gap:7px;
-  padding:6px 8px;
+  gap:8px;
+  padding:7px 9px;
   border:1px solid var(--route-border,#d7e8e6)!important;
   border-radius:13px;
   background:var(--route-bg,#f2f8f7)!important;
   color:var(--route-ink,#31515a)!important;
-  font-size:clamp(.68rem,.82vw,.83rem);
+  font-size:clamp(.72rem,.82vw,.85rem);
   font-weight:800;
-  line-height:1.45;
+  line-height:1.5;
   white-space:nowrap;
-  box-shadow:0 2px 6px rgba(29,73,77,.035);
+  box-shadow:0 2px 7px rgba(29,73,77,.035);
   transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
-}
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button[data-flow-mode="report"]{
-  --route-bg:#eaf8f3;--route-border:#bde7d8;--route-ink:#08775e;
-}
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button[data-flow-mode="feedback"]{
-  --route-bg:#edf5fc;--route-border:#c5e0f5;--route-ink:#176da9;
-}
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button[data-flow-mode="health"]{
-  --route-bg:#fff5e9;--route-border:#f1dfc5;--route-ink:#a76523;
-}
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button[data-flow-mode="quarterly"]{
-  --route-bg:#f5f0fb;--route-border:#e0d4f1;--route-ink:#7851a6;
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button:hover{
   transform:translateY(-2px);
-  box-shadow:0 5px 12px rgba(29,73,77,.09);
-}
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button[aria-pressed="true"]{
-  border-color:currentColor!important;
-  box-shadow:inset 0 0 0 1px currentColor,0 3px 9px rgba(29,73,77,.06);
+  box-shadow:0 5px 12px rgba(29,73,77,.085);
 }
 html[lang="fa"] .route-icon{
   display:grid;
-  width:31px;
-  height:31px;
-  flex:0 0 31px;
+  width:33px;
+  height:33px;
+  flex:0 0 33px;
   place-items:center;
   border-radius:10px;
-  background:rgba(255,255,255,.74);
+  background:rgba(255,255,255,.78);
 }
-html[lang="fa"] .route-icon svg{
-  display:block;
-  width:20px;
-  height:20px;
-  fill:none;
-  stroke:currentColor;
-  stroke-width:1.8;
-  stroke-linecap:round;
-  stroke-linejoin:round;
-}
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .route-caption{
-  position:absolute!important;
-  width:1px!important;
-  height:1px!important;
-  min-height:1px!important;
-  padding:0!important;
-  margin:-1px!important;
-  overflow:hidden!important;
-  clip:rect(0,0,0,0)!important;
-  clip-path:inset(50%)!important;
-  white-space:nowrap!important;
-  border:0!important;
-}
+html[lang="fa"] .route-icon svg{display:block;width:20px;height:20px}
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .visual-top{
   display:flex;
-  min-height:44px;
+  min-height:46px;
   align-items:center;
   justify-content:flex-start;
   gap:10px;
   margin:0;
-  padding:0 1px 5px;
+  padding:0 1px 6px;
   border:0;
   direction:rtl;
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-heading{display:none!important}
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .explorer-select{
-  width:min(255px,70%);
-  max-width:255px;
-  flex:0 1 255px;
+  width:min(270px,70%);
+  max-width:270px;
+  flex:0 1 270px;
   margin:0;
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-actor-select{
   width:100%;
-  min-height:42px;
+  min-height:43px;
   padding:7px 12px;
   border:1px solid #cbdede!important;
   border-radius:11px;
@@ -330,7 +338,6 @@ html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-actor-select{
   font-weight:750;
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .visual-top #hero-motion{
-  position:relative;
   display:grid;
   width:43px;
   height:43px;
@@ -341,22 +348,15 @@ html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .visual-top #hero-mot
   border:1px solid #bfe3df!important;
   border-radius:50%;
   background:#e4f6f3!important;
-  color:#07828a!important;
+  color:#087f86!important;
   font-size:0!important;
-  box-shadow:0 2px 7px rgba(10,112,120,.06)!important;
+  box-shadow:0 2px 7px rgba(8,127,134,.08);
 }
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-motion:before{
   content:"Ⅱ";
-  display:block;
-  font-family:Arial,sans-serif;
-  font-size:19px;
-  font-weight:800;
-  line-height:1;
+  font:800 19px/1 Arial,sans-serif;
 }
-html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-motion[aria-pressed="true"]:before{
-  content:"▶";
-  font-size:14px;
-}
+html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-motion[aria-pressed="true"]:before{content:"▶";font-size:15px}
 html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{
   position:relative;
   width:100%;
@@ -364,7 +364,8 @@ html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{
   min-height:0!important;
   height:auto;
   flex:none;
-  aspect-ratio:2.08/1;
+  aspect-ratio:920 / 570!important;
+  max-height:640px;
   margin:0;
   overflow:hidden;
   background:transparent;
@@ -378,48 +379,49 @@ html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport>svg{
   max-width:none!important;
   max-height:none!important;
   min-height:0;
+  object-fit:contain!important;
   transform:none!important;
-  object-fit:fill;
 }
-html[lang="fa"] .hero-landscape{
-  position:absolute;
-  z-index:0;
-  right:0;
-  bottom:-1px;
-  width:100%;
-  height:clamp(55px,7vw,100px);
-  opacity:.78;
-  pointer-events:none;
+html[lang="fa"] #top #hero-pyramid text{font-family:"Vazirmatn",Tahoma,Arial,sans-serif}
+html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .route-caption{
+  position:absolute!important;
+  width:1px!important;
+  height:1px!important;
+  overflow:hidden!important;
+  clip-path:inset(50%)!important;
 }
-html[lang="fa"] .hero-landscape svg{display:block;width:100%;height:100%}
+
+/* Operational evidence cards */
 html[lang="fa"] .proof-strip{
   position:relative;
   z-index:1;
-  padding:12px 0 17px!important;
-  border-top:1px solid #e1eeee;
+  padding:22px 0 25px!important;
+  border-top:1px solid #dcebea!important;
+  border-bottom:1px solid #dcebea!important;
   background:linear-gradient(180deg,#fff 0%,#fbfefe 100%)!important;
 }
 html[lang="fa"] .proof-strip>.wrap{
-  width:min(calc(100% - 60px),1500px)!important;
-  max-width:1500px;
+  width:min(calc(100% - 72px),1480px)!important;
+  max-width:1480px!important;
+  margin-inline:auto;
 }
 html[lang="fa"] .proof-header{
   display:flex;
   align-items:center;
   justify-content:space-between;
-  gap:12px;
-  margin:0 0 11px!important;
+  gap:14px;
+  margin:0 0 15px!important;
   text-align:right;
 }
-html[lang="fa"] .proof-header>div{width:auto;text-align:right}
+html[lang="fa"] .proof-header>div{min-width:0}
 html[lang="fa"] .proof-header .rail-title{
   display:flex;
   align-items:center;
   justify-content:flex-start;
-  gap:9px;
+  gap:10px;
   margin:0;
   color:#153e49!important;
-  font-size:1.12rem!important;
+  font-size:1.14rem!important;
   font-weight:850;
   line-height:1.5;
 }
@@ -427,88 +429,83 @@ html[lang="fa"] .proof-header .rail-title:before,
 html[lang="fa"] .proof-header .rail-title:after{display:none!important}
 html[lang="fa"] .proof-heading-icon{
   display:grid;
-  width:33px;
-  height:33px;
-  flex:0 0 33px;
+  width:34px;
+  height:34px;
+  flex:0 0 34px;
   place-items:center;
   border-radius:50%;
-  background:#e3f5f2;
-  color:#0b8c91;
+  background:#e5f5f3;
+  color:#087f83;
 }
-html[lang="fa"] .proof-heading-icon svg{width:19px;height:19px;display:block}
+html[lang="fa"] .proof-heading-icon svg{width:19px;height:19px}
 html[lang="fa"] .proof-header p{
-  margin:1px 0 0;
-  color:#6b8388!important;
-  font-size:.72rem!important;
-  line-height:1.65;
+  margin:3px 0 0;
+  color:#6b8187!important;
+  font-size:.74rem;
+  line-height:1.7;
 }
 html[lang="fa"] .proof-header .activity-link{
-  position:static;
   display:grid;
-  width:31px;
-  height:31px;
-  flex:0 0 31px;
-  transform:none;
-  border:1px solid #d7e9e6;
-  border-radius:10px;
-  background:#f1f9f7;
-  color:#087e82;
+  width:36px;
+  height:36px;
+  flex:0 0 36px;
+  place-items:center;
+  border:1px solid #d7e9e5;
+  border-radius:11px;
+  background:#f0f8f5;
+  color:#087b78!important;
+  text-decoration:none;
 }
 html[lang="fa"] .proof-grid{
   display:grid;
   grid-template-columns:repeat(4,minmax(0,1fr));
   align-items:stretch;
   gap:13px;
+  direction:rtl;
 }
 html[lang="fa"] .proof{
-  display:grid;
+  display:grid!important;
   min-width:0;
-  min-height:116px;
+  min-height:142px;
   grid-template-columns:minmax(0,1fr) 58px;
-  grid-template-rows:auto auto auto;
+  grid-template-rows:auto 1fr auto;
   align-items:center;
-  gap:1px 12px;
-  padding:12px 15px!important;
-  border:1px solid var(--proof-border,#d9e9e8)!important;
-  border-radius:16px!important;
-  background:var(--proof-bg,linear-gradient(145deg,#fff,#f7fcfb))!important;
-  box-shadow:0 4px 13px rgba(27,76,82,.045)!important;
-  text-align:right;
+  gap:3px 13px;
+  padding:16px 18px!important;
+  border:1px solid var(--fa-border)!important;
+  border-radius:17px!important;
+  background:var(--proof-card-bg,#fff)!important;
+  box-shadow:var(--fa-shadow-soft)!important;
   text-decoration:none;
-  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
 }
-html[lang="fa"] .proof:nth-child(1){--proof-border:#c7e8e8;--proof-bg:linear-gradient(145deg,#f7fdfd,#eef9fa);--proof-color:#087d8b;--proof-icon-bg:#dff3f4}
-html[lang="fa"] .proof:nth-child(2){--proof-border:#cce9dd;--proof-bg:linear-gradient(145deg,#fbfefd,#eff9f4);--proof-color:#087d5e;--proof-icon-bg:#def3e8}
-html[lang="fa"] .proof:nth-child(3){--proof-border:#cfe4f3;--proof-bg:linear-gradient(145deg,#fbfdff,#f0f7fc);--proof-color:#176fae;--proof-icon-bg:#e0effb}
-html[lang="fa"] .proof:nth-child(4){--proof-border:#e1d8f0;--proof-bg:linear-gradient(145deg,#fdfbff,#f6f1fb);--proof-color:#7650a4;--proof-icon-bg:#eee4f8}
-html[lang="fa"] .proof:hover{
-  transform:translateY(-2px);
-  border-color:var(--proof-color)!important;
-  box-shadow:0 8px 18px rgba(27,76,82,.08)!important;
-}
+html[lang="fa"] .proof:nth-child(1){--proof-color:#0b8492;--proof-icon-bg:#e0f4f5;--proof-card-bg:#f4fbfb}
+html[lang="fa"] .proof:nth-child(2){--proof-color:#287fb3;--proof-icon-bg:#e5f1fa;--proof-card-bg:#f6fafe}
+html[lang="fa"] .proof:nth-child(3){--proof-color:#168765;--proof-icon-bg:#e4f4eb;--proof-card-bg:#f5fbf7}
+html[lang="fa"] .proof:nth-child(4){--proof-color:#7954a0;--proof-icon-bg:#f0eafa;--proof-card-bg:#faf7fd}
 html[lang="fa"] .proof-head{display:contents}
 html[lang="fa"] .proof .proof-icon{
   display:grid;
-  width:58px;
-  height:58px;
+  width:56px;
+  height:56px;
   grid-column:2;
   grid-row:1/4;
-  flex:0 0 58px;
+  flex:0 0 56px;
   place-items:center;
   border-radius:50%;
   background:var(--proof-icon-bg,#e5f3f1);
   color:var(--proof-color,#087f78)!important;
 }
-html[lang="fa"] .proof .proof-icon svg{display:block;width:27px;height:27px}
+html[lang="fa"] .proof .proof-icon svg{display:block;width:25px;height:25px}
 html[lang="fa"] .proof .proof-label{
   display:block;
   min-width:0;
   grid-column:1;
   grid-row:1;
-  color:#2b505b!important;
-  font-size:.77rem;
+  color:#294e59!important;
+  font-size:.78rem;
   font-weight:800;
-  line-height:1.5;
+  line-height:1.55;
 }
 html[lang="fa"] .proof strong{
   display:block;
@@ -517,7 +514,7 @@ html[lang="fa"] .proof strong{
   align-self:center;
   margin:0;
   color:var(--proof-color,#087f78)!important;
-  font-size:clamp(1.55rem,2vw,2.05rem)!important;
+  font-size:clamp(1.75rem,2.1vw,2.3rem)!important;
   font-weight:900;
   line-height:1.2;
   text-align:right;
@@ -531,69 +528,46 @@ html[lang="fa"] .proof small{
   grid-column:1;
   grid-row:3;
   margin:0;
-  color:#6c858a!important;
-  font-size:.65rem;
-  line-height:1.5;
+  color:#6a8187!important;
+  font-size:.66rem;
+  line-height:1.55;
   text-align:right;
 }
-html[lang="fa"] .proof:focus-visible{outline:3px solid #1d5fd1;outline-offset:3px}
+html[lang="fa"] .proof:hover{
+  transform:translateY(-2px);
+  border-color:#a8d1c8!important;
+  box-shadow:0 10px 24px rgba(25,83,78,.09)!important;
+}
+
+/* Brand context and footer */
 html[lang="fa"] .home-context-band{
   position:relative;
   overflow:hidden;
-  padding:12px 0 0;
-  border-top:1px solid #e0eeee;
-  background:linear-gradient(180deg,#f5fbfb 0%,#eef9fa 100%);
+  padding:15px 0 0;
+  border-top:1px solid #deeeeb;
+  background:linear-gradient(180deg,#f3faf9 0%,#edf8f8 100%);
 }
 html[lang="fa"] .home-context-row{
   position:relative;
   z-index:1;
   display:grid;
-  width:min(calc(100% - 60px),1500px);
-  grid-template-columns:220px minmax(0,1fr) 330px;
+  width:min(calc(100% - 72px),1480px);
+  grid-template-columns:230px minmax(0,1fr) 350px;
   align-items:center;
-  gap:22px;
+  gap:25px;
   margin:0 auto;
-  padding:5px 0 9px;
+  padding:4px 0 10px;
 }
-html[lang="fa"] .home-context-brand{
-  display:flex;
-  align-items:center;
-  gap:10px;
-  min-width:0;
-  color:#143e4a;
-}
-html[lang="fa"] .home-context-mark{
-  display:grid;
-  width:48px;
-  height:48px;
-  flex:0 0 48px;
-  place-items:center;
-  border:2px solid #1494a4;
-  border-radius:50%;
-  background:#e5f7f7;
-  color:#0b8491;
-}
-html[lang="fa"] .home-context-mark svg{width:34px;height:34px;display:block}
-html[lang="fa"] .home-context-brand strong{
-  display:block;
-  color:#123b48;
-  font-size:.9rem;
-  font-weight:900;
-  line-height:1.5;
-}
-html[lang="fa"] .home-context-brand small{
-  display:block;
-  color:#57747c;
-  font-size:.68rem;
-  font-weight:650;
-  line-height:1.5;
-}
+html[lang="fa"] .home-context-brand{display:flex;align-items:center;gap:10px;min-width:0;color:#143e4a}
+html[lang="fa"] .home-context-mark{width:46px;height:46px;flex:0 0 46px}
+html[lang="fa"] .home-context-brand strong{font-size:.88rem;font-weight:900;line-height:1.5}
+html[lang="fa"] .home-context-brand small{font-size:.68rem;color:#5b777f}
 html[lang="fa"] .home-context-copy{
   margin:0;
   color:#3d606b!important;
   font-size:.78rem;
   font-weight:550;
-  line-height:1.85;
+  line-height:1.9;
   text-align:center;
 }
 html[lang="fa"] .home-context-actions{
@@ -610,174 +584,226 @@ html[lang="fa"] .home-context-actions a{
   gap:7px;
   padding:7px 11px;
   border:1px solid #d6e8e7;
-  border-radius:12px;
-  background:rgba(255,255,255,.8);
+  border-radius:11px;
+  background:rgba(255,255,255,.88);
   color:#1a6570!important;
   font-size:.7rem;
   font-weight:800;
   line-height:1.5;
   white-space:nowrap;
 }
-html[lang="fa"] .home-context-actions a:hover{
-  border-color:#9bcfcb;
-  background:#fff;
-}
+html[lang="fa"] .home-context-actions a:hover{border-color:#9bcfcb;background:#fff}
 html[lang="fa"] .home-context-actions svg{width:17px;height:17px;display:block;flex:0 0 17px}
-html[lang="fa"] .home-context-landscape{
-  position:relative;
-  z-index:0;
-  width:100%;
-  height:83px;
-  opacity:.92;
-  pointer-events:none;
+html[lang="fa"] .home-context-landscape{height:76px;opacity:.94}
+html[lang="fa"] .footer{
+  padding:23px 0 26px!important;
+  border-top:1px solid #dce9e7!important;
+  background:linear-gradient(180deg,#f7fbfa 0%,#f1f8f6 100%)!important;
 }
-html[lang="fa"] .home-context-landscape svg{display:block;width:100%;height:100%}
-@media(max-width:1120px){
-  html[lang="fa"] .nav .nav-inner{width:calc(100% - 36px)}
+html[lang="fa"] .footer .foot{
+  display:grid;
+  width:min(calc(100% - 72px),1480px);
+  max-width:1480px;
+  grid-template-columns:minmax(220px,.9fr) minmax(340px,1.55fr) minmax(230px,.9fr);
+  align-items:center;
+  gap:22px 28px;
+  margin-inline:auto;
+  padding:0;
+  direction:rtl;
+}
+html[lang="fa"] .foot-disclaimer{
+  margin:0;
+  padding-inline:22px;
+  border-inline:1px solid #d5e6df;
+  color:#60777c!important;
+  font-size:.73rem;
+  line-height:1.95;
+  text-align:center;
+}
+html[lang="fa"] .foot-links{display:grid;min-width:0;grid-template-columns:1fr;align-content:center;justify-items:start;gap:5px}
+html[lang="fa"] .foot-links-title{margin-bottom:3px;color:#244b54;font-size:.82rem;font-weight:850}
+html[lang="fa"] .footer .foot-links a{
+  display:inline-flex;
+  min-width:0;
+  min-height:30px;
+  align-items:center;
+  color:#087b72!important;
+  font-size:.73rem;
+  line-height:1.65;
+  text-decoration:none;
+}
+html[lang="fa"] .footer .foot-links a:hover{text-decoration:underline}
+html[lang="fa"] .footer :is(.foot-dossier,.foot-links a):focus-visible{outline:3px solid #168d9a;outline-offset:3px}
+
+/* Shared section rhythm and card language below the first screen. */
+html[lang="fa"] #main>.section:not(#top){
+  padding-block:clamp(54px,5.3vw,78px);
+}
+html[lang="fa"] #main>.section:not(#top)>.wrap{
+  width:min(calc(100% - 64px),1320px);
+  margin-inline:auto;
+}
+html[lang="fa"] #main>.section:not(#top)>.wrap>.head{margin-bottom:30px}
+html[lang="fa"] #main>.section:not(#top) .head .kicker{
+  display:inline-flex;
+  width:fit-content;
+  padding:5px 11px;
+  border:1px solid #d4e8e2;
+  border-radius:999px;
+  background:#eaf6f2;
+  color:#117b79!important;
+  font-size:.72rem;
+  font-weight:850;
+}
+html[lang="fa"] #main>.section:not(#top) .head h2{
+  max-width:900px;
+  margin-top:9px;
+  color:#153f50!important;
+  font-size:clamp(1.65rem,2.5vw,2.25rem);
+  font-weight:850;
+  line-height:1.55;
+}
+html[lang="fa"] #main>.section:not(#top) .head p{
+  max-width:78ch;
+  margin-top:8px;
+  color:#58717a!important;
+  font-size:.94rem;
+  line-height:2;
+}
+html[lang="fa"] #main .card,
+html[lang="fa"] #main .panel{
+  border-color:#dce8e6!important;
+  border-radius:17px!important;
+  box-shadow:var(--fa-shadow-soft)!important;
+}
+html[lang="fa"] #main .card{padding:22px}
+html[lang="fa"] #main .card h3{color:#194858;font-size:1rem;font-weight:850;line-height:1.65}
+html[lang="fa"] #main .card p{color:#5b737c;font-size:.85rem;line-height:1.95}
+html[lang="fa"] #main .section.soft,
+html[lang="fa"] #main #architecture{background:#f0f6f5!important}
+html[lang="fa"] #main #ecosystem,
+html[lang="fa"] #main #evidence,
+html[lang="fa"] #main #roadmap{background:#fff!important}
+html[lang="fa"] #main #platform,
+html[lang="fa"] #main #journey,
+html[lang="fa"] #main #demo{background:#f2f7f6!important}
+
+/* Responsive: keep the hierarchy, never squeeze the diagram or the text. */
+@media(max-width:1100px){
   html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{
-    width:calc(100% - 40px)!important;
-    grid-template-columns:minmax(285px,.86fr) minmax(0,1.65fr)!important;
+    width:min(calc(100% - 44px),900px)!important;
+    grid-template-columns:minmax(0,1fr)!important;
     gap:18px!important;
   }
-  html[lang="fa"] #top .cockpit-left h1{font-size:clamp(2rem,3.3vw,2.7rem)!important}
-  html[lang="fa"] .home-context-row{
-    width:calc(100% - 40px);
-    grid-template-columns:190px minmax(0,1fr) 290px;
-    gap:14px;
-  }
-  html[lang="fa"] .home-context-copy{font-size:.72rem}
-}
-@media(max-width:980px){
-  html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{
-    width:min(calc(100% - 34px),820px)!important;
-    grid-template-columns:minmax(0,1fr)!important;
-    gap:15px!important;
-  }
-  html[lang="fa"] body #main #top .cockpit-left{
-    max-width:none;
-    padding:10px 0 0;
-    gap:13px;
-  }
-  html[lang="fa"] #top .cockpit-left h1{max-width:18ch!important;font-size:clamp(2.1rem,5vw,3rem)!important}
-  html[lang="fa"] #top .cockpit-left .intro{max-width:68ch}
+  html[lang="fa"] #top .cockpit-left{max-width:none;gap:13px;padding:5px 0 0}
+  html[lang="fa"] #top .cockpit-left h1{max-width:22ch!important;font-size:clamp(2rem,4.2vw,2.8rem)!important}
+  html[lang="fa"] #top .cockpit-left .intro{max-width:70ch}
   html[lang="fa"] #top .cockpit-scene{order:1}
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{aspect-ratio:1.62/1}
   html[lang="fa"] .home-context-row{
-    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
-    gap:12px 18px;
+    width:calc(100% - 44px);
+    grid-template-columns:190px minmax(0,1fr);
+    gap:14px 20px;
   }
   html[lang="fa"] .home-context-brand{grid-column:1;grid-row:1}
   html[lang="fa"] .home-context-copy{grid-column:1/-1;grid-row:2;text-align:right}
-  html[lang="fa"] .home-context-actions{grid-column:2;grid-row:1;justify-content:flex-start}
+  html[lang="fa"] .home-context-actions{grid-column:2;grid-row:1}
+  html[lang="fa"] .footer .foot{
+    width:calc(100% - 44px);
+    grid-template-columns:minmax(180px,.8fr) minmax(0,1.2fr);
+    gap:18px 22px;
+  }
+  html[lang="fa"] .foot-disclaimer{grid-column:1/-1;grid-row:2;padding:13px 0 0;border:0;border-top:1px solid #d5e6df;text-align:right}
+  html[lang="fa"] .foot-links{grid-column:1;grid-row:1}
 }
-@media(max-width:680px){
-  html[lang="fa"] .nav .nav-inner{width:calc(100% - 26px);min-height:58px;gap:6px}
-  html[lang="fa"] .nav .nww-official-brand{--brand-height:34px}
-  html[lang="fa"] .nav-links{font-size:.74rem!important}
-  html[lang="fa"] #top.hero{padding-top:10px!important}
-  html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{width:calc(100% - 26px)!important;gap:13px!important}
-  html[lang="fa"] #top .cockpit-left h1{font-size:clamp(1.9rem,7.2vw,2.45rem)!important;line-height:1.45!important}
-  html[lang="fa"] #top .cockpit-left .intro{font-size:.94rem!important;line-height:1.95!important}
-  html[lang="fa"] #top .cockpit-scene{padding:9px 8px 8px!important;border-radius:16px!important}
+@media(max-width:760px){
+  html[lang="fa"] .nav .nav-inner{width:calc(100% - 30px);min-height:60px}
+  html[lang="fa"] #top.hero{padding:16px 0 18px!important}
+  html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{width:calc(100% - 30px)!important;gap:14px!important}
+  html[lang="fa"] #top .cockpit-left h1{font-size:clamp(1.85rem,6vw,2.35rem)!important;line-height:1.48!important}
+  html[lang="fa"] #top .cockpit-left .intro{font-size:.92rem!important;line-height:1.95!important}
+  html[lang="fa"] #top .cockpit-left .note{font-size:.69rem}
+  html[lang="fa"] #top .cockpit-scene{padding:10px 9px 9px!important;border-radius:16px!important}
   html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button{min-height:40px;justify-content:flex-start;padding:5px 8px;font-size:.74rem}
-  html[lang="fa"] .route-icon{width:27px;height:27px;flex-basis:27px;border-radius:8px}
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button{min-height:42px;justify-content:flex-start;padding:5px 8px;font-size:.75rem}
+  html[lang="fa"] .route-icon{width:28px;height:28px;flex-basis:28px}
   html[lang="fa"] .route-icon svg{width:18px;height:18px}
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{aspect-ratio:1.42/1}
   html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .visual-top{min-height:39px}
   html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-motion{width:38px;height:38px;min-height:38px;flex-basis:38px}
-  html[lang="fa"] .proof-strip{padding:13px 0 15px!important}
-  html[lang="fa"] .proof-strip>.wrap{width:calc(100% - 26px)!important}
-  html[lang="fa"] .proof-header .rail-title{font-size:1rem!important}
-  html[lang="fa"] .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  html[lang="fa"] .proof{min-height:105px;grid-template-columns:minmax(0,1fr) 43px;gap:1px 7px;padding:9px!important;border-radius:12px!important}
-  html[lang="fa"] .proof .proof-icon{width:43px;height:43px}
-  html[lang="fa"] .proof .proof-icon svg{width:22px;height:22px}
-  html[lang="fa"] .proof .proof-label{font-size:.68rem}
-  html[lang="fa"] .proof strong{font-size:1.35rem!important}
-  html[lang="fa"] .proof small{font-size:.59rem}
-  html[lang="fa"] .home-context-row{
-    width:calc(100% - 26px);
-    grid-template-columns:1fr;
-    gap:9px;
-    padding-top:8px;
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .explorer-select{width:calc(100% - 50px);flex:1 1 auto}
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{
+    width:100%;
+    height:385px;
+    max-height:none;
+    aspect-ratio:auto!important;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-inline:contain;
+    scrollbar-width:thin;
+    scrollbar-color:#9bcac6 #edf6f4;
   }
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport>svg{
+    position:relative;
+    inset:auto;
+    width:620px!important;
+    min-width:620px!important;
+    height:385px!important;
+  }
+  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport:after{
+    content:"برای مشاهده کامل نمودار، افقی حرکت کنید";
+    position:sticky;
+    display:block;
+    width:max-content;
+    max-width:calc(100% - 12px);
+    margin:-29px 6px 0 auto;
+    padding:3px 8px;
+    border:1px solid #d8e9e6;
+    border-radius:7px;
+    background:#ffffffed;
+    color:#52717a;
+    font-size:10px;
+    pointer-events:none;
+  }
+  html[lang="fa"] .proof-strip{padding:17px 0 19px!important}
+  html[lang="fa"] .proof-strip>.wrap{width:calc(100% - 30px)!important}
+  html[lang="fa"] .proof-header{align-items:flex-start;margin-bottom:12px!important}
+  html[lang="fa"] .proof-header .rail-title{font-size:1rem!important}
+  html[lang="fa"] .proof-header p{font-size:.68rem}
+  html[lang="fa"] .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  html[lang="fa"] .proof{min-height:112px;grid-template-columns:minmax(0,1fr) 43px;gap:3px 8px;padding:10px!important;border-radius:13px!important}
+  html[lang="fa"] .proof .proof-icon{width:42px;height:42px}
+  html[lang="fa"] .proof .proof-icon svg{width:20px;height:20px}
+  html[lang="fa"] .proof .proof-label{font-size:.68rem}
+  html[lang="fa"] .proof strong{font-size:1.38rem!important}
+  html[lang="fa"] .proof small{font-size:.57rem}
+  html[lang="fa"] .home-context-row{width:calc(100% - 30px);grid-template-columns:1fr;gap:9px;padding-top:7px}
   html[lang="fa"] .home-context-brand{grid-column:1;grid-row:1}
-  html[lang="fa"] .home-context-copy{grid-column:1;grid-row:2;font-size:.72rem}
+  html[lang="fa"] .home-context-copy{grid-column:1;grid-row:2;font-size:.72rem;text-align:right}
   html[lang="fa"] .home-context-actions{grid-column:1;grid-row:3;gap:6px}
-  html[lang="fa"] .home-context-actions a{min-height:36px;font-size:.66rem}
+  html[lang="fa"] .home-context-actions a{min-height:36px;font-size:.65rem}
   html[lang="fa"] .home-context-landscape{height:54px}
+  html[lang="fa"] .footer{padding:18px 0 20px!important}
+  html[lang="fa"] .footer .foot{width:calc(100% - 30px);grid-template-columns:1fr;gap:12px}
+  html[lang="fa"] .foot-brand,html[lang="fa"] .foot-disclaimer,html[lang="fa"] .foot-links{grid-column:1;grid-row:auto}
+  html[lang="fa"] .foot-disclaimer{padding:10px 0 0;border:0;border-top:1px solid #d5e6df;text-align:right}
+  html[lang="fa"] .foot-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
+  html[lang="fa"] .foot-links-title{grid-column:1/-1}
+  html[lang="fa"] #main>.section:not(#top){padding-block:42px}
+  html[lang="fa"] #main>.section:not(#top)>.wrap{width:calc(100% - 30px)}
+  html[lang="fa"] #main>.section:not(#top)>.wrap>.head{margin-bottom:21px}
+  html[lang="fa"] #main>.section:not(#top) .head h2{font-size:clamp(1.45rem,5vw,1.95rem)}
+  html[lang="fa"] #main .card{padding:17px}
 }
 @media(max-width:420px){
   html[lang="fa"] #top .cockpit-left h1{font-size:1.78rem!important}
   html[lang="fa"] .proof-grid{grid-template-columns:1fr}
-  html[lang="fa"] .proof{min-height:94px}
+  html[lang="fa"] .proof{min-height:96px}
   html[lang="fa"] .home-context-actions{display:grid;grid-template-columns:1fr 1fr}
   html[lang="fa"] .home-context-actions a{white-space:normal;justify-content:center;text-align:center}
+  html[lang="fa"] .foot-links{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
-  html[lang="fa"] #main #top .routes button,
-  html[lang="fa"] .proof{transition:none!important}
-  html[lang="fa"] #main #top .routes button:hover,
-  html[lang="fa"] .proof:hover{transform:none!important}
-}
-
-/* Desktop composition tuned against the supplied 1536×1024 reference.
-   Keep the diagram as live SVG so the organization explorer and route controls remain usable. */
-@media (min-width:1200px){
-  html[lang="fa"] #top.hero{
-    padding:16px 0 17px!important;
-  }
-  html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{
-    width:min(calc(100% - 60px),1500px)!important;
-    grid-template-columns:minmax(360px,.8fr) minmax(0,2fr)!important;
-    gap:clamp(36px,3.6vw,56px)!important;
-  }
-  html[lang="fa"] body #main #top .cockpit-left{
-    max-width:410px;
-    gap:15px;
-    padding:8px 0 12px;
-  }
-  html[lang="fa"] #top .cockpit-left h1{
-    max-width:100%!important;
-    font-size:clamp(2.05rem,2.75vw,2.8rem)!important;
-    line-height:1.4!important;
-  }
-  html[lang="fa"] #top .cockpit-left .intro{
-    max-width:100%;
-    font-size:clamp(.96rem,1.02vw,1.02rem)!important;
-    line-height:1.9!important;
-  }
-  html[lang="fa"] #top .cockpit-left .note{max-width:100%}
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .routes button{
-    min-height:52px;
-  }
-  html[lang="fa"] .route-icon{
-    width:33px;
-    height:33px;
-    flex-basis:33px;
-  }
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .visual-top{
-    min-height:44px;
-  }
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-actor-select{
-    min-height:44px;
-  }
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) #hero-motion{
-    width:44px;
-    height:44px;
-    min-height:44px;
-    flex-basis:44px;
-  }
-  html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{
-    aspect-ratio:2.28/1;
-  }
-  html[lang="fa"] .proof-strip>.wrap{
-    width:min(calc(100% - 80px),1456px)!important;
-  }
-  html[lang="fa"] .home-context-row{
-    width:min(calc(100% - 80px),1456px);
-    grid-template-columns:230px minmax(0,1fr) 410px;
-    gap:24px;
-  }
+  html[lang="fa"] .proof,
+  html[lang="fa"] #main #top .routes button{transition:none!important}
+  html[lang="fa"] .proof:hover,
+  html[lang="fa"] #main #top .routes button:hover{transform:none!important}
 }
