@@ -128,6 +128,7 @@ jobs:
                   svgCallouts: viewport.querySelectorAll('.network-callout').length,
                   healthLabels: viewport.querySelectorAll('.health-label-bg').length,
                   proofCards: document.querySelectorAll('.proof-grid .proof').length,
+                  proofColumnCount: getComputedStyle(document.querySelector('.proof-grid')).gridTemplateColumns.split(' ').length,
                   mobileKeyVisible: getComputedStyle(document.querySelector('.mobile-network-key')).display !== 'none',
                   duplicateIds: [...new Set(duplicateIds)],
                   brokenLinks: [...new Set(brokenLinks)],
@@ -191,6 +192,9 @@ jobs:
               r.svgCallouts !== 4 ||
               r.healthLabels !== 3 ||
               r.proofCards !== 4 ||
+              ((r.name === 'wide-desktop' || r.name === 'desktop') && r.proofColumnCount !== 4) ||
+              (r.name === 'tablet' && r.proofColumnCount !== 2) ||
+              (r.name === 'mobile' && r.proofColumnCount !== 1) ||
               r.duplicateIds.length ||
               r.brokenLinks.length ||
               (r.name === 'desktop' && (r.healthFlow !== 'health' || r.hqFocus !== 'hq' || !r.hqDetailVisible || r.returnToOverview !== 'overview' || r.motionBefore === r.motionAfter)) ||
