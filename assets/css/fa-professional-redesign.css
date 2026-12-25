@@ -783,7 +783,7 @@ html[lang="fa"] #main #demo{background:#f2f7f6!important}
   html[lang="fa"] .home-context-landscape{height:54px}
   html[lang="fa"] .footer{padding:18px 0 20px!important}
   html[lang="fa"] .footer .foot{width:calc(100% - 30px);grid-template-columns:1fr;gap:12px}
-  html[lang="fa"] .foot-brand,.html[lang="fa"] .foot-disclaimer,.html[lang="fa"] .foot-links{grid-column:1;grid-row:auto}
+  html[lang="fa"] .foot-brand,html[lang="fa"] .foot-disclaimer,html[lang="fa"] .foot-links{grid-column:1;grid-row:auto}
   html[lang="fa"] .foot-disclaimer{padding:10px 0 0;border:0;border-top:1px solid #d5e6df;text-align:right}
   html[lang="fa"] .foot-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px}
   html[lang="fa"] .foot-links-title{grid-column:1/-1}
