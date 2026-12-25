@@ -754,3 +754,8 @@ html[lang="fa"] .mobile-network-key{display:none}
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .routes button:hover,
   html[lang="fa"] .proof:hover{transform:none!important}
 }
+
+/* Keep the overview controls visually lean; route explanations appear only after a route is selected. */
+html[lang="fa"] body #main #top .cockpit-scene[data-flow="all"] .route-caption{display:none!important}
+html[lang="fa"] body #main #top .cockpit-scene:not(.inspecting) .scene-heading{display:none!important}
+html[lang="fa"] body #main #top .cockpit-scene:not(.inspecting) #hero-scene-title{display:none!important}
