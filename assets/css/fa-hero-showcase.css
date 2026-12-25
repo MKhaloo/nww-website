@@ -655,7 +655,7 @@ html[lang="fa"] .mobile-network-key{display:none}
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .visual-top #hero-motion{width:40px!important;height:40px!important;min-height:40px!important;flex-basis:40px!important}
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-viewport{
     height:auto!important;
-    aspect-ratio:470/570!important;
+    aspect-ratio:490/570!important;
     overflow:hidden!important;
     border-radius:13px;
     background:radial-gradient(ellipse at 50% 50%,#E7F7F5 0%,#FBFEFF 72%)!important;
@@ -759,3 +759,8 @@ html[lang="fa"] .mobile-network-key{display:none}
 html[lang="fa"] body #main #top .cockpit-scene[data-flow="all"] .route-caption{display:none!important}
 html[lang="fa"] body #main #top .cockpit-scene:not(.inspecting) .scene-heading{display:none!important}
 html[lang="fa"] body #main #top .cockpit-scene:not(.inspecting) #hero-scene-title{display:none!important}
+
+@media(max-width:1120px){
+  html[lang="fa"] .proof-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  html[lang="fa"] .proof{min-height:132px!important}
+}
