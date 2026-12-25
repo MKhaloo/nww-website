@@ -1432,9 +1432,9 @@ html[lang="fa"] body #main #top.hero .wrap.cockpit-grid{
   gap:clamp(22px,2.4vw,36px);
   padding-inline:clamp(18px,3vw,42px);
 }
-html[lang="fa"] #top .cockpit-left{
+html[lang="fa"] body #main #top .cockpit-left{
   width:100%;
-  max-width:none;
+  max-width:none!important;
   min-width:0;
   align-self:center;
   justify-content:center;
@@ -1454,8 +1454,8 @@ html[lang="fa"] #top .cockpit-left .kicker{
   font-weight:750;
   line-height:1.55;
 }
-html[lang="fa"] #top .cockpit-left h1{
-  max-width:none;
+html[lang="fa"] body #main #top .cockpit-left h1{
+  max-width:none!important;
   margin:0;
   color:var(--fa-ink)!important;
   font-size:clamp(1.5rem,1.85vw,1.85rem)!important;
@@ -1971,7 +1971,7 @@ html[lang="fa"] .footer :is(.foot-dossier,.foot-links a):focus-visible{
     padding-inline:22px;
   }
   html[lang="fa"] #top .cockpit-left h1 .headline-main{white-space:normal;}
-  html[lang="fa"] #top .cockpit-left h1{font-size:clamp(2rem,4.5vw,2.65rem)!important;}
+  html[lang="fa"] body #main #top .cockpit-left h1{font-size:clamp(2rem,4.5vw,2.65rem)!important;}
   html[lang="fa"] #top .cockpit-left{order:0;}
   html[lang="fa"] #top .cockpit-scene{order:1;}
 }
@@ -1990,7 +1990,7 @@ html[lang="fa"] .footer :is(.foot-dossier,.foot-links a):focus-visible{
   html[lang="fa"] #top .cockpit-scene{
     order:1;
   }
-  html[lang="fa"] #top .cockpit-left h1{
+  html[lang="fa"] body #main #top .cockpit-left h1{
     font-size:clamp(2rem,4.5vw,2.65rem)!important;
   }
   html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport{
@@ -2024,7 +2024,7 @@ html[lang="fa"] .footer :is(.foot-dossier,.foot-links a):focus-visible{
     gap:17px;
     padding-inline:17px;
   }
-  html[lang="fa"] #top .cockpit-left h1{
+  html[lang="fa"] body #main #top .cockpit-left h1{
     font-size:clamp(1.8rem,6.2vw,2.35rem)!important;
     line-height:1.48!important;
   }
@@ -2113,7 +2113,7 @@ html[lang="fa"] .footer :is(.foot-dossier,.foot-links a):focus-visible{
 }
 @media(max-width:420px){
   html[lang="fa"] #top .cockpit-left h1 .headline-main{white-space:normal;}
-  html[lang="fa"] #top .cockpit-left h1{
+  html[lang="fa"] body #main #top .cockpit-left h1{
     font-size:clamp(1.3rem,5.3vw,1.45rem)!important;
   }
   html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .visual-top{
