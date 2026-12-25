@@ -655,3 +655,29 @@ html[lang="fa"] .panel:hover{box-shadow:var(--fa-shadow-hover)}
   html[lang="fa"] #architecture .layer{padding:14px!important}
   html[lang="fa"] #roadmap .closing-cta{padding:20px!important}
 }
+
+/* High-specificity refinements for the interactive hero controls. */
+html[lang="fa"] body #main #top .actions a.btn.primary{
+  color:#FFFFFF!important;
+  background:var(--fa-primary)!important;
+  border-color:var(--fa-primary)!important;
+}
+html[lang="fa"] body #main #top .actions a.btn.primary:hover{
+  color:#FFFFFF!important;
+  background:var(--fa-primary-hover)!important;
+}
+html[lang="fa"] body #main #top .cockpit-scene:not(.inspecting) #hero-actor-select{
+  color:var(--fa-text)!important;
+  background:#F8FBFA!important;
+  border:1px solid var(--fa-border-strong)!important;
+}
+html[lang="fa"] body #main #top .cockpit-scene .visual-top #hero-motion{
+  color:var(--fa-primary)!important;
+  background:var(--fa-primary-soft)!important;
+  border:1px solid #B8D7D0!important;
+  box-shadow:none!important;
+}
+html[lang="fa"] body #main #top .cockpit-scene .visual-top #hero-motion:hover{
+  color:var(--fa-primary-hover)!important;
+  background:#D8EBE5!important;
+}
