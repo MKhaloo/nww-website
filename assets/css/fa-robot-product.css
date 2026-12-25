@@ -170,14 +170,14 @@ html[lang="fa"][dir="rtl"] .pill{display:inline-flex;padding:4px 8px;border-radi
 html[lang="fa"][dir="rtl"] .pill.pending{background:#fff4e7;color:#875b29}
 html[lang="fa"][dir="rtl"] .pill.missing{background:#fff0ec;color:#9a4a38}
 html[lang="fa"][dir="rtl"] #reminder-note{margin:13px 0 0;color:#657d84;font-size:12px;line-height:1.9}
-html[lang="fa"][dir="rtl"] .architecture-flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;align-items:stretch}
-html[lang="fa"][dir="rtl"] .architecture-step{position:relative;padding:18px 15px;border:1px solid rgba(219,238,235,.18);border-radius:15px;background:rgba(255,255,255,.055)}
+html[lang="fa"][dir="rtl"] .architecture-flow{display:flex;align-items:stretch;gap:8px}
+html[lang="fa"][dir="rtl"] .architecture-step{position:relative;flex:1 1 0;min-width:0;padding:18px 15px;border:1px solid rgba(219,238,235,.18);border-radius:15px;background:rgba(255,255,255,.055)}
 html[lang="fa"][dir="rtl"] .architecture-step .step-no{display:inline-flex;padding:4px 8px;border-radius:7px;background:rgba(100,214,197,.13);color:#a3e3d4;font-size:10px;font-weight:850}
 html[lang="fa"][dir="rtl"] .architecture-step h3{margin:10px 0 6px;color:#fff;font-size:14px;font-weight:850}
 html[lang="fa"][dir="rtl"] .architecture-step p{margin:0;color:#d0e0e2;font-size:12px;line-height:1.9}
 html[lang="fa"][dir="rtl"] .architecture-step .state{display:inline-flex;margin-top:12px;padding:4px 7px;border-radius:7px;background:rgba(111,212,177,.13);color:#a6e2c7;font-size:10px;font-weight:800}
 html[lang="fa"][dir="rtl"] .architecture-step .state.planned{background:rgba(241,183,107,.14);color:#f1c58f}
-html[lang="fa"][dir="rtl"] .architecture-arrow{display:grid;place-items:center;color:#78bdb5;font-size:18px}
+html[lang="fa"][dir="rtl"] .architecture-arrow{display:grid;flex:0 0 18px;place-items:center;color:#78bdb5;font-size:18px}
 html[lang="fa"][dir="rtl"] .architecture-note{margin-top:18px;padding:17px 19px;border:1px solid rgba(218,238,233,.18);border-radius:14px;background:rgba(255,255,255,.06);color:#d5e4e4;font-size:13px;line-height:2}
 html[lang="fa"][dir="rtl"] .architecture-note strong{color:#fff}
 html[lang="fa"][dir="rtl"] .roadmap-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
@@ -218,7 +218,8 @@ html[lang="fa"][dir="rtl"] body.paused .robot-ring{animation-play-state:paused!i
 @media(max-width:1000px){
   html[lang="fa"][dir="rtl"] #top .hero-grid{grid-template-columns:minmax(0,1fr) minmax(280px,.85fr)!important;gap:28px!important}
   html[lang="fa"][dir="rtl"] .feature-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  html[lang="fa"][dir="rtl"] .architecture-flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  html[lang="fa"][dir="rtl"] .architecture-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+  html[lang="fa"][dir="rtl"] .architecture-step{min-width:0}
   html[lang="fa"][dir="rtl"] .architecture-arrow{display:none}
 }
 @media(max-width:760px){
