@@ -1,0 +1,357 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 510">
+<defs>
+  <!-- Light from the upper left. Cast shadows are clipped to each terrace. -->
+  <linearGradient id="iso-paving" x2=".28" y2="1">
+    <stop stop-color="#74acb5"/><stop offset=".54" stop-color="#c2dcde"/><stop offset="1" stop-color="#faf6e9"/>
+  </linearGradient>
+  <linearGradient id="iso-tile" x2="0" y2="1">
+    <stop stop-color="#e9f4fa"/><stop offset="1" stop-color="#b5ced6"/>
+  </linearGradient>
+  <linearGradient id="iso-rise" x2="1" y2="0">
+    <stop stop-color="#6a95a9"/><stop offset=".22" stop-color="#99c0c5"/><stop offset=".65" stop-color="#6d9fa7"/><stop offset="1" stop-color="#37768e"/>
+  </linearGradient>
+  <linearGradient id="iso-shade">
+    <stop offset=".5" stop-color="#123f60"/><stop offset=".8" stop-color="#2e6582"/><stop offset="1" stop-color="#4083a1"/>
+  </linearGradient>
+  <linearGradient id="iso-meadow" x2=".26" y2="1">
+    <stop stop-color="#407733"/><stop offset=".5" stop-color="#79ba30"/><stop offset=".82" stop-color="#b6d843"/><stop offset="1" stop-color="#81b735"/>
+  </linearGradient>
+  <linearGradient id="iso-hill">
+    <stop stop-color="#608d2a"/><stop offset=".25" stop-color="#7ab636"/><stop offset="1" stop-color="#4e8324"/>
+  </linearGradient>
+  <linearGradient id="iso-soil">
+    <stop offset=".5" stop-color="#224f25"/><stop offset="1" stop-color="#639f29"/>
+  </linearGradient>
+  <linearGradient id="iso-leaf" x2=".83" y2=".48">
+    <stop stop-color="#c3dc34"/><stop offset=".52" stop-color="#78b01e"/><stop offset="1" stop-color="#397d23"/>
+  </linearGradient>
+  <linearGradient id="iso-pine" x2=".96" y2=".3">
+    <stop stop-color="#65b947"/><stop offset=".55" stop-color="#248a45"/><stop offset="1" stop-color="#116543"/>
+  </linearGradient>
+  <linearGradient id="iso-pool" x2=".13" y2="1">
+    <stop stop-color="#148ca7"/><stop offset=".53" stop-color="#05bfce"/><stop offset=".94" stop-color="#7ce3e1"/>
+  </linearGradient>
+  <linearGradient id="iso-tank">
+    <stop stop-color="#45ceec"/><stop offset=".25" stop-color="#0eafe6"/><stop offset=".8" stop-color="#008bcb"/><stop offset="1" stop-color="#0071b1"/>
+  </linearGradient>
+  <linearGradient id="iso-roof" x2=".9" y2=".25">
+    <stop stop-color="#ff7719"/><stop offset="1" stop-color="#c3270d"/>
+  </linearGradient>
+  <linearGradient id="iso-sun" x2="0" y2="1">
+    <stop stop-color="#ffdb00"/><stop offset="1" stop-color="#f58704"/>
+  </linearGradient>
+  <linearGradient id="iso-road" x2=".08" y2="1">
+    <stop stop-color="#7b8383"/><stop offset="1" stop-color="#545b58"/>
+  </linearGradient>
+  <linearGradient id="iso-west" x2=".52" y2=".8">
+    <stop stop-color="#5ab5d7"/><stop offset=".38" stop-color="#9ed6e6"/><stop offset="1" stop-color="#327e98"/>
+  </linearGradient>
+  <linearGradient id="iso-east" x2="1" y2=".22">
+    <stop offset=".5" stop-color="#124d7c"/><stop offset=".85" stop-color="#2d81a0"/><stop offset="1" stop-color="#236789"/>
+  </linearGradient>
+  <linearGradient id="iso-glass" x2="0" y2="1">
+    <stop stop-color="#0cc4e0"/><stop offset="1" stop-color="#7bf4fa"/>
+  </linearGradient>
+  <linearGradient id="iso-halo" x2=".28" y2="1">
+    <stop stop-color="#062b44" stop-opacity=".48"/><stop offset="1" stop-color="#0d6581" stop-opacity=".33"/>
+  </linearGradient>
+  <radialGradient id="iso-shadow">
+    <stop stop-color="#0c3847" stop-opacity=".67"/><stop offset="1" stop-color="#103e40" stop-opacity="0"/>
+  </radialGradient>
+  <clipPath id="iso-ground">
+    <path d="M278 395l222-90 222 90-222 90Z"/>
+  </clipPath>
+  <clipPath id="iso-lot">
+    <path d="M319 283l181-73 181 73-181 73Z"/>
+  </clipPath>
+  <clipPath id="iso-plaza">
+    <path d="M352 181l148-60 148 60-148 60Z"/>
+  </clipPath>
+  <filter id="iso-soft" x="-.3" y="-.5" width="1.6" height="2">
+    <feGaussianBlur stdDeviation="7"/>
+  </filter>
+
+  <!-- Street furniture and field staff. -->
+  <g id="iso-tree">
+    <ellipse cx="5" cy="-1" rx="14" ry="4" fill="url(#iso-shadow)"/>
+    <path fill="#7a5026" d="M-1 0l.5-12H1l.5 12Z"/>
+    <path fill="url(#iso-leaf)" d="M-8-12q0-6 6-19q2-4 4 0q6 13 6 19c0 9-16 9-16 0"/>
+  </g>
+  <g id="iso-conifer">
+    <ellipse cx="6" cy="-1" rx="15" ry="4" fill="url(#iso-shadow)"/>
+    <path d="M-1 0v-10h2V0Z" fill="#875426"/>
+    <path fill="url(#iso-pine)" d="M-8-11Q-7-22-1-34Q0-37 1-34Q7-21 8-11Q8-4 0-5Q-8-4-8-11"/>
+  </g>
+  <g id="iso-lamp">
+    <ellipse cx="4" cy="0" rx="7" ry="2" fill="url(#iso-shadow)"/>
+    <path d="M0 0v-18l5-2" fill="none" stroke="#327195" stroke-width="1.4"/>
+    <path d="M3-19l4-1.6" fill="none" stroke="#eeffff" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g id="iso-legs">
+    <ellipse cx="5" cy="0" rx="11" ry="2.4" fill="url(#iso-shadow)"/>
+    <path d="M-1-9L-3-1h2m2-8 1 7 2 1" fill="none" stroke="#164a72" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <g id="iso-head">
+    <circle cx="0" cy="-17.5" r="2.6" fill="#ba652d"/>
+    <path d="M-2.8-18.4q.1-4 3-3.9q2.5 0 2.7 3.1l1.5 1-5 .8Z" fill="currentColor"/>
+    <path d="M-2-20q.7-2 2.7-1.8" stroke="#fff" stroke-opacity=".7" fill="none"/>
+  </g>
+  <g id="iso-worker">
+    <use href="#iso-legs"/>
+    <path d="M-3-14l2-2 4 .4 1 8-7 .4Z" fill="#ed7304"/>
+    <path d="M-3-14l3-2 2 .7v7l-5 .5Z" fill="#ffb904"/>
+    <path d="M-3-10l7-.6" stroke="#ffe784" stroke-width="1.2"/>
+    <path d="M-3-13l-1 5m7-5 2 3 2-2" fill="none" stroke="#0f76a6" stroke-width="2" stroke-linecap="round"/>
+    <use href="#iso-head" color="#ffcd00"/>
+  </g>
+  <g id="iso-engineer">
+    <use href="#iso-legs"/>
+    <path d="M-3-14l3-2 3 1 1 7-7 .5Z" fill="#0087be"/>
+    <path d="M-3-14l3-2 1 8-4 .5Z" fill="#38b4e2"/>
+    <path d="M-2-14l-2 5 3-1m4-3 1 3 3-2" fill="none" stroke="#155179" stroke-width="2" stroke-linecap="round"/>
+    <path d="M4-10l1-4 4 .4-1 4Z" fill="#fafafa"/>
+    <use href="#iso-head" color="#f2fcff"/>
+  </g>
+
+  <!-- Rural buildings and distribution system. -->
+  <g id="iso-house">
+    <ellipse cx="4" cy="-6" rx="34" ry="12" fill="url(#iso-shadow)"/>
+    <path d="M0 0l-25-10v-16l25 10Z" fill="#fff0bc"/>
+    <path d="M0 0l21-8.5V-25L10-34 0-16Z" fill="#d19d6e"/>
+    <path d="M-22-14l6 2.5V-18l-6-2.4Z" fill="#268da2" stroke="#fffcda"/>
+    <path d="M-11-4.4l6 2.4v-13l-6-2.4Z" fill="#743e22"/>
+    <path d="M6-7l8-3v-7l-8 3Z" fill="#1e6789" stroke="#f3c28d"/>
+    <path d="M-27-26l11-18 28 11-12 18Z" fill="url(#iso-roof)"/>
+    <path d="M-16-44l12 9 28 11-12-10Z" fill="#f39139"/>
+    <path d="M-2-15l14-19 12 10v2l-12-9L0-14Z" fill="#ab340e"/>
+    <path d="M-27-26l27 11v2l-27-11Z" fill="#d2440f"/>
+    <path d="M-10-34v-8l-5-2v8Z" fill="#fcbd78"/>
+    <path d="M-10-34v-8l3-1v5Z" fill="#ad541f"/>
+  </g>
+  <g id="iso-tower">
+    <ellipse cx="6" cy="-1" rx="24" ry="6" fill="url(#iso-shadow)"/>
+    <g fill="none" stroke="#c8ebf1" stroke-width="1.5">
+      <path d="M-10-4L8-26H-9L10-4M0 1v-25"/>
+      <path d="M-11 0l2-29M11 0 9-29" stroke="#5f99a9" stroke-width="3"/>
+      <path d="M-11 0l2-29M11 0 9-29" stroke-width="1.4"/>
+    </g>
+    <path d="M-14-43v16q14 12 28 0v-16Z" fill="url(#iso-tank)"/>
+    <path d="M-14-32q14 10 28 0m-28 3q14 10 28 0" stroke="#6de4fa" fill="none"/>
+    <ellipse cy="-43" rx="14" ry="5" fill="#7ddfff" stroke="#c5f7ff"/>
+    <ellipse cy="-44" rx="5" ry="1.9" fill="#36b1d8"/>
+  </g>
+  <g id="iso-crop">
+    <path d="M0 0h45" stroke="#3b5b14" stroke-width="5"/>
+    <path d="M0-1h44" stroke="#96be16" stroke-width="2.6"/>
+    <path d="M0-2h44" stroke="#d6ed42" stroke-dasharray="3 1" stroke-width="1.4"/>
+  </g>
+
+  <!-- Vehicles, garages and offices. -->
+  <g id="iso-hydrant">
+    <ellipse cx="5" cy="-1" rx="11" ry="3" fill="url(#iso-shadow)"/>
+    <path d="M0 0v-8M-4-5h8" stroke="#0187bd" stroke-width="3.5"/>
+    <path d="M-1-2v-5" stroke="#75f6ff"/>
+    <ellipse cy="-9" rx="3.5" ry="1.5" fill="#f4561d"/>
+    <path d="M-5-6v3m9-3v3" stroke="#b6e8f8" stroke-width="2.5"/>
+  </g>
+  <g id="iso-wheel">
+    <ellipse rx="4.2" ry="5.3" fill="#193748"/>
+    <ellipse cx=".5" rx="2.3" ry="3" fill="#c7dbe6"/>
+    <ellipse cx=".8" rx="1.3" ry="1.8" fill="#526f81"/>
+  </g>
+  <g id="iso-truck">
+    <ellipse cx="3" cy="-7" rx="38" ry="13" fill="url(#iso-shadow)"/>
+    <path fill="#d55c00" d="M-26-11L5-24l20 8L-6-3Z"/>
+    <path fill="url(#iso-sun)" d="M-25-11l2-5L4-27l20 8v7L-6-1Z"/>
+    <path fill="#ffc500" d="M5-27l3-3 17 6-15 7Z"/>
+    <path fill="#b26810" d="M4-27l3-1 14 5-10 4Z"/>
+    <path fill="#f79000" d="M-7-9l14-5 1-4 17-7v13L-7-1Z"/>
+    <path fill="url(#iso-sun)" d="M-21-15l5-10 14-6 15 6v11L-2-8Z"/>
+    <path d="M-20-16l5-8 12 5-2 8Z" fill="#246386"/>
+    <path d="M-17-17l3-6 6 2Z" fill="#61d1e2"/>
+    <path d="M-3-11l2-8 10-4v7Z" fill="#153e61"/>
+    <path d="M-15-25l13-5 14 5-14 5Z" fill="#ffd828"/>
+    <path d="M-26-12l20 8M-7-4l31-12" stroke="#ffbd11" stroke-width="2"/>
+    <path fill="#32485b" d="M-27-10l21 8v3l-21-8Z"/>
+    <path fill="#f2f9ff" d="M-26-12l4 1v3l-4-1zm14 5 5 2v3l-5-2Z"/>
+    <path fill="#193948" d="M-21-10l8 3v3l-8-3Z"/>
+    <use href="#iso-wheel" transform="translate(-21 -6) scale(-.8 .9)"/>
+    <use href="#iso-wheel" transform="translate(0 -4)"/>
+    <use href="#iso-wheel" transform="translate(18 -11)"/>
+    <path d="M-2-28v-4" stroke="#137cab" stroke-width="4"/>
+    <path d="M-2-30v-2" stroke="#43e2fa" stroke-width="4"/>
+    <path d="M4-15l3-1M7-15v5m-8-3v3" stroke="#d7720e" fill="none" stroke-width="1"/>
+    <path d="M-12-13l9 3" stroke="#fff3a1" stroke-width="1.3"/>
+  </g>
+  <g id="iso-windows">
+    <path d="M4 0h6v7H4zm10 0h6v7h-6zm10 0h6v7h-6zm10 0h6v7h-6Z"/>
+    <path d="M4 .25h6m4 0h6m4 0h6m4 0h6" stroke="#125879" stroke-opacity=".5" stroke-width="1"/>
+  </g>
+  <g id="iso-office">
+    <ellipse cx="3" cy="-13" rx="63" ry="22" fill="url(#iso-shadow)"/>
+    <path d="M-43-17.5L0 0l43-17.5v-50L0-50l-43-17.5Z" fill="url(#iso-east)"/>
+    <path d="M-43-17.5L0 0v-50l-43-17.5Z" fill="url(#iso-west)"/>
+    <path d="M-43-57L0-39l43-18v-10L0-49l-43-18Z" fill="#12618f" opacity=".21"/>
+    <path d="M-43-21l43 17.5L43-21v5L0 1.5l-43-17.5Z" fill="#174a69" opacity=".55"/>
+    <g transform="skewY(22.1)">
+      <use href="#iso-windows" x="-43" y="-43" fill="#ffefb6"/>
+      <use href="#iso-windows" x="-43" y="-32" fill="#f9ffff"/>
+      <use href="#iso-windows" x="-43" y="-21" fill="#c4f8ff"/>
+      <path d="M-38-5v-5h7v5Zm13 5v-14h13V0Z" fill="#19486a"/>
+      <path d="M-23 0v-10h4V0Zm6 0v-10h4V0Z" fill="#4cdfed"/>
+      <path d="M-32-15h22v3h-22Z" fill="white"/>
+    </g>
+    <g transform="skewY(-22.1)" fill="url(#iso-glass)">
+      <use href="#iso-windows" y="-43"/>
+      <use href="#iso-windows" y="-32"/>
+      <use href="#iso-windows" y="-21"/>
+      <use href="#iso-windows" y="-10"/>
+    </g>
+    <path d="M-45-72l45 18.3L45-72v6L0-47.7-45-66Z" fill="#99c9d9"/>
+    <path d="M-45-72l45 18.3v6L-45-66Z" fill="#f7feff"/>
+    <path d="M-45-72l45 18.3L45-72 0-90.3Z" fill="#eaf9ff" stroke="white" stroke-width="1"/>
+    <path d="M-35-72L0-86l35 14L0-58Z" fill="url(#iso-tile)"/>
+    <path d="M-23-72l23 9 23-9v-6l-23 9-23-9Z" fill="#3884a0"/>
+    <path d="M-23-72l23 9v-6l-23-9Z" fill="#84bace"/>
+    <path d="M-23-78l23 9 23-9-23-9Z" fill="#ebfbff"/>
+  </g>
+  <g id="iso-garage">
+    <ellipse cy="-10" rx="51" ry="20" fill="url(#iso-shadow)"/>
+    <path fill="url(#iso-east)" d="M-33-13L0 0l34-14v-27L0-27l-33-13Z"/>
+    <path fill="#91bfc7" d="M-33-13L0 0v-27l-33-13Z"/>
+    <g transform="skewY(22.1)">
+      <path fill="#105279" d="M-29 0v-20h11V0Zm15 0v-20h11V0Z"/>
+      <path fill="#cff5ff" d="M-28-8v-11h9v11Zm15 0v-11h9v11Z"/>
+    </g>
+    <g transform="skewY(-22.1) scale(.76 1)" fill="url(#iso-glass)">
+      <use href="#iso-windows" y="-20"/><use href="#iso-windows" y="-10"/>
+    </g>
+    <path fill="#b2dfeb" d="M-35-43L0-29l36-14v4L0-25l-35-14Z"/>
+    <path fill="#f5feff" d="M-35-43L0-29l36-14-36-14Z"/>
+    <path fill="#bedbe6" d="M-27-43L0-32l27-11L0-54Z"/>
+    <path fill="#0187ba" d="M-12-45L0-40l11-5-11-5Z"/>
+  </g>
+</defs>
+<g id="tier-rural">
+  <path d="M283 415l217 88 217-88-217-88Z" fill="#075340" opacity=".22" filter="url(#iso-soft)"/>
+  <path d="M278 395l222 90 222-90v18l-222 90-222-90Z" fill="url(#iso-soil)"/>
+  <path d="M278 395l222 90v18l-222-90Z" fill="url(#iso-hill)"/>
+  <path d="M278 395l222-90 222 90-222 90Z" fill="url(#iso-meadow)"/>
+  <path d="M279 395l221 90 221-90" stroke="#e8fb99" stroke-opacity=".8" stroke-width="1.5" fill="none"/>
+  <path d="M346 383l63 27 59-23-65-27Zm190 10 63 26 51-21-65-27Z" fill="#77ab1f"/>
+  <path d="M441 423l-24 10-57-23 24-10ZM605 415l-38 15-24-9 38-16Z" fill="#bfd64d"/>
+  <path d="M364 430l220-91 25 10-220 91Z" fill="#e2f8ca"/>
+  <path d="M368 432l221-91 16 6-220 91Z" fill="url(#iso-pool)"/>
+  <path d="M382 434l52-22m-27 17 45-19m-9-9 19-8m35-9 54-22m-22 12 17-7" stroke="#befff5" stroke-width="1.6" stroke-linecap="round"/>
+  <path d="M379 354l227 88-21 8-224-89Z" fill="#f5d694"/>
+  <path d="M370 359l224 88" fill="none" stroke="#d4b86d" stroke-width="2" stroke-dasharray="84 26 67 13 28" opacity=".6"/>
+  <path d="M447 390l36 15 22-9-36-15Z" fill="#387f91"/>
+  <path d="M447 386l36 15 22-9-36-15Z" fill="#96d4d8"/>
+  <path d="M447 386v4l36 15v-4Z" fill="#386f8e"/>
+  <path d="M448 383v5m34 10v4m-17-11v3m2-20v4m35 10v4m-17-11v3m-37-1 34 15m-15-24 35 14" stroke="#f6fcfe" fill="none" stroke-width="1.6"/>
+  <path d="M424 449l51-21 66 27-51 21Z" fill="#764d14"/>
+  <g transform="matrix(1 -.41 1 .41 430 449)">
+    <use href="#iso-crop"/>
+    <use href="#iso-crop" y="7"/>
+    <use href="#iso-crop" y="14"/>
+    <use href="#iso-crop" y="21"/>
+    <use href="#iso-crop" y="28"/>
+    <use href="#iso-crop" y="35"/>
+    <use href="#iso-crop" y="42"/>
+    <use href="#iso-crop" y="49"/>
+    <use href="#iso-crop" y="56"/>
+  </g>
+  <g clip-path="url(#iso-ground)">
+    <path d="M336 377l164 69 164-69-164-55Z" fill="url(#iso-halo)" opacity=".72" filter="url(#iso-soft)" transform="translate(0 -28)"/>
+  </g>
+  <use href="#iso-conifer" transform="translate(364 374) scale(.91)"/>
+  <use href="#iso-tree" transform="translate(354 381) scale(.7)"/>
+  <use href="#iso-house" transform="translate(404 377) scale(-.85 .87)"/>
+  <use href="#iso-house" transform="translate(376 389) scale(-.88 .86)"/>
+  <use href="#iso-house" transform="translate(350 400) scale(-.9 .91)"/>
+  <use href="#iso-tree" transform="translate(313 394) scale(1.02)"/>
+  <use href="#iso-engineer" transform="translate(369 411) scale(.89)"/>
+  <use href="#iso-hydrant" x="380" y="414"/>
+  <use href="#iso-conifer" transform="translate(330 406) scale(.48)"/>
+  <use href="#iso-worker" transform="translate(424 386) scale(.98)"/>
+  <use href="#iso-house" transform="translate(600 381) scale(.98 .91)"/>
+  <use href="#iso-house" transform="translate(633 395) scale(1.02 .94)"/>
+  <use href="#iso-conifer" transform="translate(673 390) scale(.91)"/>
+  <use href="#iso-tree" transform="translate(661 397) scale(.65)"/>
+  <use href="#iso-conifer" transform="translate(589 423) scale(.93)"/>
+  <use href="#iso-hydrant" transform="translate(533 403) scale(.81)"/>
+  <use href="#iso-tower" transform="translate(560 416) scale(1.1)"/>
+  <use href="#iso-worker" transform="translate(439 443) scale(.97)"/>
+  <use href="#iso-worker" transform="translate(549 444) scale(-1 1)"/>
+  <path d="M540 434l-6-2v-6l6 2Z" fill="#fefefe" stroke="#0086a9" stroke-width=".8"/>
+</g>
+<g id="tier-local">
+  <path d="M319 283l181 73 181-73v19l-181 73-181-73Z" fill="url(#iso-shade)"/>
+  <path d="M319 283l181 73v19l-181-73Z" fill="url(#iso-rise)"/>
+  <path d="M319 283l181-73 181 73-181 73Z" fill="url(#iso-paving)"/>
+  <path d="M320 283l180 73 180-73" fill="none" stroke="#ecffff" stroke-width="1.3"/>
+  <path d="M346 281l146 59 20-8-146-59Z" fill="url(#iso-road)" stroke="#fff" stroke-width=".85"/>
+  <path d="M357 278l143 58" stroke-dasharray="7 6" stroke="white" stroke-width="1.1"/>
+  <path d="M514 337l129-52 12 5-129 52Z" fill="#87aaa9" opacity=".5"/>
+  <path d="M515 279l49 20 83-34-49-20Z" fill="#8fae51"/>
+  <path d="M388 265l64 27 71-29-63-26Z" fill="#86a542"/>
+  <g clip-path="url(#iso-lot)">
+    <path d="M359 249l141 59 141-59-141-22Z" fill="url(#iso-halo)" filter="url(#iso-soft)"/>
+  </g>
+  <use href="#iso-tree" transform="translate(412 270) scale(.86)"/>
+  <use href="#iso-garage" transform="translate(445 295) scale(.91 .93)"/>
+  <use href="#iso-office" transform="translate(574 297) scale(1 .78)"/>
+  <use href="#iso-tree" transform="translate(625 277) scale(.74)"/>
+  <use href="#iso-conifer" transform="translate(619 282) scale(.54)"/>
+  <use href="#iso-lamp" transform="translate(382 276) scale(.91)"/>
+  <use href="#iso-engineer" transform="translate(394 283) scale(.86)"/>
+  <use href="#iso-worker" transform="translate(408 288) scale(.98)"/>
+  <use href="#iso-engineer" transform="translate(550 306) scale(-.98 .98)"/>
+  <use href="#iso-lamp" x="571" y="308"/>
+  <use href="#iso-hydrant" x="525" y="313"/>
+  <use href="#iso-truck" transform="translate(464 325) scale(1.08 1.02)"/>
+</g>
+<g id="tier-utility">
+  <path d="M352 181l148 60 148-60v17l-148 60-148-60Z" fill="url(#iso-shade)"/>
+  <path d="M352 181l148 60v17l-148-60Z" fill="url(#iso-rise)"/>
+  <path d="M352 181l148-60 148 60-148 60Z" fill="url(#iso-paving)"/>
+  <path d="M353 181l147 60 147-60" fill="none" stroke="#ecffff" stroke-width="1.3"/>
+  <path d="M372 181l127 51 20-8-127-51Z" fill="url(#iso-road)" stroke="#fff" stroke-width=".85"/>
+  <path d="M384 178l123 50" stroke-dasharray="6 6" stroke="#fff" stroke-width="1"/>
+  <path d="M413 171l45 18 64-26-45-18ZM522 183l40 16 66-27-40-16Z" fill="#8baf3c"/>
+  <g clip-path="url(#iso-plaza)">
+    <path d="M397 153l103 43 103-43-103-21Z" fill="url(#iso-halo)" filter="url(#iso-soft)"/>
+  </g>
+  <use href="#iso-tree" transform="translate(432 168) scale(.66)"/>
+  <use href="#iso-office" transform="translate(462 186) scale(.78 .77)"/>
+  <use href="#iso-office" transform="translate(559 199) scale(.93 .9)"/>
+  <use href="#iso-tree" transform="translate(603 181) scale(.79)"/>
+  <use href="#iso-lamp" transform="translate(408 184) scale(.8)"/>
+  <use href="#iso-worker" transform="translate(423 183) scale(.99)"/>
+  <use href="#iso-engineer" transform="translate(446 196) scale(.9)"/>
+  <use href="#iso-worker" transform="translate(476 210) scale(1.04)"/>
+  <use href="#iso-engineer" transform="translate(526 211) scale(-1 1)"/>
+</g>
+<g id="tier-national">
+  <path d="M387 82l113 46 113-46v15l-113 46-113-46Z" fill="url(#iso-shade)"/>
+  <path d="M387 82l113 46v15L387 97Z" fill="url(#iso-rise)"/>
+  <path d="M387 82l113-46 113 46-113 46Z" fill="url(#iso-paving)"/>
+  <path d="M388 82l112 46 112-46" fill="none" stroke="#ecffff" stroke-width="1.3"/>
+  <path d="M409 82l86 35 16-7-86-35Z" fill="url(#iso-road)" stroke="#fff" stroke-width=".85"/>
+  <path d="M418 79l84 34" stroke-dasharray="6 6" stroke="#fff" stroke-width="1"/>
+  <path d="M447 73l61 25 68-28-60-25Z" fill="#98bc29"/>
+  <use href="#iso-tree" transform="translate(462 78) scale(.8)"/>
+  <use href="#iso-office" transform="translate(511 99) scale(1.03 .98)"/>
+  <path d="M490 21l21 8 21-8v-5l-21 8-21-8Z" fill="url(#iso-east)"/>
+  <path d="M490 21l21 8v-5l-21-8Z" fill="#00a9df"/>
+  <path d="M490 16l21 8 21-8-21-8Z" fill="#45d6ff"/>
+  <path d="M511 16V4" stroke="#186986" stroke-width="1.4"/>
+  <path d="M512 4l8 3-8 3Z" fill="#01b6cf"/>
+  <path d="M485 50v24l9 3V53Z" fill="#106993"/>
+  <path d="M489 57q-3 4-3 7c0 5 7 5 7 2q0-2-4-9" fill="#b4ffff"/>
+  <use href="#iso-tree" transform="translate(556 87) scale(.83)"/>
+  <use href="#iso-conifer" transform="translate(562 89) scale(.51)"/>
+  <use href="#iso-engineer" transform="translate(449 89) scale(.83)"/>
+  <use href="#iso-worker" transform="translate(468 98) scale(.98)"/>
+</g>
+</svg>

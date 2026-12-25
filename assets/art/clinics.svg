@@ -1,0 +1,164 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+  <defs>
+    <linearGradient id="stone" x2="0.8" y2="1">
+      <stop stop-color="#fff"/><stop offset=".56" stop-color="#c9cfe5"/><stop offset="1" stop-color="#9296bb"/>
+    </linearGradient>
+    <linearGradient id="slate" x2=".2" y2="1">
+      <stop stop-color="#adbad7"/><stop offset="1" stop-color="#63639e"/>
+    </linearGradient>
+    <linearGradient id="pearl" x2=".8" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#d5d7ef"/>
+    </linearGradient>
+    <linearGradient id="gold" x2=".65" y2="1">
+      <stop stop-color="#fff1c5"/><stop offset="1" stop-color="#df9644"/>
+    </linearGradient>
+    <linearGradient id="ochre" x2="0" y2="1">
+      <stop stop-color="#d99859"/><stop offset="1" stop-color="#995331"/>
+    </linearGradient>
+    <linearGradient id="sand">
+      <stop stop-color="#fff1cf"/><stop offset="1" stop-color="#ffd58e"/>
+    </linearGradient>
+    <linearGradient id="peach" x2=".7" y2="1">
+      <stop stop-color="#ffe1b7"/><stop offset="1" stop-color="#f98646"/>
+    </linearGradient>
+    <linearGradient id="brick" x2="0" y2="1">
+      <stop stop-color="#ef7944"/><stop offset="1" stop-color="#af4225"/>
+    </linearGradient>
+    <linearGradient id="cream" x2=".6" y2=".8">
+      <stop stop-color="#fff0d2"/><stop offset="1" stop-color="#ffcf84"/>
+    </linearGradient>
+    <linearGradient id="platform" x2=".6" y2=".95">
+      <stop stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="edge" x2="0" y2="1">
+      <stop stop-color="#fff" stop-opacity=".17"/><stop offset="1" stop-color="#240d19" stop-opacity=".24"/>
+    </linearGradient>
+    <linearGradient id="glazing" x2=".55" y2="1">
+      <stop stop-color="#a6eef8"/><stop offset=".65" stop-color="#f9ffff"/><stop offset="1" stop-color="#caeffa"/>
+    </linearGradient>
+    <linearGradient id="entry" x2=".5" y2="1">
+      <stop stop-color="#123653"/><stop offset=".6" stop-color="#11648c"/><stop offset="1" stop-color="#0d3649"/>
+    </linearGradient>
+    <linearGradient id="signal" x2=".8" y2=".7">
+      <stop stop-color="#ff5737"/><stop offset=".46" stop-color="#ff190b"/><stop offset="1" stop-color="#d90010"/>
+    </linearGradient>
+    <radialGradient id="shadow">
+      <stop stop-color="#2c2537" stop-opacity=".65"/><stop offset="1" stop-color="#2c2537" stop-opacity="0"/>
+    </radialGradient>
+    <g id="plinth">
+      <ellipse cx="55" cy="81" rx="54" ry="14" fill="url(#shadow)" opacity=".4"/>
+      <path fill="currentColor" d="M4 61 55 40l51 21v10L55 93 4 71Z"/>
+      <path fill="url(#edge)" d="m4 61 51 22 51-22v10L55 93 4 71Z"/>
+      <path fill="#1c0924" opacity=".32" d="M55 83l51-22v10L55 93Z"/>
+      <path fill="#fff" opacity=".38" d="M4 61 55 40l51 21-51 22Z"/>
+      <path fill="url(#platform)" d="M4 61 55 40l51 21-51 22Z"/>
+      <path d="m4 61 51 22 51-22" stroke="#fff" stroke-opacity=".55" stroke-width=".85" fill="none"/>
+      <path d="m20 54 32-14 42 13 7 9-38 16-43-17Z" fill="#2c1427" opacity=".17"/>
+      <path d="m19 56 39 17 35-15-9-10Z" fill="#301432" opacity=".25"/>
+    </g>
+    <g id="roofCross">
+      <path id="plus" d="M-4-11h8v7h9v8H4v7h-8V4h-9v-8h9Z"/>
+    </g>
+    <g id="beacon">
+      <use xlink:href="#roofCross" transform="translate(57 3) matrix(.87 .12 -.17 .62 0 0)" fill="#622429" opacity=".24"/>
+      <use xlink:href="#roofCross" transform="translate(55 1.9) matrix(.87 .12 -.17 .62 0 0)" fill="#a70012"/>
+      <use xlink:href="#roofCross" transform="translate(55 .9) matrix(.87 .12 -.17 .62 0 0)" fill="#bd0410"/>
+      <use xlink:href="#roofCross" transform="translate(55 0) matrix(.87 .12 -.17 .62 0 0)" fill="url(#signal)"/>
+    </g>
+    <g id="cross">
+      <path fill="#a11422" d="M-2-7h4v5h5v4H2v5h-4V2h-5v-4h5Z" transform="translate(.85 1.1)"/>
+      <path fill="url(#signal)" d="M-2-7h4v5h5v4H2v5h-4V2h-5v-4h5Z"/>
+    </g>
+    <g id="pane">
+      <rect width="7.1" height="7.3" fill="#225974" opacity=".5"/>
+      <path d="M.75 1h6.35v6.4H.75Z" fill="url(#glazing)"/>
+      <path d="M.4 7.6H8" stroke="#fff" stroke-width=".8"/>
+    </g>
+    <g id="row">
+      <use xlink:href="#pane"/>
+      <use xlink:href="#pane" x="10"/>
+      <use xlink:href="#pane" x="20"/>
+    </g>
+    <g id="door">
+      <rect y="-14" width="11" height="14" fill="url(#entry)"/>
+      <path d="M1-13h4V-2H1zm5 0h4V-2H6Z" fill="#22a0c4" opacity=".45"/>
+      <path fill="#cee2ed" d="M-1-13v-2h13v2z"/>
+      <path fill="#8596a4" d="m-1-13-3 2h13l3-2Z" opacity=".5"/>
+    </g>
+    <g id="steps">
+      <path fill="#8292a2" d="m33 61 16 6v2l-5 2-16-6v-2Z"/>
+      <path fill="#e0eaef" d="m33 61 16 6-5 2-16-6Z"/>
+      <path fill="#adbfcc" d="M28 63l16 6v2l-16-6Z"/>
+    </g>
+    <g id="nurse">
+      <ellipse cx="1" cy="1" rx="4.4" ry="1.6" fill="#47384f" opacity=".27"/>
+      <path d="M-1-6 -1.5 0M1-6 1.5 0" fill="none" stroke="#20648f" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M-2-10h4l.8 6h-5.6Z" fill="#f7ffff"/>
+      <path d="M1-9h1l.8 5H1Z" fill="#8ac4d2"/>
+      <circle cy="-12.1" r="2.3" fill="#f5af70"/>
+      <path d="M-2.3-11v-2.8q3-2.7 4.6.2l-.2 1.2-3.2-.6Z" fill="#20456d"/>
+      <path d="M-2-13v-2.3h4v2.3Z" fill="#fff"/>
+    </g>
+  </defs>
+  <symbol id="ministry" viewBox="0 0 110 96">
+    <use xlink:href="#plinth" color="#76469b"/>
+    <path d="m21 21 36 14v35L21 56Z" fill="url(#stone)"/>
+    <path d="m57 35 33-14v35L57 70Z" fill="url(#slate)"/>
+    <path d="M21 21 54 7l36 14-33 14Z" fill="url(#pearl)" stroke="#fff" stroke-width=".7"/>
+    <path d="m21 22 36 14 33-14" fill="none" stroke="#fff" stroke-width="1.5" opacity=".65"/>
+    <use xlink:href="#beacon" y="19"/>
+    <g transform="translate(61 38) skewY(-23)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#row" y="10"/>
+      <use xlink:href="#row" y="20"/>
+    </g>
+    <g transform="translate(24 28) skewY(21)">
+      <use xlink:href="#pane"/>
+      <use xlink:href="#pane" x="22"/>
+      <use xlink:href="#pane" y="12"/>
+      <use xlink:href="#pane" x="22" y="12"/>
+      <use xlink:href="#cross" x="14.5" y="5"/>
+      <use xlink:href="#door" x="9" y="29"/>
+    </g>
+    <use xlink:href="#steps"/>
+    <use xlink:href="#nurse" x="31" y="67"/>
+  </symbol>
+  <symbol id="health-centre" viewBox="0 0 110 96">
+    <use xlink:href="#plinth" color="#bd7841"/>
+    <path d="m20 28 37 14v28L20 56Z" fill="url(#gold)"/>
+    <path d="m57 42 34-14v28L57 70Z" fill="url(#ochre)"/>
+    <path d="m20 28 34-14 37 14-34 14Z" fill="url(#sand)" stroke="#fff" stroke-width=".7"/>
+    <path d="m20 29 37 14 34-14" fill="none" stroke="#fff" stroke-width="1.5" opacity=".65"/>
+    <use xlink:href="#beacon" y="26"/>
+    <g transform="translate(61 46) skewY(-22.4)">
+      <use xlink:href="#row"/>
+      <use xlink:href="#row" y="11"/>
+    </g>
+    <g transform="translate(23 33) skewY(20.7)">
+      <use xlink:href="#pane" y="2"/>
+      <use xlink:href="#pane" x="23" y="2"/>
+      <use xlink:href="#cross" transform="translate(15 4) scale(.75)"/>
+      <use xlink:href="#door" x="10" y="24"/>
+    </g>
+    <use xlink:href="#steps"/>
+    <use xlink:href="#nurse" x="68" y="70"/>
+  </symbol>
+  <symbol id="health-house" viewBox="0 0 110 96">
+    <use xlink:href="#plinth" color="#e56016"/>
+    <path d="m24 34 33 13v23L24 57Z" fill="url(#peach)"/>
+    <path d="m57 47 30-13v23L57 70Z" fill="url(#brick)"/>
+    <path d="m24 34 30-13 33 13-30 13Z" fill="url(#cream)" stroke="#fff" stroke-width=".7"/>
+    <path d="m24 35 33 13 30-13" fill="none" stroke="#fff" stroke-width="1.5" opacity=".7"/>
+    <use xlink:href="#beacon" y="32"/>
+    <g transform="translate(61 51) skewY(-23.4)">
+      <use xlink:href="#pane"/>
+      <use xlink:href="#pane" x="13"/>
+    </g>
+    <g transform="translate(27 40) skewY(21.5)">
+      <use xlink:href="#cross" transform="translate(5 5) scale(.75)"/>
+      <use xlink:href="#door" x="14" y="18"/>
+    </g>
+    <use xlink:href="#steps" x="9" y="3"/>
+    <use xlink:href="#nurse" x="31" y="65"/>
+  </symbol>
+</svg>

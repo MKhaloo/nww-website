@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+  <defs>
+    <linearGradient id="blue" x2=".2" y2="1">
+      <stop stop-color="#49e0ff"/>
+      <stop offset=".36" stop-color="#09a8ee"/>
+      <stop offset=".8" stop-color="#0476c2"/>
+      <stop offset="1" stop-color="#07528e"/>
+    </linearGradient>
+    <radialGradient id="shell" cx=".27" cy=".04" r="1.04">
+      <stop stop-color="#9beeff"/>
+      <stop offset=".36" stop-color="#34c1ff"/>
+      <stop offset=".76" stop-color="#0995dc"/>
+      <stop offset=".95" stop-color="#0073ba"/>
+      <stop offset="1" stop-color="#15b0e8"/>
+    </radialGradient>
+    <linearGradient id="rim" x2=".08" y2="1">
+      <stop stop-color="#d5ffff"/>
+      <stop offset=".4" stop-color="#59e2ff"/>
+      <stop offset="1" stop-color="#54cfff"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".13" y2="1">
+      <stop stop-color="#002445"/>
+      <stop offset=".64" stop-color="#00406d"/>
+      <stop offset="1" stop-color="#005779"/>
+    </linearGradient>
+    <linearGradient id="sheen" x2=".72" y2="1">
+      <stop stop-color="#bafaff" stop-opacity=".46"/>
+      <stop offset="1" stop-color="#7bdeff" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="eye">
+      <stop offset=".55" stop-color="white"/>
+      <stop offset=".7" stop-color="#bbffff"/>
+      <stop offset="1" stop-color="#39eaff"/>
+    </radialGradient>
+    <g id="ear">
+      <rect x="2" y="38" width="16" height="27" rx="7" fill="url(#blue)"/>
+      <rect x="5" y="42" width="7" height="17" rx="3.5" fill="#99f7ff"/>
+      <rect x="7" y="44" width="5" height="15" rx="2.5" fill="#32cff4"/>
+      <rect x="11" y="37" width="7" height="28" rx="3" fill="#046bac"/>
+    </g>
+  </defs>
+  <path d="M39 68h22v14H39z" fill="#03578d"/>
+  <path d="M22 90c0-6 6-11 13-11h30c7 0 13 5 13 11 0 6-9 7-28 7s-28-1-28-7Z" fill="url(#blue)"/>
+  <path d="M26 88q1-6 10-7h27q8 0 11 7c-8-4-40-4-48 0Z" fill="url(#sheen)"/>
+  <rect x="40" y="87" width="20" height="5" rx="2.5" fill="#52e6ff"/>
+  <use href="#ear"/>
+  <use href="#ear" transform="translate(100) scale(-1 1)"/>
+  <path d="M47 9h6v13h-6z" fill="url(#rim)"/>
+  <rect x="44" y="1" width="12" height="14" rx="6" fill="url(#blue)"/>
+  <rect x="46" y="2" width="8" height="10" rx="4" fill="url(#rim)"/>
+  <path d="M13 50C13 25 21 17 50 17s37 8 37 33c0 20-9 26-37 26S13 70 13 50Z" fill="url(#shell)"/>
+  <path d="M17 44C18 25 27 18 50 18c15 0 21 2 26 7-19-7-45-5-59 19Z" fill="url(#sheen)"/>
+  <path d="M17 47c0-17 6-22 33-22s33 5 33 22c0 16-7 21-33 21s-33-5-33-21Z" fill="url(#rim)"/>
+  <path d="M19 47c0-15 6-20 31-20s31 5 31 20-7 19-31 19-31-4-31-19Z" fill="url(#glass)"/>
+  <path d="M21 51c-2-18 7-22 28-22 11 0 18 1 23 4-21-1-39 6-51 18Z" fill="url(#sheen)"/>
+  <g fill="url(#eye)">
+    <ellipse cx="37" cy="46" rx="6" ry="7.6"/>
+    <ellipse cx="63" cy="46" rx="6" ry="7.6"/>
+  </g>
+  <path d="M45 55q5 5 10 0" stroke="#7ff4ff" stroke-width="2.5" stroke-linecap="round"/>
+</svg>
