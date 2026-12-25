@@ -23,6 +23,17 @@ jobs:
         run: npm install --no-save playwright
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
+      - name: Start a local GitHub Pages-style preview server
+        run: |
+          ln -s "$GITHUB_WORKSPACE" "$RUNNER_TEMP/nww-website"
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory "$RUNNER_TEMP" >/tmp/nww-preview.log 2>&1 &
+          echo $! > /tmp/nww-preview.pid
+          for i in $(seq 1 20); do
+            if curl -fsS http://127.0.0.1:8000/nww-website/fa/index.html >/dev/null; then exit 0; fi
+            sleep 1
+          done
+          cat /tmp/nww-preview.log
+          exit 1
       - name: Render desktop, tablet and mobile previews
         run: |
           mkdir -p artifacts
@@ -50,10 +61,11 @@ jobs:
                 if (message.type() === 'error') errors.push(spec.name + ' console: ' + message.text());
               });
 
-              await page.goto('file://' + path.resolve('fa/index.html'), {
+              await page.goto('http://127.0.0.1:8000/nww-website/fa/index.html', {
                 waitUntil: 'load',
                 timeout: 60000,
               });
+              await page.evaluate(() => document.fonts.ready);
               await page.waitForTimeout(1200);
 
               const metrics = await page.evaluate(() => {
@@ -71,6 +83,7 @@ jobs:
 
                 return {
                   viewport: innerWidth,
+                  fontLoaded: document.fonts.check('16px Vazirmatn'),
                   documentWidth: document.documentElement.scrollWidth,
                   horizontalOverflow: document.documentElement.scrollWidth > innerWidth,
                   headlineMain: main ? {
