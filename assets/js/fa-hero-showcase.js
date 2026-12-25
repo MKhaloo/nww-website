@@ -17,7 +17,7 @@
   const mobile=window.matchMedia('(max-width:760px)');
   function syncOverview(){
     if(svg.dataset.focus!=='overview')return;
-    svg.setAttribute('viewBox',mobile.matches?'95 -5 470 570':'-8 -5 838 570');
+    svg.setAttribute('viewBox',mobile.matches?'90 -5 490 570':'-8 -5 838 570');
   }
   syncOverview();
   if(mobile.addEventListener)mobile.addEventListener('change',syncOverview);
