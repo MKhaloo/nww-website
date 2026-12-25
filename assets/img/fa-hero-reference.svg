@@ -1,0 +1,243 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="480" viewBox="0 0 1100 480">
+<defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fbffff"/><stop offset="1" stop-color="#f4fbfb"/></linearGradient>
+  <linearGradient id="plateTop" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#eef5f2"/><stop offset=".55" stop-color="#cbdedc"/><stop offset="1" stop-color="#a9c3c4"/></linearGradient>
+  <linearGradient id="plateLeft" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#8ca9ad"/><stop offset="1" stop-color="#66878e"/></linearGradient>
+  <linearGradient id="plateRight" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#6f9298"/><stop offset="1" stop-color="#4e737c"/></linearGradient>
+  <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e8fbfa"/><stop offset=".45" stop-color="#73cbd0"/><stop offset="1" stop-color="#188ba4"/></linearGradient>
+  <linearGradient id="glassDark" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b7edf0"/><stop offset="1" stop-color="#287d9c"/></linearGradient>
+  <linearGradient id="roof" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fffdf5"/><stop offset="1" stop-color="#d8e4e1"/></linearGradient>
+  <linearGradient id="grass" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#c3e4a2"/><stop offset="1" stop-color="#80bf7d"/></linearGradient>
+  <linearGradient id="road" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d9e0dc"/><stop offset="1" stop-color="#9aafb0"/></linearGradient>
+  <linearGradient id="purple" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4effb"/><stop offset="1" stop-color="#e7dcf7"/></linearGradient>
+  <linearGradient id="tealCard" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4fcf9"/><stop offset="1" stop-color="#e4f6f1"/></linearGradient>
+  <filter id="shadow" x="-30%" y="-40%" width="160%" height="190%"><feGaussianBlur in="SourceAlpha" stdDeviation="5"/><feOffset dy="5"/><feComponentTransfer><feFuncA type="linear" slope=".16"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="softGlow" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <g id="tree"><path d="M0 0v16" stroke="#8b7350" stroke-width="3" stroke-linecap="round"/><path d="M0-25c-12 12-14 22-10 28h20c4-7 2-17-10-28Z" fill="#5d9c68"/><path d="M0-25c-5 7-6 15-3 28h13c4-7 2-17-10-28Z" fill="#8abd75"/></g>
+  <g id="person"><circle cx="0" cy="-8" r="3.2" fill="#f2bb62"/><path d="M0-4v10m0-6-4 4m4-4 4 4m-4 2-3 6m3-6 3 6" fill="none" stroke="#187c91" stroke-width="2" stroke-linecap="round"/></g>
+  <g id="window"><rect width="8" height="11" rx="1" fill="#d7f6f4"/><path d="M4 0v11M0 5.5h8" stroke="#8bbdc2" stroke-width=".8"/></g>
+  <g id="hospital-cross"><path d="M-9-2h18v6H-9Z M-3-8h6v18h-6Z" fill="#e34e54" stroke="#fff" stroke-width="1.5"/></g>
+  <g id="water-drop"><path d="M0-13C-5-5-10 0-10 7a10 10 0 0 0 20 0C10 0 5-5 0-13Z" fill="#d7f5f6" stroke="#179bb1" stroke-width="1.7"/><path d="M-6 7c3-2 5 2 8 0s4-1 5 0" fill="none" stroke="#179bb1" stroke-width="1.4" stroke-linecap="round"/></g>
+  <g id="mini-building">
+    <path d="M0 0 35-18 70 0 35 20Z" fill="#dbe8e5"/>
+    <path d="M0 0v29l35 20V20Z" fill="#86aab0"/>
+    <path d="M70 0v29L35 49V20Z" fill="#5d8790"/>
+    <path d="M8-2 35-16 62-2 35 13Z" fill="url(#roof)"/>
+    <path d="M8-2v25l27 15V13Z" fill="#b5c9c9"/>
+    <path d="M62-2v25L35 38V13Z" fill="#89aeb3"/>
+    <use href="#window" x="15" y="5"/><use href="#window" x="29" y="13"/><use href="#window" x="47" y="4"/>
+  </g>
+</defs>
+<rect width="1100" height="480" fill="url(#sky)" opacity=".32"/>
+<ellipse cx="550" cy="442" rx="380" ry="23" fill="#d6ece8" opacity=".55"/>
+<!-- national layer -->
+<g filter="url(#shadow)">
+  <path d="M365 89 545 12 725 89 545 171Z" fill="url(#plateTop)" stroke="#b5cdcb" stroke-width="1.5"/>
+  <path d="M365 89v18l180 83v-19Z" fill="url(#plateLeft)"/>
+  <path d="M725 89v18l-180 83v-19Z" fill="url(#plateRight)"/>
+  <path d="M389 89 545 23 700 89 545 159Z" fill="#e6efec" opacity=".65"/>
+  <path d="M407 88 545 31 681 88 545 149Z" fill="none" stroke="#a8c1c1" stroke-width="1.5" stroke-dasharray="4 4"/>
+</g>
+<!-- national headquarters building -->
+<g filter="url(#shadow)">
+  <path d="M500 45 557 16 613 43 556 74Z" fill="#d9e9e9"/>
+  <path d="M500 45v62l56 31V74Z" fill="#86a9b1"/>
+  <path d="M613 43v62l-57 33V74Z" fill="#557f8b"/>
+  <path d="M500 45 557 16 613 43 556 74Z" fill="url(#roof)" stroke="#a8c5c6"/>
+  <path d="M513 47 557 25 600 46 556 67Z" fill="#a9dfe2"/>
+  <path d="M556 16v-9l7-4 7 4v9" fill="#1595bd"/>
+  <path d="M552 8h18v8h-18Z" fill="#1d9fc6"/>
+  <g><use href="#window" x="510" y="58"/><use href="#window" x="531" y="69"/><use href="#window" x="510" y="80"/><use href="#window" x="531" y="91"/><use href="#window" x="574" y="56"/><use href="#window" x="592" y="47"/><use href="#window" x="574" y="78"/><use href="#window" x="592" y="69"/></g>
+  <rect x="548" y="100" width="15" height="31" rx="2" fill="#e8f6f2"/>
+  <path d="M548 100h15" stroke="#efffff" stroke-width="3"/>
+</g>
+<use href="#tree" transform="translate(477 112) scale(.8)"/>
+<use href="#tree" transform="translate(635 102) scale(.72)"/>
+<use href="#person" transform="translate(490 100) scale(.8)"/>
+<use href="#person" transform="translate(624 110) scale(.8)"/>
+<!-- company layer -->
+<g filter="url(#shadow)">
+  <path d="M305 205 550 99 795 205 550 315Z" fill="url(#plateTop)" stroke="#b2cac8" stroke-width="1.5"/>
+  <path d="M305 205v20l245 111v-21Z" fill="url(#plateLeft)"/>
+  <path d="M795 205v20L550 336v-21Z" fill="url(#plateRight)"/>
+  <path d="M334 204 550 112 765 204 550 302Z" fill="#e7efec"/>
+  <path d="M344 207 550 119 756 207 550 294Z" fill="none" stroke="#a8c1c0" stroke-width="1.4" stroke-dasharray="7 5"/>
+  <path d="M355 210 550 126 745 210" fill="none" stroke="#f8ffff" stroke-width="5" opacity=".8"/>
+</g>
+<!-- two company buildings -->
+<g filter="url(#shadow)">
+  <path d="M425 172 482 145 539 172 482 202Z" fill="#d9e8e5"/>
+  <path d="M425 172v46l57 30v-46Z" fill="#89abb0"/>
+  <path d="M539 172v46l-57 30v-46Z" fill="#5d8790"/>
+  <path d="M425 172 482 145 539 172 482 202Z" fill="url(#roof)"/>
+  <path d="M438 172 482 151 525 172 482 193Z" fill="#b4e0e0"/>
+  <g><use href="#window" x="438" y="183"/><use href="#window" x="456" y="193"/><use href="#window" x="493" y="180"/><use href="#window" x="512" y="190"/></g>
+  <path d="M566 168 615 144 664 168 615 194Z" fill="#d9e8e5"/>
+  <path d="M566 168v48l49 26v-48Z" fill="#8daeb2"/>
+  <path d="M664 168v48l-49 26v-48Z" fill="#5e8790"/>
+  <path d="M566 168 615 144 664 168 615 194Z" fill="url(#roof)"/>
+  <path d="M578 169 615 151 652 169 615 188Z" fill="#a6d9dc"/>
+  <g><use href="#window" x="578" y="182"/><use href="#window" x="596" y="192"/><use href="#window" x="627" y="179"/><use href="#window" x="645" y="189"/></g>
+</g>
+<use href="#person" transform="translate(400 218) scale(.8)"/>
+<use href="#person" transform="translate(548 235) scale(.8)"/>
+<use href="#person" transform="translate(680 205) scale(.8)"/>
+<use href="#tree" transform="translate(378 206) scale(.68)"/>
+<use href="#tree" transform="translate(690 211) scale(.65)"/>
+<!-- district operations layer -->
+<g filter="url(#shadow)">
+  <path d="M265 325 550 202 835 325 550 454Z" fill="url(#plateTop)" stroke="#b3cbc9" stroke-width="1.5"/>
+  <path d="M265 325v20l285 129v-20Z" fill="url(#plateLeft)"/>
+  <path d="M835 325v20L550 474v-20Z" fill="url(#plateRight)"/>
+  <path d="M292 325 550 214 808 325 550 441Z" fill="#e6efec"/>
+  <path d="M305 325 550 221 795 325 550 432Z" fill="none" stroke="#b2c9c6" stroke-width="1.5" stroke-dasharray="8 5"/>
+  <path d="M322 329 550 232 777 329" fill="none" stroke="#fff" stroke-width="5" opacity=".8"/>
+  <!-- service road -->
+  <path d="M337 337 550 246 758 337 550 429" fill="none" stroke="url(#road)" stroke-width="27" stroke-linejoin="round"/>
+  <path d="M337 337 550 246 758 337 550 429" fill="none" stroke="#f8f7ee" stroke-width="1.5" stroke-dasharray="12 10"/>
+</g>
+<!-- local service buildings -->
+<g filter="url(#shadow)">
+  <path d="M423 290 468 267 513 290 468 315Z" fill="#dbe9e6"/>
+  <path d="M423 290v37l45 24v-36Z" fill="#90b2b4"/>
+  <path d="M513 290v37l-45 24v-36Z" fill="#648c93"/>
+  <path d="M423 290 468 267 513 290 468 315Z" fill="url(#roof)"/>
+  <path d="M434 290 468 273 502 290 468 308Z" fill="#a6dce0"/>
+  <g><use href="#window" x="435" y="300"/><use href="#window" x="451" y="309"/><use href="#window" x="481" y="299"/><use href="#window" x="496" y="308"/></g>
+  <path d="M573 284 625 258 677 284 625 312Z" fill="#dbe9e6"/>
+  <path d="M573 284v44l52 28v-44Z" fill="#8caeb2"/>
+  <path d="M677 284v44l-52 28v-44Z" fill="#5c8790"/>
+  <path d="M573 284 625 258 677 284 625 312Z" fill="url(#roof)"/>
+  <path d="M586 284 625 265 664 284 625 305Z" fill="#a8dce0"/>
+  <g><use href="#window" x="585" y="298"/><use href="#window" x="604" y="309"/><use href="#window" x="638" y="297"/><use href="#window" x="657" y="308"/></g>
+</g>
+<!-- yellow service vehicle -->
+<g transform="translate(535 356) rotate(-22)" filter="url(#shadow)">
+  <path d="M0 0h37l11 9v13H-4V7Z" fill="#f4b632" stroke="#bd8421" stroke-width="1.2"/>
+  <path d="M7 1h19l8 8H4Z" fill="#a8dfe5" stroke="#fff" stroke-width="1"/>
+  <circle cx="7" cy="22" r="5" fill="#344d54"/><circle cx="36" cy="22" r="5" fill="#344d54"/><circle cx="7" cy="22" r="2" fill="#dce6e4"/><circle cx="36" cy="22" r="2" fill="#dce6e4"/>
+  <path d="M-3 12h48" stroke="#fff0bf" stroke-width="1.5"/>
+</g>
+<use href="#person" transform="translate(388 347) scale(.9)"/>
+<use href="#person" transform="translate(701 341) scale(.9)"/>
+<use href="#tree" transform="translate(365 319) scale(.72)"/>
+<!-- village landscape -->
+<g filter="url(#shadow)">
+  <path d="M155 421 550 337 945 421 550 482Z" fill="url(#grass)" stroke="#91c38b" stroke-width="1.5"/>
+  <path d="M155 421v10l395 49v-10Z" fill="#74ae75"/>
+  <path d="M945 421v10l-395 49v-10Z" fill="#5b9a72"/>
+  <path d="M180 420 550 344 920 420 550 473Z" fill="#a9d68e" opacity=".55"/>
+  <!-- stream -->
+  <path d="M410 432 540 405 675 432 544 463Z" fill="#72cbd5" stroke="#d4f4f4" stroke-width="3"/>
+  <path d="M432 432 546 409 651 433" fill="none" stroke="#d8fbfb" stroke-width="3" opacity=".9"/>
+  <path d="M505 426 553 416 580 430 532 441Z" fill="#b9d6d3" stroke="#fff" stroke-width="1.5"/>
+  <path d="M516 424 541 419 564 430 539 435Z" fill="#8ea9a6"/>
+  <!-- field -->
+  <path d="M565 440 674 417 731 434 620 459Z" fill="#85b955" stroke="#6b9d43" stroke-width="1.2"/>
+  <path d="M579 440 684 418M590 445 696 423M603 450 708 428M616 454 720 432" stroke="#d3e88d" stroke-width="3" stroke-linecap="round"/>
+  <path d="M581 438 627 457M605 433 651 452M630 428 676 446M655 423 701 441" stroke="#609b4b" stroke-width="2"/>
+</g>
+<!-- village houses -->
+<g filter="url(#shadow)">
+  <path d="M280 407 327 386 374 408 327 431Z" fill="#e5d4ae"/>
+  <path d="M280 407v23l47 25v-24Z" fill="#d7a879"/>
+  <path d="M374 408v22l-47 25v-24Z" fill="#bd875f"/>
+  <path d="M274 407 327 375 380 407 327 434Z" fill="#b76e43"/>
+  <path d="M286 407 327 383 367 407 327 427Z" fill="#e9b27a"/>
+  <path d="M315 421v-13h12v19" fill="#815d48"/>
+  <path d="M342 413v-9h10v14" fill="#b6dfe0"/>
+  <path d="M670 411 716 390 762 411 716 434Z" fill="#e6d5b4"/>
+  <path d="M670 411v22l46 24v-24Z" fill="#d5a477"/>
+  <path d="M762 411v22l-46 24v-24Z" fill="#bd855f"/>
+  <path d="M664 411 716 379 768 411 716 438Z" fill="#b76b43"/>
+  <path d="M677 411 716 387 755 411 716 431Z" fill="#e7b17a"/>
+  <path d="M705 424v-14h13v20" fill="#785943"/>
+  <path d="M730 414v-9h10v14" fill="#b9e0df"/>
+</g>
+<!-- water tower -->
+<g transform="translate(790 389)">
+  <path d="M-18 5h36l-6 42h-24Z" fill="#6fa6b1" opacity=".35"/>
+  <path d="M-14 8 0 46M14 8 0 46M-14 8 14 8" stroke="#7a9fa7" stroke-width="3" fill="none"/>
+  <ellipse cx="0" cy="7" rx="18" ry="7" fill="#278eae"/>
+  <path d="M-18 7v-24c0-8 36-8 36 0V7c0 9-36 9-36 0Z" fill="#67c2d0" stroke="#288fa9" stroke-width="1.5"/>
+  <ellipse cx="0" cy="-17" rx="18" ry="7" fill="#b9eff0" stroke="#2c9eb2" stroke-width="1.5"/>
+  <path d="M-8 14 0 46 8 14" fill="none" stroke="#91b5ba" stroke-width="2"/>
+</g>
+<use href="#tree" transform="translate(235 423) scale(.95)"/>
+<use href="#tree" transform="translate(856 418) scale(.9)"/>
+<use href="#tree" transform="translate(760 455) scale(.62)"/>
+<use href="#person" transform="translate(395 433) scale(.85)"/>
+<use href="#person" transform="translate(480 450) scale(.8)"/>
+<use href="#person" transform="translate(706 444) scale(.8)"/>
+<use href="#person" transform="translate(823 435) scale(.8)"/>
+<!-- health sector left -->
+<g filter="url(#shadow)">
+  <rect x="20" y="105" width="202" height="58" rx="14" fill="url(#purple)" stroke="#d8c9ed" stroke-width="1.4"/>
+  <rect x="20" y="230" width="202" height="58" rx="14" fill="#f8f9fa" stroke="#dce5e7" stroke-width="1.4"/>
+  <rect x="20" y="355" width="202" height="58" rx="14" fill="#f5f0fb" stroke="#dfd2ee" stroke-width="1.4"/>
+  <path d="M177 117 196 107 215 117 196 128Z" fill="#e7eaf0"/>
+  <path d="M177 117v25l19 11v-25Z" fill="#b6c6d2"/>
+  <path d="M215 117v25l-19 11v-25Z" fill="#849cab"/>
+  <path d="M177 117 196 107 215 117 196 128Z" fill="#fff"/>
+  <path d="M182 116 196 109 210 116 196 124Z" fill="#f5f7fa"/>
+  <rect x="187" y="121" width="7" height="14" fill="#e9f2f5"/><rect x="199" y="120" width="7" height="14" fill="#d4e8ef"/>
+  <use href="#hospital-cross" transform="translate(196 110) scale(.75)"/>
+  <path d="M177 242 196 232 215 242 196 253Z" fill="#e7e4d8"/>
+  <path d="M177 242v24l19 11v-24Z" fill="#c49c6d"/><path d="M215 242v24l-19 11v-24Z" fill="#a77b54"/>
+  <path d="M177 242 196 232 215 242 196 253Z" fill="#fff0d8"/>
+  <rect x="187" y="248" width="7" height="12" fill="#f8f0dd"/><rect x="199" y="248" width="7" height="12" fill="#f8f0dd"/>
+  <use href="#hospital-cross" transform="translate(196 235) scale(.65)"/>
+  <path d="M177 367 196 357 215 367 196 378Z" fill="#e7d7c2"/>
+  <path d="M177 367v24l19 11v-24Z" fill="#d2a071"/><path d="M215 367v24l-19 11v-24Z" fill="#b57d58"/>
+  <path d="M177 367 196 357 215 367 196 378Z" fill="#fff0df"/>
+  <rect x="187" y="374" width="7" height="12" fill="#f7e8d5"/><rect x="199" y="374" width="7" height="12" fill="#f7e8d5"/>
+  <use href="#hospital-cross" transform="translate(196 360) scale(.65)"/>
+</g>
+<g font-family="Vazirmatn,Vazir,Tahoma,sans-serif" fill="#173b49" direction="rtl" unicode-bidi="plaintext">
+  <text x="161" y="128" text-anchor="end" font-size="15" font-weight="800">وزارت بهداشت</text>
+  <text x="161" y="147" text-anchor="end" font-size="11" fill="#59727b">شبکه سلامت کشور</text>
+  <text x="161" y="253" text-anchor="end" font-size="15" font-weight="800">مراکز بهداشت</text>
+  <text x="161" y="272" text-anchor="end" font-size="11" fill="#59727b">سطح شهرستان</text>
+  <text x="161" y="378" text-anchor="end" font-size="15" font-weight="800">خانه‌های بهداشت</text>
+  <text x="161" y="397" text-anchor="end" font-size="11" fill="#59727b">پایش مشترک کیفیت آب</text>
+</g>
+<!-- periodic exchange label -->
+<g filter="url(#shadow)">
+  <rect x="230" y="174" width="116" height="52" rx="12" fill="#f5effb" stroke="#cdb9e7" stroke-width="1.4"/>
+  <rect x="241" y="185" width="25" height="25" rx="7" fill="#e7dcf5"/>
+  <path d="M248 191h11v13h-11zM250 188h7v4h-7" fill="none" stroke="#8a61b2" stroke-width="1.5"/>
+  <path d="M251 196h5m-5 3h5" stroke="#8a61b2" stroke-width="1"/>
+  <text x="335" y="195" text-anchor="end" font-family="Vazirmatn,Vazir,Tahoma,sans-serif" font-size="12" font-weight="800" fill="#65428c" direction="rtl">تبادل نتایج</text>
+  <text x="335" y="211" text-anchor="end" font-family="Vazirmatn,Vazir,Tahoma,sans-serif" font-size="9.5" fill="#82699a" direction="rtl">هر سه ماه</text>
+</g>
+<!-- right-side institutional cards -->
+<g filter="url(#shadow)">
+  <rect x="842" y="28" width="245" height="62" rx="18" fill="url(#tealCard)" stroke="#9edfd0" stroke-width="1.5"/>
+  <rect x="842" y="120" width="245" height="62" rx="18" fill="#eff8fc" stroke="#b8e0f1" stroke-width="1.5"/>
+  <rect x="842" y="212" width="245" height="62" rx="18" fill="#f0f7fc" stroke="#c5e1f2" stroke-width="1.5"/>
+  <rect x="842" y="304" width="245" height="62" rx="18" fill="#eef9f3" stroke="#b9e5d0" stroke-width="1.5"/>
+  <rect x="842" y="396" width="245" height="67" rx="18" fill="#e9f8f8" stroke="#83d5d2" stroke-width="1.7"/>
+  <circle cx="1050" cy="59" r="22" fill="#d8f3e8"/><circle cx="1050" cy="151" r="22" fill="#dceffa"/><circle cx="1050" cy="243" r="22" fill="#dceffa"/><circle cx="1050" cy="335" r="22" fill="#d9f1e5"/><circle cx="1050" cy="429" r="24" fill="#d0f0f0"/>
+</g>
+<!-- institutional icons -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+  <g stroke="#15977c" transform="translate(1050 59)"><path d="M-15 5h30M-12 5V-8h24V5M-17-9 0-19 17-9Z"/><path d="M-7-5v9m7-9v9m7-9v9"/></g>
+  <g stroke="#2796c5" transform="translate(1050 151)"><path d="M-14 13V-10h28v23ZM-5-10v-5H5v5M-8-4h4v5h-4zm10 0h4v5H2zm-10 9h4v5h-4zm10 0h4v5H2z"/></g>
+  <g stroke="#287eb4" transform="translate(1050 243)"><circle cx="0" cy="0" r="4"/><path d="M0-19v6m0 26v6m19-19h-6m-26 0h-6m26-13-4 4m-18 18-4 4m26 0-4-4m-18-18-4-4"/><circle cx="0" cy="0" r="12"/></g>
+  <g stroke="#16845f" transform="translate(1050 335)"><circle cx="-7" cy="-6" r="5"/><circle cx="7" cy="-6" r="5"/><path d="M-18 13v-3a9 9 0 0 1 18 0v3M0 13v-3a9 9 0 0 1 18 0v3"/></g>
+  <g stroke="#078e9c" transform="translate(1050 429)"><rect x="-14" y="-12" width="28" height="23" rx="6"/><path d="M-6-17v5m12-5v5M-9-4h.1m8 0h.1M-5 5h10M-19-4h5m28 0h5"/></g>
+</g>
+<g font-family="Vazirmatn,Vazir,Tahoma,sans-serif" fill="#173c49" direction="rtl" unicode-bidi="plaintext">
+  <text x="1018" y="55" text-anchor="end" font-size="15" font-weight="850">ستاد ملی</text>
+  <text x="1018" y="73" text-anchor="end" font-size="10.5" fill="#55717a">شرکت مهندسی آب و فاضلاب کشور</text>
+  <text x="1018" y="147" text-anchor="end" font-size="14.5" font-weight="850">شرکت آب و فاضلاب</text>
+  <text x="1018" y="165" text-anchor="end" font-size="10.5" fill="#55717a">سطح استانی و منطقه‌ای</text>
+  <text x="1018" y="239" text-anchor="end" font-size="14.5" font-weight="850">عملیات محلی</text>
+  <text x="1018" y="257" text-anchor="end" font-size="10.5" fill="#55717a">واحدهای آب شهری و شهرستانی</text>
+  <text x="1018" y="331" text-anchor="end" font-size="14.5" font-weight="850">روستاها و آبداران</text>
+  <text x="1018" y="349" text-anchor="end" font-size="10.5" fill="#55717a">گزارش کلرسنجی و وضعیت کیفیت آب</text>
+  <text x="1018" y="421" text-anchor="end" font-size="14" font-weight="850">ربات هوشمند پایش</text>
+  <text x="1018" y="439" text-anchor="end" font-size="10.5" fill="#55717a">جمع‌آوری · تحلیل · تجمیع</text>
+  <text x="1018" y="453" text-anchor="end" font-size="9.5" fill="#55717a">گزارش‌های کلرسنجی گروه‌های بله</text>
+</g>
+</svg>
