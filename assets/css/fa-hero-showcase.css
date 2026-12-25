@@ -652,6 +652,7 @@ html[lang="fa"] .mobile-network-key{display:none}
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) #hero-actor-select{min-height:42px!important;font-size:.8rem!important}
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .visual-top #hero-motion{width:40px!important;height:40px!important;min-height:40px!important;flex-basis:40px!important}
   html[lang="fa"] #top .cockpit-scene:not(.inspecting) .scene-viewport{
+    height:auto!important;
     aspect-ratio:470/570!important;
     overflow:hidden!important;
     border-radius:13px;
