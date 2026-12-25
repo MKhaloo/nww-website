@@ -813,3 +813,12 @@ html[lang="fa"] #top .cockpit-left h1 .headline-accent{color:#087d83!important}
 @media(prefers-reduced-motion:reduce){
   html[lang="fa"] #hero-pyramid .ref-flow{transition:none!important}
 }
+
+html[lang="fa"] #main #top .cockpit-scene:not(.inspecting) .scene-viewport>svg#hero-pyramid{
+  position:absolute!important;
+  inset:0!important;
+  top:0!important;
+  right:0!important;
+  bottom:0!important;
+  left:0!important;
+}
