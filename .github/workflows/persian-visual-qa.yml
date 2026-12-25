@@ -100,6 +100,19 @@ jobs:
                   } : null,
                   heroHeight: hero ? Math.round(hero.getBoundingClientRect().height) : null,
                   sceneWidth: scene ? Math.round(scene.getBoundingClientRect().width) : null,
+                  documentHeight: document.documentElement.scrollHeight,
+                  sections: [...document.querySelectorAll('main > section')].map(section => {
+                    const rect = section.getBoundingClientRect();
+                    const style = getComputedStyle(section);
+                    return {
+                      id: section.id,
+                      display: style.display,
+                      visibility: style.visibility,
+                      opacity: style.opacity,
+                      top: Math.round(rect.top + scrollY),
+                      height: Math.round(rect.height),
+                    };
+                  }),
                   routeButtons: document.querySelectorAll('#hero-flow-legend [data-flow-mode]').length,
                   metricCards: proof,
                   duplicateIds: [...new Set(duplicateIds)],
