@@ -727,3 +727,80 @@ html[lang] button:disabled{opacity:.58;cursor:not-allowed}
   html[lang] #architecture .nodes{gap:6px}
   html[lang] #architecture .node{font-size:.7rem;padding:7px 9px}
 }
+
+/* Recorded-activity strip and compact hero KPIs: light cards in every locale. */
+html[lang] .proof-strip{
+  color:var(--nww-text)!important;
+  background:#FFFFFF!important;
+  border-block:1px solid var(--nww-border)!important;
+}
+html[lang] .proof-grid{gap:10px}
+html[lang] .proof{
+  color:var(--nww-text)!important;
+  background:#FFFFFF!important;
+  border:1px solid var(--nww-border)!important;
+  border-radius:12px!important;
+  padding:16px 18px!important;
+  box-shadow:none!important;
+  text-align:start;
+  text-decoration:none;
+}
+html[lang] .proof:first-child,
+html[lang] .proof:last-child{border:1px solid var(--nww-border)!important}
+html[lang] .proof strong{
+  color:var(--nww-primary)!important;
+  font-size:clamp(1.5rem,2.6vw,2.3rem);
+  font-weight:800;
+  line-height:1.2;
+}
+html[lang] .proof span{color:var(--nww-ink)!important;font-weight:700}
+html[lang] .proof small{color:var(--nww-muted)!important}
+html[lang] .proof:hover{
+  background:#F8FBFA!important;
+  border-color:#A8CFC1!important;
+  box-shadow:var(--nww-shadow)!important;
+  transform:translateY(-2px);
+}
+html[lang] .rail-section{
+  color:var(--nww-text)!important;
+  background:#FFFFFF!important;
+  border:1px solid var(--nww-border)!important;
+  box-shadow:var(--nww-shadow)!important;
+}
+html[lang] .rail-title{color:var(--nww-ink)!important}
+html[lang] .activity-header p,
+html[lang] .cockpit-note{color:var(--nww-muted)!important}
+html[lang] .cockpit-right .cockpit-metrics a{
+  color:var(--nww-text)!important;
+  background:#F5F9F7!important;
+  border:1px solid var(--nww-border)!important;
+  border-radius:10px!important;
+}
+html[lang] .cockpit-right .cockpit-metrics a:first-child{
+  background:var(--nww-primary-soft)!important;
+  border-color:#C5DDD6!important;
+}
+html[lang] .cockpit-right .cockpit-metrics a:hover{
+  background:#EFF7F3!important;
+  border-color:#A8CFC1!important;
+}
+html[lang] .cockpit-right .cockpit-metrics strong{
+  color:var(--nww-primary)!important;
+}
+html[lang] .cockpit-right .cockpit-metrics a>span:not(.stat-icon){
+  color:var(--nww-text)!important;
+}
+html[lang] .cockpit-right .stat-icon{
+  color:var(--nww-primary)!important;
+  background:var(--nww-primary-soft)!important;
+  border-radius:7px;
+}
+html[lang] .activity-link{
+  color:var(--nww-primary)!important;
+  background:var(--nww-primary-soft)!important;
+  border:1px solid #C5DDD6!important;
+}
+@media(max-width:760px){
+  html[lang] .proof-grid{gap:8px}
+  html[lang] .proof{padding:13px!important}
+}
